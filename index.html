@@ -4204,6 +4204,10 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
             </div>
             <div class="form-group" style="grid-column:span 2"><label>Observações</label><input id="dre-grp-obs" type="text" placeholder="Descrição opcional" /></div>
           </div>
+          <label style="display:flex;align-items:flex-start;gap:9px;margin:4px 0 6px;padding:10px 12px;border:1px solid #fed7aa;background:#fff7ed;border-radius:9px;cursor:pointer;font-size:12.5px;color:#44403c;">
+            <input type="checkbox" id="dre-grp-socaixa" onchange="toggleClasseVisivel()" style="width:15px;height:15px;margin-top:2px;accent-color:#ea580c;flex:none" />
+            <span><b>Só caixa — não entra na DRE.</b> As categorias deste grupo aparecem nos lançamentos e no Fluxo de Caixa (DFC, Diário e Futuro), mas ficam fora da DRE e da Análise por Grupo e Categoria. Ex.: empréstimo recebido, amortização do principal, aporte ou retirada de sócio. O sistema coloca "(Só Caixa)" no nome do grupo.</span>
+          </label>
           <div class="modal-footer">
             <button class="btn btn-secondary" onclick="closeModal('modal-dregrupo')">Cancelar</button>
             <button class="btn btn-primary" onclick="saveDreGrupo()" id="dre-grp-btn-salvar">Salvar Grupo</button>
@@ -7380,6 +7384,7 @@ async function loadAllData() {
     popularSeletorEmpresa();
     populateEmpresaSelects();
     bumpDbVer(); // [OTIMIZADO] dados novos => reconstrói índices e parcelas
+    garantirCategoriasSoCaixa().catch(e => console.warn(e));
   } catch(e) {
     console.error('Erro ao carregar dados:', e);
     alert('Erro ao conectar ao banco de dados. Verifique a conexão.');
@@ -12393,7 +12398,7 @@ function getSubtotalMargemId() {
 function calcularDreParaMetas(ano) {
   const vazio = { venda:{}, cpv:{}, mc:{}, lucro:{} };
   if (!ano || !db.dre_grupos.length) return vazio;
-  const grupos = [...db.dre_grupos].sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+  const grupos = gruposDaDre().sort((a,b)=>(a.ordem||0)-(b.ordem||0));
   const gruposValor = grupos.filter(g => g.tipo === 'entrada' || g.tipo === 'saida');
   if (!gruposValor.length) return vazio;
 
@@ -14964,17 +14969,28 @@ function renderDfc() {
     + `<th class="dfc-col-total">Total</th>`;
   const nCols = colunas.length + 2;
 
+  // Grupo "Só caixa" mistura entradas e saídas: mostra o efeito líquido no
+  // caixa (+ entrou mais do que saiu, verde; − saiu mais, vermelho).
+  const soCaixaG = {};
+  grupos.forEach(g => { soCaixaG[g.id] = grupoSoCaixa(g); });
+  const fmtCelG = (v, g) => {
+    if (!soCaixaG[g.id]) return fmtCel(v, g.tipo);
+    const ef = g.tipo === 'entrada' ? v : -v;
+    if (Math.abs(ef) < 0.005) return '<span class="dfc-val-zero">—</span>';
+    return `<span class="${ef > 0 ? 'dfc-val-pos' : 'dfc-val-neg'}">${ef > 0 ? '+ ' : '− '}${fmtBRL(Math.abs(ef))}</span>`;
+  };
   const linha = (g) => {
     const cells = colunas.map(c => {
       const v = dados[c.key][g.id];
       if (Math.abs(v) < 0.005) return `<td class="${clsCol(c)}"><span class="dfc-val-zero">—</span></td>`;
-      return `<td class="num-click${clsCol(c)}" title="Ver lançamentos" onclick="abrirDetalheDfc('${g.id}','${c.key}')">${fmtCel(v, g.tipo)}</td>`;
+      return `<td class="num-click${clsCol(c)}" title="Ver lançamentos" onclick="abrirDetalheDfc('${g.id}','${c.key}')">${fmtCelG(v, g)}</td>`;
     }).join('');
     const tot = totais[g.id];
     const celTot = Math.abs(tot) >= 0.005
-      ? `<td class="dfc-col-total num-click" title="Ver lançamentos" onclick="abrirDetalheDfc('${g.id}',0)">${fmtCel(tot, g.tipo)}</td>`
+      ? `<td class="dfc-col-total num-click" title="Ver lançamentos" onclick="abrirDetalheDfc('${g.id}',0)">${fmtCelG(tot, g)}</td>`
       : '<td class="dfc-col-total"><span class="dfc-val-zero">—</span></td>';
-    return `<tr class="dfc-row-sub"><td>${esc(g.nome)}</td>${cells}${celTot}</tr>`;
+    const tag = soCaixaG[g.id] ? ' <span title="Não entra na DRE: só fluxo de caixa" style="font-size:9.5px;font-weight:700;color:#c2410c;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:1px 6px;margin-left:4px">só caixa</span>' : '';
+    return `<tr class="dfc-row-sub"><td>${esc(g.nome)}${tag}</td>${cells}${celTot}</tr>`;
   };
 
   const linhaResult = (label) => {
@@ -15112,18 +15128,38 @@ function getGrupoClasse(id) { return dreGrupoClasses[id] || ''; }
 // O campo Classe fica sempre visível, mas só é habilitado para grupos de Saída
 // (custos/despesas), que são os que entram no cálculo do Ponto de Equilíbrio.
 function toggleClasseVisivel() {
-  const tipo = document.getElementById('dre-grp-tipo').value;
+  const tipoEl = document.getElementById('dre-grp-tipo');
+  const soCaixaEl = document.getElementById('dre-grp-socaixa');
+  const soCaixa = !!(soCaixaEl && soCaixaEl.checked);
+  // Grupo só caixa recebe lançamentos: precisa ser Entrada ou Saída
+  if (soCaixa && tipoEl.value !== 'entrada' && tipoEl.value !== 'saida') tipoEl.value = 'saida';
+  [...tipoEl.options].forEach(o => { if (o.value === 'subtotal' || o.value === 'percentual') o.disabled = soCaixa; });
+  const tipo = tipoEl.value;
   const sel = document.getElementById('dre-grp-classe');
   const hint = document.getElementById('dre-grp-classe-hint');
-  const isSaida = (tipo === 'saida');
+  const isSaida = (tipo === 'saida') && !soCaixa;
   if (sel) {
     sel.disabled = !isSaida;
     sel.style.opacity = isSaida ? '1' : '0.5';
     if (!isSaida) sel.value = '';
   }
-  if (hint) hint.textContent = isSaida ? '(Fixo ou Variável, p/ Ponto de Equilíbrio)' : '(apenas para grupos de Saída)';
+  if (hint) hint.textContent = soCaixa ? '(não se aplica: grupo fora da DRE)' : (isSaida ? '(Fixo ou Variável, p/ Ponto de Equilíbrio)' : '(apenas para grupos de Saída)');
 }
 
+// Coloca ou retira o "(Só Caixa)" do nome conforme a opção marcada
+function _dreGrpNomeComCaixa(nome) {
+  const marcado = !!(document.getElementById('dre-grp-socaixa') || {}).checked;
+  let n = nome.trim();
+  if (marcado && !grupoSoCaixa({ nome: n })) n += ' (Só Caixa)';
+  if (!marcado) n = n.replace(/\s*[\(\[\-–—]?\s*s[óo]\s*caixa\s*[\)\]]?\s*$/i, '').trim();
+  return n;
+}
+function _dreGrpAvisoNome(nome) {
+  const marcado = !!(document.getElementById('dre-grp-socaixa') || {}).checked;
+  if (!marcado && grupoSoCaixa({ nome })) {
+    alert('O nome "' + nome + '" indica um grupo que não entra na DRE, então ele continua fora da DRE. Para ele voltar a entrar, mude o nome.');
+  }
+}
 function abrirNovoDreGrupo() {
   clearDreGrupo();
   toggleClasseVisivel();
@@ -15133,9 +15169,10 @@ function abrirNovoDreGrupo() {
 async function saveDreGrupo() {
   const editId = document.getElementById('dre-grp-edit-id').value;
   if (editId) { await updateDreGrupo(editId); return; }
-  const nome = document.getElementById('dre-grp-nome').value.trim();
+  if (!document.getElementById('dre-grp-nome').value.trim()) { alert('Preencha o nome do grupo.'); return; }
+  const nome = _dreGrpNomeComCaixa(document.getElementById('dre-grp-nome').value);
+  _dreGrpAvisoNome(nome);
   const tipo = document.getElementById('dre-grp-tipo').value;
-  if (!nome) { alert('Preencha o nome do grupo.'); return; }
   const rec = { id: uid(), nome, tipo,
     ordem: parseInt(document.getElementById('dre-grp-ordem').value) || (db.dre_grupos.length + 1),
     obs: document.getElementById('dre-grp-obs').value };
@@ -15144,16 +15181,18 @@ async function saveDreGrupo() {
   db.dre_grupos.push(rec);
   db.dre_grupos.sort((a,b) => (a.ordem||0) - (b.ordem||0));
   // Classe do custo (Fixo/Variável) — só para grupos de Saída
-  const classe = (tipo === 'saida') ? document.getElementById('dre-grp-classe').value : '';
+  const classe = (tipo === 'saida' && !grupoSoCaixa(rec)) ? document.getElementById('dre-grp-classe').value : '';
   if (classe) dreGrupoClasses[rec.id] = classe; else delete dreGrupoClasses[rec.id];
   await salvarDreGrupoClasses();
   clearDreGrupo(); closeModal('modal-dregrupo'); renderDreGrupos(); populateDreGrupoSelects(); popularCategoriasAnalise(); popularFiltrosGrupoCategoriaTodos();
+  if (grupoSoCaixa(rec)) garantirCategoriasSoCaixa().catch(e => console.warn(e));
 }
 async function updateDreGrupo(id) {
   const g = db.dre_grupos.find(x => x.id === id);
   if (!g) return;
-  const nome = document.getElementById('dre-grp-nome').value.trim();
-  if (!nome) { alert('Preencha o nome do grupo.'); return; }
+  if (!document.getElementById('dre-grp-nome').value.trim()) { alert('Preencha o nome do grupo.'); return; }
+  const nome = _dreGrpNomeComCaixa(document.getElementById('dre-grp-nome').value);
+  _dreGrpAvisoNome(nome);
   g.nome  = nome;
   g.tipo  = document.getElementById('dre-grp-tipo').value;
   g.ordem = parseInt(document.getElementById('dre-grp-ordem').value) || g.ordem;
@@ -15161,10 +15200,12 @@ async function updateDreGrupo(id) {
   const res = await sbFetch('dre_grupos', 'PATCH', { nome:g.nome, tipo:g.tipo, ordem:g.ordem, obs:g.obs }, `?id=eq.${id}`);
   if (!res) { alert('❌ Erro ao atualizar grupo.'); return; }
   db.dre_grupos.sort((a,b) => (a.ordem||0) - (b.ordem||0));
-  const classe = (g.tipo === 'saida') ? document.getElementById('dre-grp-classe').value : '';
+  const classe = (g.tipo === 'saida' && !grupoSoCaixa(g)) ? document.getElementById('dre-grp-classe').value : '';
   if (classe) dreGrupoClasses[id] = classe; else delete dreGrupoClasses[id];
   await salvarDreGrupoClasses();
   clearDreGrupo(); closeModal('modal-dregrupo'); renderDreGrupos(); populateDreGrupoSelects(); popularCategoriasAnalise(); popularFiltrosGrupoCategoriaTodos();
+  bumpDbVer(); populateDreCatSelects();
+  if (grupoSoCaixa(g)) garantirCategoriasSoCaixa().catch(e => console.warn(e));
 }
 function editDreGrupo(id) {
   const g = db.dre_grupos.find(x => x.id === id);
@@ -15175,6 +15216,7 @@ function editDreGrupo(id) {
   document.getElementById('dre-grp-ordem').value = g.ordem ?? '';
   document.getElementById('dre-grp-obs').value = g.obs || '';
   document.getElementById('dre-grp-classe').value = getGrupoClasse(id);
+  const _sc = document.getElementById('dre-grp-socaixa'); if (_sc) _sc.checked = grupoSoCaixa(g);
   toggleClasseVisivel();
   document.getElementById('dre-grp-form-title').textContent = 'Editar Grupo';
   document.getElementById('dre-grp-btn-salvar').textContent = 'Salvar Alterações';
@@ -15184,6 +15226,7 @@ function clearDreGrupo() {
   ['dre-grp-nome','dre-grp-obs','dre-grp-ordem','dre-grp-edit-id'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('dre-grp-tipo').value = 'entrada';
   const cl = document.getElementById('dre-grp-classe'); if (cl) cl.value = '';
+  const sc = document.getElementById('dre-grp-socaixa'); if (sc) sc.checked = false;
   toggleClasseVisivel();
   document.getElementById('dre-grp-form-title').textContent = 'Novo Grupo';
   document.getElementById('dre-grp-btn-salvar').textContent = 'Salvar Grupo';
@@ -15242,7 +15285,7 @@ function renderDreGrupos() {
         </div>
       </td>
       <td><b>${g.nome}</b></td>
-      <td>${tipoLabel}${classeBadge}</td>
+      <td>${tipoLabel}${classeBadge}${grupoSoCaixa(g) ? ' <span class="badge" style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa" title="Aparece só no fluxo de caixa; não entra na DRE">Só caixa</span>' : ''}</td>
       <td style="color:#a8a29e;font-size:12px">${g.obs||'—'}</td>
       <td class="actions">
         <button class="btn btn-secondary btn-sm" onclick="editDreGrupo('${g.id}')">Editar</button>
@@ -15290,13 +15333,57 @@ function populateDreGrupoSelects() {
   const opts = '<option value="">Selecione...</option>' +
     [...db.dre_grupos].filter(g => g.tipo === 'entrada' || g.tipo === 'saida')
       .sort((a,b)=>(a.ordem||0)-(b.ordem||0))
-      .map(g => `<option value="${g.id}">${g.nome} (${g.tipo==='entrada'?'Entrada':'Saída'})</option>`).join('');
+      .map(g => `<option value="${g.id}">${g.nome} (${grupoSoCaixa(g) ? 'só caixa, fora da DRE' : (g.tipo==='entrada'?'Entrada':'Saída')})</option>`).join('');
   const el = document.getElementById('dfc-cat-grupo');
   if (el) { const val = el.value; el.innerHTML = opts; if (val) el.value = val; }
 }
 
 // ── CATEGORIA (usa a mesma Categoria já cadastrada em DFC → Categorias) ──
 function getDreGrupo(id) { return db.dre_grupos.find(x => x.id === id); }
+
+// ── Grupo "Só caixa" ──
+// Movimentos que passam pelo caixa mas não são resultado (ex.: empréstimo
+// recebido, amortização do principal, aporte ou retirada de sócio). As
+// categorias desse grupo aparecem nos lançamentos, no Fluxo de Caixa (DFC,
+// Diário e Futuro) e no saldo dos bancos, mas NÃO entram na DRE.
+// O grupo é reconhecido pelo nome: "Só Caixa" ou "Não entra na DRE"
+// (ex.: "Não Entra no DRE (Só Caixa)"). No cadastro do grupo há uma opção
+// que coloca/retira o "(Só Caixa)" do nome.
+function grupoSoCaixa(g) {
+  if (g && typeof g !== 'object') g = db.dre_grupos.find(x => x.id === g);
+  if (!g) return false;
+  const n = normText(g.nome || '');
+  return /\bso\s*caixa\b/.test(n) || /nao\s+entra\s+(n[oa]s?\s+|em\s+)?(dre|demonstrativo de resultado)/.test(n) || /fora\s+d[oa]\s+dre/.test(n);
+}
+// Grupos que formam a DRE (todos, menos os "Só caixa")
+function gruposDaDre() { return (db.dre_grupos || []).filter(g => !grupoSoCaixa(g)); }
+function catSoCaixa(catId) { const c = catId ? db.dfc_cats.find(x => x.id === catId) : null; return !!(c && grupoSoCaixa(c.grupo)); }
+
+// Um grupo "Só caixa" sem nenhuma categoria não aparece na escolha de
+// categoria dos lançamentos. Para ele já ficar disponível, o sistema cria
+// uma categoria de saída (Contas a Pagar) e uma de entrada (Contas a Receber).
+// Os ids são fixos por grupo, então nunca duplica.
+async function garantirCategoriasSoCaixa() {
+  const grupos = (db.dre_grupos || []).filter(g => grupoSoCaixa(g) && (g.tipo === 'entrada' || g.tipo === 'saida'));
+  let criou = false;
+  for (const g of grupos) {
+    if (db.dfc_cats.some(c => c.grupo === g.id)) continue;
+    for (const tipo of ['saida', 'entrada']) {
+      const rec = { id: `socaixa_${g.id}_${tipo === 'saida' ? 's' : 'e'}`, nome: tipo === 'saida' ? 'Saída só de caixa' : 'Entrada só de caixa',
+        grupo: g.id, tipo, obs: 'Criada automaticamente: não entra na DRE, só no fluxo de caixa' };
+      if (db.dfc_cats.some(c => c.id === rec.id)) continue;
+      try {
+        const ok = await sbFetch('dfc_categorias', 'POST', rec);
+        if (ok) { db.dfc_cats.push(rec); criou = true; }
+      } catch (e) { console.warn('Categoria só caixa', e); }
+    }
+  }
+  if (criou) {
+    bumpDbVer();
+    try { populateDreCatSelects(); populateDfcCatSelects(); populateDfcCatProdSelects(); popularCategoriasAnalise(); } catch (e) {}
+    try { if (typeof renderDfcCategorias === 'function') renderDfcCategorias(); } catch (e) {}
+  }
+}
 function getDreGrupoNome(id) { const g = getDreGrupo(id); return g ? g.nome : '—'; }
 function getDreCatNome(id) { const c = db.dfc_cats.find(x => x.id === id); return c ? c.nome : (id || '—'); }
 function getDreCatGrupo(id) { const c = db.dfc_cats.find(x => x.id === id); return c ? c.grupo : ''; }
@@ -15325,7 +15412,7 @@ function catTipoLanc(c) {
 }
 function _optsCatPorTipo(tipo, atual, rotuloVazio) {
   return `<option value="">${rotuloVazio || 'Nenhuma'}</option>` +
-    db.dfc_cats.filter(c => catTipoLanc(c) === tipo || c.id === atual)
+    db.dfc_cats.filter(c => catTipoLanc(c) === tipo || c.id === atual || (!c.tipo && grupoSoCaixa(c.grupo)))
       .slice().sort((a, b) => (a.nome || '').localeCompare(b.nome || ''))
       .map(cat => `<option value="${cat.id}">${cat.nome} (${getDreGrupoNome(cat.grupo)})</option>`).join('');
 }
@@ -15418,7 +15505,7 @@ function diagVendas(ano, mes) {
 // Entrada do DRE). Prefere uma chamada "Receita Bruta"; se houver só uma ligada
 // ao grupo-base, usa essa. Retorna o id ou null.
 function detectarCatReceitaBruta() {
-  const grupos = [...db.dre_grupos].sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+  const grupos = gruposDaDre().sort((a,b)=>(a.ordem||0)-(b.ordem||0));
   const base = grupos.find(g => g.tipo === 'entrada');
   if (!base) return null;
   const doGrupo = db.dfc_cats.filter(c => c.grupo === base.id);
@@ -15542,7 +15629,7 @@ function popularGruposAnalise() {
   const el = document.getElementById('ac-grupo');
   if (!el) return;
   const val = el.value;
-  const grupos = [...db.dre_grupos].filter(g => g.tipo === 'entrada' || g.tipo === 'saida')
+  const grupos = gruposDaDre().filter(g => g.tipo === 'entrada' || g.tipo === 'saida')
     .sort((a,b)=>(a.ordem||0)-(b.ordem||0));
   el.innerHTML = '<option value="">Todos os Grupos</option>' +
     grupos.map(g => `<option value="${g.id}">${g.nome}</option>`).join('');
@@ -15702,8 +15789,9 @@ function renderDre() {
     return;
   }
 
-  // Ordem completa da estrutura (entrada/saida/subtotal/percentual), na sequência cadastrada
-  const grupos = [...db.dre_grupos].sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+  // Ordem completa da estrutura (entrada/saida/subtotal/percentual), na sequência cadastrada.
+  // Grupos "Só caixa" ficam de fora: aparecem só no fluxo de caixa.
+  const grupos = gruposDaDre().sort((a,b)=>(a.ordem||0)-(b.ordem||0));
   const gruposValor = grupos.filter(g => g.tipo === 'entrada' || g.tipo === 'saida');
   if (!gruposValor.length) {
     wrap.innerHTML = '<div class="empty-state" style="padding:32px">Nenhum grupo do tipo Entrada/Saída cadastrado. Cadastre pelo menos um em <b>DRE &rarr; Grupos</b> para lançar valores.</div>';
@@ -16269,7 +16357,7 @@ function renderAnaliseCategoria() {
   };
 
   // Categorias visíveis, respeitando os filtros de Grupo/Categoria
-  let categorias = [...db.dfc_cats];
+  let categorias = db.dfc_cats.filter(c => !grupoSoCaixa(c.grupo));
   if (grupoFiltro) categorias = categorias.filter(c => c.grupo === grupoFiltro);
   if (catFiltro) categorias = categorias.filter(c => c.id === catFiltro);
 
@@ -16279,7 +16367,7 @@ function renderAnaliseCategoria() {
   }
 
   // Agrupa as categorias visíveis pelo Grupo do DRE (respeitando a ordem cadastrada)
-  const gruposOrdenados = [...db.dre_grupos].filter(g => g.tipo === 'entrada' || g.tipo === 'saida').sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+  const gruposOrdenados = gruposDaDre().filter(g => g.tipo === 'entrada' || g.tipo === 'saida').sort((a,b)=>(a.ordem||0)-(b.ordem||0));
   const SEM_GRUPO = '__sem_grupo__';
   const catsPorGrupo = {};
   gruposOrdenados.forEach(g => catsPorGrupo[g.id] = []);
@@ -23257,7 +23345,7 @@ async function elPagarComCartao() {
 }
 
 // ── Marcador de versão (para confirmar qual arquivo está no ar) ──
-window.APP_BUILD = '2026-12-06 · moveis-stolf · fluxo-futuro-excel';
+window.APP_BUILD = '2026-12-06 · moveis-stolf · grupo-so-caixa';
 (function(){ var b = document.getElementById('sidebar-build'); if (b) b.textContent = 'build ' + window.APP_BUILD; })();
 
 // Fechar modais clicando fora
