@@ -780,6 +780,31 @@ th.ef-th { padding:8px 8px 8px 12px; }
 .ff-pos { color:#166534; } .ff-negc { color:#dc2626; } .ff-zero { color:#d6d3d1; }
 .ff-bar { display:inline-block; vertical-align:middle; height:6px; border-radius:3px; margin-left:8px; width:60px; background:#f5f4f2; position:relative; overflow:hidden; }
 .ff-bar i { position:absolute; left:0; top:0; bottom:0; border-radius:3px; }
+/* Fluxo Futuro — datas, visão, gráfico e visão diária */
+.ff-datas { display:inline-flex; align-items:center; gap:6px; }
+#ff-verpor-field.ff-off { opacity:.4; pointer-events:none; }
+.ff-btn-xls { color:#166534 !important; border-color:#bbf7d0 !important; background:#f0fdf4 !important; }
+.ff-btn-xls:hover { border-color:#16a34a !important; }
+.ff-chart-card { padding:16px 18px 12px !important; }
+.ff-ch-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:6px; }
+.ff-ch-tit { font-size:14px; font-weight:800; color:#1c1917; letter-spacing:.2px; }
+.ff-ch-sub { font-size:11.5px; color:#a8a29e; margin-top:2px; }
+.ff-ch-stats { display:flex; gap:0; border:1px solid #eeecea; border-radius:10px; overflow:hidden; background:#fcfcfb; }
+.ff-ch-stat { padding:6px 14px; min-width:120px; }
+.ff-ch-stat + .ff-ch-stat { border-left:1px solid #eeecea; }
+.ff-ch-stat > span { display:block; font-size:9.5px; color:#78716c; text-transform:uppercase; letter-spacing:.5px; font-weight:700; }
+.ff-ch-stat b { display:block; font-size:14px; font-family:'DM Mono',monospace; margin-top:1px; white-space:nowrap; }
+.ff-ch-stat i { display:block; font-style:normal; font-size:10px; color:#a8a29e; white-space:nowrap; }
+.ff-ch-stat .ff-ch-seta { color:#a8a29e; font-weight:400; margin:0 2px; }
+.ff-chart-box { height:340px !important; }
+.ff-dia-mes { margin-bottom:14px; }
+.ff-dia-mes-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:8px 14px; margin-bottom:8px; background:#1f2937; color:#fff; border-radius:9px; }
+.ff-dia-mes-tit { font-size:13.5px; font-weight:800; letter-spacing:.3px; }
+.ff-dia-mes-tot { display:flex; gap:16px; flex-wrap:wrap; font-size:11.5px; font-family:'DM Mono',monospace; }
+.ff-dia-mes-tot span { color:#d6d3d1; } .ff-dia-mes-tot b { color:#fff; margin-left:4px; }
+.ff-dia-mes-tot .r b { color:#86efac; } .ff-dia-mes-tot .d b { color:#fca5a5; }
+.fd-tabela tr.fd-fds td.fd-dia { color:#a8a29e; }
+.fd-tabela td.fd-dia small { display:block; font-size:9px; font-weight:500; color:#a8a29e; line-height:1; }
 /* ── Várias formas de pagamento/recebimento no mesmo lançamento ── */
 .fp-link { background:none; border:none; padding:0; margin:-8px 0 14px; font-size:12px; color:#c2410c; cursor:pointer; font-family:inherit; font-weight:600; }
 .fp-link:hover { text-decoration:underline; }
@@ -1478,6 +1503,8 @@ tr.cob-dia-vazio > td {
 .fd-tabela tr.fd-total td {
   background:#e7e5e4; font-weight:800; font-size:12.5px; padding-top:9px; padding-bottom:9px;
 }
+.fd-tabela tr.fd-total td.fd-res-pos { background:#15803d; color:#fff; }
+.fd-tabela tr.fd-total td.fd-res-neg { background:#b91c1c; color:#fff; }
 .fd-analise {
   display:flex; align-items:center; gap:14px; flex-wrap:wrap;
   background:#f5f4f2; border:1px solid #e7e5e4; border-radius:10px;
@@ -4207,7 +4234,7 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
             <select id="dre-base" onchange="salvarPrefsDre(); renderDre();" style="width:300px">
               <option value="competencia">Competência (data da venda / compra)</option>
               <option value="venc_amort">Vencimento — só na Amortização de Empréstimos</option>
-              <option value="vencimento">Vencimento — todas as contas (30/60/90...)</option>
+              <option value="vencimento" selected>Vencimento — todas as contas (30/60/90...)</option>
             </select>
           </label>
           <span class="dre-tb-sep" aria-hidden="true"></span>
@@ -4488,6 +4515,8 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
     <div class="page" id="page-fluxo-futuro">
       <div class="page-header"><div><div class="page-title">Fluxo de Caixa Futuro</div><div class="page-sub" style="margin-bottom:0">Projeção de entradas e saídas em aberto, pelo vencimento — monte cenários escolhendo empresa, período e meses de receitas/despesas</div></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-pdf ff-btn-xls" onclick="ffExportarExcel()" title="Baixa a tabela do período escolhido em Excel (.xlsx), com resumo e lançamentos">⬇ Excel</button>
+          <button class="btn-pdf" onclick="ffImprimirGrafico()" title="Imprime somente o gráfico, em página inteira (paisagem)">📈 Imprimir gráfico</button>
           <button class="btn-pdf" onclick="ffImprimir('retrato')">📄 PDF Retrato</button>
           <button class="btn-pdf" onclick="ffImprimir('paisagem')" style="background:#0f766e">📄 PDF Paisagem</button>
         </div></div>
@@ -4511,16 +4540,26 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
               <option value="365">Próximos 12 meses</option>
               <option value="540">Próximos 18 meses</option>
               <option value="730">Próximos 24 meses</option>
-              <option value="custom">Personalizado...</option>
+              <option value="fimmes">Até o fim do mês</option>
+              <option value="fimano">Até o fim do ano</option>
+              <option value="custom">Datas escolhidas</option>
             </select>
-            <span id="ff-custom-wrap" style="display:none;align-items:center;gap:6px">
-              <input type="date" id="ff-de" onchange="renderFluxoFuturo()" class="ff-date" />
+            <span id="ff-custom-wrap" class="ff-datas" title="Escolha as datas que quer ver. A data inicial já vem com hoje.">
+              <span class="dre-tb-lbl">de</span>
+              <input type="date" id="ff-de" onchange="ffOnDatas()" class="ff-date" />
               <span class="dre-tb-lbl">até</span>
-              <input type="date" id="ff-ate" onchange="renderFluxoFuturo()" class="ff-date" />
+              <input type="date" id="ff-ate" onchange="ffOnDatas()" class="ff-date" />
+              <button type="button" class="dre-tb-link" onclick="ffDeHoje()" title="Volta a data inicial para hoje">Hoje</button>
             </span>
           </div>
           <span class="dre-tb-sep" aria-hidden="true"></span>
-          <div class="dre-tb-field"><span class="dre-tb-lbl">Ver por</span>
+          <div class="dre-tb-field"><span class="dre-tb-lbl">Visão</span>
+            <div class="dre-seg ff-seg" role="radiogroup" aria-label="Visão">
+              <label class="dre-seg-m" title="Gráfico e tabela com o saldo projetado"><input type="radio" name="ff-visao" value="tabela" checked onchange="ffOnVisao()" /><span>📊 Tabela</span></label><label class="dre-seg-m" title="Dia a dia em blocos, igual ao Fluxo de Caixa Diário"><input type="radio" name="ff-visao" value="diaria" onchange="ffOnVisao()" /><span>🗓️ Diária</span></label>
+            </div>
+          </div>
+          <span class="dre-tb-sep" aria-hidden="true"></span>
+          <div class="dre-tb-field" id="ff-verpor-field"><span class="dre-tb-lbl">Ver por</span>
             <div class="dre-seg ff-seg" role="radiogroup" aria-label="Agrupar por">
               <label class="dre-seg-m"><input type="radio" name="ff-agrup" value="dia" checked onchange="renderFluxoFuturo()" /><span>Dia</span></label><label class="dre-seg-m"><input type="radio" name="ff-agrup" value="semana" onchange="renderFluxoFuturo()" /><span>Semana</span></label><label class="dre-seg-m"><input type="radio" name="ff-agrup" value="quinzena" onchange="renderFluxoFuturo()" /><span>Quinzena</span></label><label class="dre-seg-m"><input type="radio" name="ff-agrup" value="mes" onchange="renderFluxoFuturo()" /><span>Mês</span></label><label class="dre-seg-m"><input type="radio" name="ff-agrup" value="trimestre" onchange="renderFluxoFuturo()" /><span>Trimestre</span></label>
             </div>
@@ -7582,7 +7621,7 @@ function showPage(p) {
   if (p === 'dfc-lancamentos')   renderDfcLancamentos();
   if (p === 'dfc-demonstrativo') renderDfc();
   if (p === 'dre-grupos')        { carregarDreGrupoClasses().then(renderDreGrupos); }
-  if (p === 'dre-demonstrativo') { carregarVarEstoque().then(carregarDreGrupoClasses).then(renderDre); }
+  if (p === 'dre-demonstrativo') { const _db = document.getElementById('dre-base'); if (_db) _db.value = 'vencimento'; carregarVarEstoque().then(carregarDreGrupoClasses).then(renderDre); }
   if (p === 'dre-analise-cat')   { popularCategoriasAnalise(); renderAnaliseCategoria(); }
   if (p === 'usuarios')          renderUsuariosAdmin();
   if (p === 'empresas')          renderEmpresas();
@@ -15649,7 +15688,7 @@ function renderDre() {
   //   'venc_amort'  — só a Amortização de Empréstimos pelo vencimento das
   //                   parcelas; o resto do DRE continua por competência;
   //   'vencimento'  — o DRE inteiro pelo vencimento das parcelas.
-  const baseDre = (document.getElementById('dre-base') || {}).value || 'competencia';
+  const baseDre = (document.getElementById('dre-base') || {}).value || 'vencimento';
   // Ocultar a coluna do acumulado e/ou a linha de Variação do Estoque
   const mostrarAcum   = !((document.getElementById('dre-ocultar-acumulada') || {}).checked);
   const ocultarVarEst = !!((document.getElementById('dre-ocultar-varestoque') || {}).checked);
@@ -16091,8 +16130,10 @@ function restaurarPrefsDre() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem(DRE_PREFS_KEY) || 'null'); } catch(e) { p = null; }
   if (!p) return;
+  // A base de apuração não é restaurada: a DRE abre sempre em
+  // "Vencimento — todas as contas" (padrão pedido pelo cliente).
   const b = document.getElementById('dre-base');
-  if (b && p.base) b.value = p.base;
+  if (b) b.value = 'vencimento';
   const a = document.getElementById('dre-ocultar-acumulada');
   if (a) a.checked = !!p.acum;
   const v = document.getElementById('dre-ocultar-varestoque');
@@ -17878,17 +17919,33 @@ function _ffAdd(iso, n) {
 function _ffDow(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
 function _ffMesLbl(ym) { const [y, m] = ym.split('-').map(Number); return `${mesesAbr[m]}/${String(y).slice(2)}`; }
 
+function _ffFimMes(iso) { const [y, m] = iso.split('-').map(Number); return `${iso.slice(0, 7)}-${String(new Date(Date.UTC(y, m, 0)).getUTCDate()).padStart(2, '0')}`; }
+
+// Datas De/Até de cada atalho do seletor "Período" (sempre a partir de hoje)
+function _ffDatasDoAtalho(v) {
+  const hoje = today();
+  if (v === 'fimmes') return { ini: hoje, fim: _ffFimMes(hoje) };
+  if (v === 'fimano') return { ini: hoje, fim: hoje.slice(0, 4) + '-12-31' };
+  const n = parseInt(v) || 30;
+  return { ini: hoje, fim: _ffAdd(hoje, n - 1) };
+}
 function ffOnHorizonte() {
-  const v = (document.getElementById('ff-horizonte') || {}).value;
-  const w = document.getElementById('ff-custom-wrap');
-  if (w) w.style.display = v === 'custom' ? 'inline-flex' : 'none';
-  if (v === 'custom') {
-    const de = document.getElementById('ff-de'), ate = document.getElementById('ff-ate');
-    if (de && !de.value) de.value = today();
-    if (ate && !ate.value) ate.value = _ffAdd(today(), 89);
-  }
+  const v = (document.getElementById('ff-horizonte') || {}).value || '30';
+  const de = document.getElementById('ff-de'), ate = document.getElementById('ff-ate');
+  if (v !== 'custom') { const p = _ffDatasDoAtalho(v); if (de) de.value = p.ini; if (ate) ate.value = p.fim; }
+  else if (de && ate) { if (!de.value) de.value = today(); if (!ate.value) ate.value = _ffAdd(de.value, 89); }
   renderFluxoFuturo();
 }
+// Mexeu numa data → passa a valer exatamente o intervalo escolhido
+function ffOnDatas() {
+  const sel = document.getElementById('ff-horizonte');
+  if (sel) sel.value = 'custom';
+  renderFluxoFuturo();
+}
+function ffDeHoje() { const de = document.getElementById('ff-de'); if (de) de.value = today(); ffOnDatas(); }
+function ffOnVisao() { renderFluxoFuturo(); }
+function _ffVisao() { return (document.querySelector('input[name="ff-visao"]:checked') || {}).value || 'tabela'; }
+
 function ffToggleMes(tipo, ym, marcado) {
   if (marcado) _ffExcl[tipo].delete(ym); else _ffExcl[tipo].add(ym);
   renderFluxoFuturo();
@@ -17901,16 +17958,24 @@ function ffMesesTodos(tipo, marcar) {
 function ffLimparCenario() { _ffExcl.rec.clear(); _ffExcl.des.clear(); renderFluxoFuturo(); }
 
 function _ffPeriodo() {
-  const hoje = today();
-  const v = (document.getElementById('ff-horizonte') || {}).value || '30';
-  if (v === 'custom') {
-    let ini = (document.getElementById('ff-de') || {}).value || hoje;
-    let fim = (document.getElementById('ff-ate') || {}).value || _ffAdd(ini, 29);
-    if (fim < ini) [ini, fim] = [fim, ini];
-    return { ini, fim, rotulo: `${fmtDate(ini)} a ${fmtDate(fim)}` };
+  const sel = document.getElementById('ff-horizonte');
+  const v = (sel || {}).value || '30';
+  const de = document.getElementById('ff-de'), ate = document.getElementById('ff-ate');
+  // Atalho escolhido: as datas acompanham o dia de hoje
+  if (v !== 'custom') {
+    const p = _ffDatasDoAtalho(v);
+    if (de) de.value = p.ini;
+    if (ate) ate.value = p.fim;
+  } else if (de && ate) {
+    if (!de.value) de.value = today();
+    if (!ate.value) ate.value = _ffAdd(de.value, 29);
   }
-  const n = parseInt(v) || 30;
-  return { ini: hoje, fim: _ffAdd(hoje, n - 1), rotulo: (document.getElementById('ff-horizonte').selectedOptions[0] || {}).textContent || '' };
+  let ini = (de && de.value) || today();
+  let fim = (ate && ate.value) || _ffAdd(ini, 29);
+  if (fim < ini) [ini, fim] = [fim, ini];
+  if (fim > _ffAdd(ini, 1100)) fim = _ffAdd(ini, 1100); // limite: ~3 anos
+  const rotulo = v === 'custom' ? 'Datas escolhidas' : (((sel && sel.selectedOptions[0]) || {}).textContent || '');
+  return { ini, fim, rotulo };
 }
 
 // Chave/rótulo do agrupamento para uma data
@@ -17964,6 +18029,8 @@ function _ffRenderChips(tipo, mesesPeriodo) {
   el.innerHTML = mesesPeriodo.map(ym => `<label class="dre-seg-m" title="${tipo === 'rec' ? 'Receitas' : 'Despesas'} de ${_ffMesLbl(ym)}"><input type="checkbox" ${_ffExcl[tipo].has(ym) ? '' : 'checked'} onchange="ffToggleMes('${tipo}','${ym}',this.checked)" /><span>${_ffMesLbl(ym)}</span></label>`).join('');
 }
 
+const _FF_DSEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
 function renderFluxoFuturo() {
   const wrap = document.getElementById('fluxo-futuro-wrap');
   if (!wrap) return;
@@ -17980,14 +18047,18 @@ function renderFluxoFuturo() {
   const emp = selEmp ? selEmp.value : '';
   const usarSaldo = (document.getElementById('ff-usar-saldo') || {}).checked !== false;
   const ocultarZero = !!(document.getElementById('ff-ocultar-zero') || {}).checked;
-  const modo = (document.querySelector('input[name="ff-agrup"]:checked') || {}).value || 'dia';
+  const visao = _ffVisao();
+  // A visão diária é sempre dia a dia, como no Fluxo de Caixa Diário
+  const modo = visao === 'diaria' ? 'dia' : ((document.querySelector('input[name="ff-agrup"]:checked') || {}).value || 'dia');
+  const fVer = document.getElementById('ff-verpor-field');
+  if (fVer) { fVer.classList.toggle('ff-off', visao === 'diaria'); fVer.title = visao === 'diaria' ? 'Na visão diária os valores são sempre dia a dia' : ''; }
   const per = _ffPeriodo();
   const hoje = today();
 
   // Meses do período (para os chips do cenário)
   const mesesPeriodo = [];
   for (let ym = per.ini.slice(0, 7); ym <= per.fim.slice(0, 7); ym = ccAddMes(ym, 1)) mesesPeriodo.push(ym);
-  const ctx = _ffCtx = { emp, ini: per.ini, fim: per.fim, modo, mesesPeriodo };
+  const ctx = _ffCtx = { emp, ini: per.ini, fim: per.fim, modo, visao, mesesPeriodo };
   _ffRenderChips('rec', mesesPeriodo);
   _ffRenderChips('des', mesesPeriodo);
 
@@ -18008,29 +18079,30 @@ function renderFluxoFuturo() {
 
   let saldo = saldoBase, totRec = 0, totDes = 0, qRec = 0, qDes = 0;
   let menor = saldoBase, menorRot = 'início', negativos = 0;
-  const linhas = [], labels = [], serieRec = [], serieDes = [], serieSaldo = [];
+  const linhas = [], labels = [], serieRec = [], serieDes = [], serieSaldo = [], serieDsem = [];
   const lista = [...buckets.values()];
   const pdfRows = [];
-  const maxMov = Math.max(1, ...lista.map(b => Math.max(b.rec, b.des)));
   lista.forEach(b => {
     saldo += b.rec - b.des;
+    b.saldo = saldo;
     totRec += b.rec; totDes += b.des; qRec += b.qRec; qDes += b.qDes;
     const rot = _ffRotulo(b, modo);
     if (saldo < menor) { menor = saldo; menorRot = rot; }
     if (saldo < -0.005) negativos++;
     labels.push(rot); serieRec.push(Math.round(b.rec * 100) / 100); serieDes.push(Math.round(b.des * 100) / 100); serieSaldo.push(Math.round(saldo * 100) / 100);
+    serieDsem.push(modo === 'dia' ? _FF_DSEM[_ffDow(b.ini)] : '');
     const temMov = b.rec > 0.005 || b.des > 0.005;
     if (ocultarZero && !temMov) return;
     const res = b.rec - b.des;
-    pdfRows.push({ rot, dsem: modo === 'dia' ? ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][_ffDow(b.ini)] : '', rec: b.rec, des: b.des, res, saldo, temMov });
     const ehHoje = hoje >= b.ini && hoje <= b.fim;
+    pdfRows.push({ rot, ini: b.ini, fim: b.fim, ehHoje, dsem: modo === 'dia' ? _FF_DSEM[_ffDow(b.ini)] : '', rec: b.rec, des: b.des, res, saldo, temMov });
     const cls = [saldo < -0.005 ? 'ff-neg' : '', ehHoje ? 'ff-hoje' : ''].filter(Boolean).join(' ');
     const cel = (v, tipo, sinal, cor) => v > 0.005
       ? `<td><span class="ff-click ${cor}" title="Ver lançamentos" onclick="abrirDetalheFluxoFuturo('${b.ini}','${b.fim}','${tipo}')">${sinal} ${fmtBRL(v)}</span></td>`
       : '<td><span class="ff-zero">—</span></td>';
     linhas.push(`<tr class="${cls}">
       <td>${rot}${ehHoje && modo === 'dia' ? ' <span style="font-size:9px;color:#ea580c;font-weight:700">HOJE</span>' : ''}</td>
-      ${modo === 'dia' ? `<td class="ff-dsem">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][_ffDow(b.ini)]}</td>` : ''}
+      ${modo === 'dia' ? `<td class="ff-dsem">${_FF_DSEM[_ffDow(b.ini)]}</td>` : ''}
       ${cel(b.rec, 'receber', '+', 'ff-pos')}
       ${cel(b.des, 'pagar', '−', 'ff-negc')}
       <td>${temMov ? `<span class="ff-click ${res >= 0 ? 'ff-pos' : 'ff-negc'}" onclick="abrirDetalheFluxoFuturo('${b.ini}','${b.fim}','ambos')">${fmtDreVal(res)}</span>` : '<span class="ff-zero">—</span>'}</td>
@@ -18048,7 +18120,8 @@ function renderFluxoFuturo() {
     if (!excl.length) return 'todos os meses';
     return inc.length <= 4 ? inc.map(_ffMesLbl).join(', ') : `${inc.length} de ${mesesPeriodo.length} meses`;
   };
-  const tags = [`🏢 ${esc(nomeEmp)}`, `📅 ${esc(per.rotulo)} (${fmtDate(per.ini)} a ${fmtDate(per.fim)})`];
+  const perTxt = `${fmtDate(per.ini)} a ${fmtDate(per.fim)}`;
+  const tags = [`🏢 ${esc(nomeEmp)}`, per.rotulo === 'Datas escolhidas' ? `📅 ${perTxt}` : `📅 ${esc(per.rotulo)} (${perTxt})`];
   if (exclRec.length) tags.push(`▲ Receitas: ${faixa(exclRec)}`);
   if (exclDes.length) tags.push(`▼ Despesas: ${faixa(exclDes)}`);
 
@@ -18058,8 +18131,9 @@ function renderFluxoFuturo() {
     : `<div class="ff-alerta pos">✓ O saldo projetado permanece positivo em todo o período.</div>`;
   const colDia = modo === 'dia';
   ctx.pdf = {
-    tags, colDia, modo, labels, serieRec, serieDes, serieSaldo, rows: pdfRows,
+    tags, colDia, modo, visao, labels, serieRec, serieDes, serieSaldo, serieDsem, rows: pdfRows, perTxt, usarSaldo,
     tot: { rec: totRec, des: totDes, res: resultado, saldo },
+    num: { saldoBase, totRec, totDes, resultado, saldoFinal: saldo, menor, menorRot, qRec, qDes, negativos },
     kpis: [
       [usarSaldo ? 'Saldo inicial (contas)' : 'Ponto de partida', fmtBRL(saldoBase), '#ea580c'],
       ['Entradas previstas', '+ ' + fmtBRL(totRec), '#166534', `${qRec} parcela(s)`],
@@ -18072,6 +18146,35 @@ function renderFluxoFuturo() {
     negativo: negativos > 0
   };
 
+  const nomeAgrup = { dia: 'dia', semana: 'semana', quinzena: 'quinzena', mes: 'mês', trimestre: 'trimestre' }[modo];
+  const corSaldo = v => v < -0.005 ? '#dc2626' : '#1d4ed8';
+  const graficoHtml = (typeof Chart !== 'undefined' && labels.length > 1) ? `
+    <div class="card ff-chart-card" style="margin:0">
+      <div class="ff-ch-head">
+        <div>
+          <div class="ff-ch-tit">Evolução do saldo projetado</div>
+          <div class="ff-ch-sub">Entradas e saídas por ${nomeAgrup} · ${perTxt} · ${esc(nomeEmp)}</div>
+        </div>
+        <div class="ff-ch-stats">
+          <div class="ff-ch-stat"><span>Saldo inicial → final</span><b><span style="color:${corSaldo(saldoBase)}">${_pdK(saldoBase)}</span><span class="ff-ch-seta">→</span><span style="color:${corSaldo(saldo)}">${_pdK(saldo)}</span></b><i>${usarSaldo ? 'contas bancárias' : 'sem saldo inicial'}</i></div>
+          <div class="ff-ch-stat"><span>Resultado</span><b style="color:${resultado >= 0 ? '#166534' : '#dc2626'}">${fmtBRL(resultado)}</b><i>entradas − saídas</i></div>
+          <div class="ff-ch-stat"><span>Menor saldo</span><b style="color:${menor < 0 ? '#dc2626' : '#57534e'}">${fmtBRL(menor)}</b><i>${esc(menorRot)}</i></div>
+        </div>
+      </div>
+      <div class="ff-chart-box"><canvas id="ff-chart"></canvas></div>
+    </div>` : '';
+
+  const tabelaHtml = `
+      <div class="card ff-table-card" style="margin:0">
+        <div style="max-height:560px;overflow:auto">
+          <table class="ff-table">
+            <thead><tr><th>${{ dia: 'Data', semana: 'Semana', quinzena: 'Quinzena', mes: 'Mês', trimestre: 'Trimestre' }[modo]}</th>${colDia ? '<th style="text-align:left">Dia</th>' : ''}<th>Entradas</th><th>Saídas</th><th>Resultado</th><th>Saldo projetado</th></tr></thead>
+            <tbody>${linhas.join('') || `<tr><td colspan="${colDia ? 6 : 5}" style="text-align:center;color:#a8a29e;padding:18px">Nenhum movimento previsto com os filtros escolhidos.</td></tr>`}</tbody>
+            <tfoot><tr><td>Total</td>${colDia ? '<td></td>' : ''}<td class="ff-pos">+ ${fmtBRL(totRec)}</td><td class="ff-negc">− ${fmtBRL(totDes)}</td><td class="${resultado >= 0 ? 'ff-pos' : 'ff-negc'}">${fmtDreVal(resultado)}</td><td class="${saldo >= 0 ? '' : 'ff-negc'}">${fmtBRL(saldo)}</td></tr></tfoot>
+          </table>
+        </div>
+      </div>`;
+
   wrap.innerHTML = `
     <div class="ff-cenario">${tags.map(t => `<span class="ff-tag">${t}</span>`).join('')}</div>
     <div class="ff-kpis">
@@ -18083,20 +18186,11 @@ function renderFluxoFuturo() {
       ${kpi('Menor saldo', fmtBRL(menor), menor >= 0 ? '#57534e' : '#dc2626', esc(menorRot))}
     </div>
     ${alerta}
-    <div class="ff-grid">
-      ${typeof Chart !== 'undefined' && labels.length > 1 ? '<div class="card ff-chart-card" style="margin:0"><div class="ff-chart-box"><canvas id="ff-chart"></canvas></div></div>' : ''}
-      <div class="card ff-table-card" style="margin:0">
-        <div style="max-height:560px;overflow:auto">
-          <table class="ff-table">
-            <thead><tr><th>${{ dia: 'Data', semana: 'Semana', quinzena: 'Quinzena', mes: 'Mês', trimestre: 'Trimestre' }[modo]}</th>${colDia ? '<th style="text-align:left">Dia</th>' : ''}<th>Entradas</th><th>Saídas</th><th>Resultado</th><th>Saldo projetado</th></tr></thead>
-            <tbody>${linhas.join('') || `<tr><td colspan="${colDia ? 6 : 5}" style="text-align:center;color:#a8a29e;padding:18px">Nenhum movimento previsto com os filtros escolhidos.</td></tr>`}</tbody>
-            <tfoot><tr><td>Total</td>${colDia ? '<td></td>' : ''}<td class="ff-pos">+ ${fmtBRL(totRec)}</td><td class="ff-negc">− ${fmtBRL(totDes)}</td><td class="${resultado >= 0 ? 'ff-pos' : 'ff-negc'}">${fmtDreVal(resultado)}</td><td class="${saldo >= 0 ? '' : 'ff-negc'}">${fmtBRL(saldo)}</td></tr></tfoot>
-          </table>
-        </div>
-      </div>
-    </div>`;
+    ${visao === 'diaria'
+      ? `<div class="card" style="margin:0">${_ffHtmlDiaria(lista, ocultarZero, hoje)}</div>`
+      : `<div class="ff-grid">${graficoHtml}${tabelaHtml}</div>`}`;
 
-  // Gráfico: barras de entradas/saídas (eixo esquerdo) + linha do saldo projetado (eixo direito)
+  // Gráfico: barras de entradas (para cima) e saídas (para baixo) + linha do saldo projetado
   try {
     if (_ffChart) { _ffChart.destroy(); _ffChart = null; }
     const cv = document.getElementById('ff-chart');
@@ -18104,65 +18198,230 @@ function renderFluxoFuturo() {
   } catch (e) { console.warn('Fluxo futuro: gráfico', e); }
 }
 
-// Configuração do gráfico (tela e PDF usam a mesma): somente a linha do
-// saldo acumulado projetado, com rótulos.
+// Visão diária — mesmo desenho do Fluxo de Caixa Diário: um bloco por mês,
+// dias em três colunas, resultado do dia em verde/vermelho e total no rodapé.
+function _ffHtmlDiaria(lista, ocultarZero, hoje) {
+  const temMov = b => b.rec > 0.005 || b.des > 0.005;
+  let melhor = null, pior = null, comMov = 0;
+  lista.forEach(b => {
+    if (!temMov(b)) return;
+    comMov++;
+    const r = b.rec - b.des;
+    if (!melhor || r > melhor.r) melhor = { k: b.ini, r };
+    if (!pior || r < pior.r) pior = { k: b.ini, r };
+  });
+  if (!comMov) return '<div class="empty-state" style="padding:32px">Nenhum movimento previsto com os filtros escolhidos.</div>';
+
+  const porMes = new Map();
+  lista.forEach(b => { const ym = b.ini.slice(0, 7); if (!porMes.has(ym)) porMes.set(ym, []); porMes.get(ym).push(b); });
+
+  const cel = (v, cls, iso, tipo) => Math.abs(v) < 0.005
+    ? '<td class="fd-zero">R$ &nbsp;&nbsp;—</td>'
+    : `<td class="${cls} fd-click" title="Ver lançamentos deste dia" onclick="abrirDetalheFluxoFuturo('${iso}','${iso}','${tipo}')">${fmtBRL(v)}</td>`;
+  const fmtRes = v => v < 0 ? '(' + fmtBRL(Math.abs(v)) + ')' : fmtBRL(v);
+  const celRes = (v, vazio, iso) => vazio
+    ? '<td class="fd-res fd-res-nulo">—</td>'
+    : `<td class="fd-res ${v < 0 ? 'fd-res-neg' : 'fd-res-pos'} fd-click" title="Ver lançamentos deste dia" onclick="abrirDetalheFluxoFuturo('${iso}','${iso}','ambos')">${fmtRes(v)}</td>`;
+
+  let html = `<div class="fd-analise">
+      <span class="fd-analise-rot">Análise do período</span>
+      <span class="fd-analise-txt" style="color:#166534">Melhor dia: <strong>${fmtDate(melhor.k)}</strong> (${fmtBRL(melhor.r)})</span>
+      <span style="color:#d6d3d1">|</span>
+      <span class="fd-analise-txt" style="color:#b91c1c">Pior dia: <strong>${fmtDate(pior.k)}</strong> (${fmtBRL(pior.r)})</span>
+      <span style="color:#d6d3d1">|</span>
+      <span class="fd-analise-txt" style="color:#57534e">Dias com movimento: <strong>${comMov}</strong> de ${lista.length}</span>
+    </div>`;
+
+  porMes.forEach((dias, ym) => {
+    const [y, m] = ym.split('-').map(Number);
+    const tRec = dias.reduce((s, b) => s + b.rec, 0), tDes = dias.reduce((s, b) => s + b.des, 0), tRes = tRec - tDes;
+    const saldoFim = dias[dias.length - 1].saldo;
+    const vis = ocultarZero ? dias.filter(temMov) : dias;
+    html += `<div class="ff-dia-mes">
+      <div class="ff-dia-mes-head">
+        <div class="ff-dia-mes-tit">${meses[m]} de ${y}</div>
+        <div class="ff-dia-mes-tot">
+          <span class="r">Receita<b>${fmtBRL(tRec)}</b></span>
+          <span class="d">Despesa<b>${fmtBRL(tDes)}</b></span>
+          <span>Resultado<b>${fmtRes(tRes)}</b></span>
+          <span>Saldo em ${fmtDate(dias[dias.length - 1].ini).slice(0, 5)}<b style="color:${saldoFim < 0 ? '#fca5a5' : '#fff'}">${fmtBRL(saldoFim)}</b></span>
+        </div>
+      </div>`;
+    if (!vis.length) { html += '<div class="empty-state" style="padding:14px">Nenhum movimento previsto neste mês.</div></div>'; return; }
+    const porCol = Math.ceil(vis.length / 3);
+    html += '<div class="fd-grid">';
+    for (let c = 0; c < 3; c++) {
+      const parte = vis.slice(c * porCol, (c + 1) * porCol);
+      html += `<div><table class="fd-tabela">
+        <thead><tr><th>Dia</th><th class="fd-rec">Receita</th><th class="fd-des">Despesa</th><th>Resultado do dia</th></tr></thead><tbody>`;
+      parte.forEach(b => {
+        const iso = b.ini, dow = _ffDow(iso);
+        const classes = [];
+        if (iso === hoje) classes.push('fd-hoje');
+        if (melhor && iso === melhor.k) classes.push('fd-melhor');
+        if (dow === 0 || dow === 6) classes.push('fd-fds');
+        html += `<tr class="${classes.join(' ')}">
+          <td class="fd-dia">${Number(iso.slice(8))}<small>${_FF_DSEM[dow]}</small></td>${cel(b.rec, 'fd-rec', iso, 'receber')}${cel(b.des, 'fd-des', iso, 'pagar')}${celRes(b.rec - b.des, !temMov(b), iso)}</tr>`;
+      });
+      if (c === 2) {
+        html += `<tr class="fd-total">
+          <td class="fd-dia">Total</td>
+          <td class="fd-rec">${fmtBRL(tRec)}</td>
+          <td class="fd-des">${fmtBRL(tDes)}</td>
+          <td class="fd-res ${tRes < 0 ? 'fd-res-neg' : 'fd-res-pos'}">${fmtRes(tRes)}</td></tr>`;
+      }
+      html += '</tbody></table></div>';
+    }
+    html += '</div></div>';
+  });
+  return html;
+}
+
+// Ajusta os dois eixos para o zero ficar na mesma altura (saldo à esquerda,
+// entradas/saídas à direita), com valores redondos nas marcas e as mesmas
+// linhas de grade — assim as barras nascem da linha do zero do saldo.
+function _ffNice(x) {
+  if (!(x > 0)) return 0;
+  const p = Math.pow(10, Math.floor(Math.log10(x)));
+  for (const m of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= x - 1e-9) return m * p;
+  return 10 * p;
+}
+function _ffEixosAlinhados(aMin, aMax, bMin, bMax, partes) {
+  const N = partes || 6;
+  const lim = (mn, mx) => ({ neg: Math.max(0, -mn) * 1.15, pos: Math.max(0, mx) * 1.12 });
+  const A = lim(aMin, aMax), B = lim(bMin, bMax);
+  const passo = (e, kn, kp) => {
+    if ((e.neg > 0 && kn === 0) || (e.pos > 0 && kp === 0)) return null;
+    const st = _ffNice(Math.max(kn ? e.neg / kn : 0, kp ? e.pos / kp : 0));
+    return st > 0 ? st : 1;
+  };
+  let melhor = null;
+  for (let tot = Math.max(4, N - 2); tot <= N + 1; tot++) {
+    for (let kn = 0; kn <= tot; kn++) {
+      const kp = tot - kn;
+      const sa = passo(A, kn, kp), sb = passo(B, kn, kp);
+      if (sa === null || sb === null) continue;
+      // Quanto do eixo fica sem uso (quanto menor, melhor aproveitado)
+      const sobra = (tot * sa) / Math.max(A.neg + A.pos, 1e-9) + (tot * sb) / Math.max(B.neg + B.pos, 1e-9);
+      if (!melhor || sobra < melhor.sobra - 1e-9) melhor = { sobra, kn, kp, sa, sb };
+    }
+  }
+  if (!melhor) melhor = { kn: 1, kp: N - 1, sa: _ffNice(A.pos || A.neg || 1), sb: _ffNice(B.pos || B.neg || 1) };
+  return {
+    a: { min: -melhor.kn * melhor.sa, max: melhor.kp * melhor.sa, step: melhor.sa },
+    b: { min: -melhor.kn * melhor.sb, max: melhor.kp * melhor.sb, step: melhor.sb }
+  };
+}
+
+// Configuração do gráfico (tela, PDF e impressão do gráfico usam a mesma):
+// barras de entradas (verde, para cima) e saídas (vermelho, para baixo) e a
+// linha do saldo acumulado projetado, com rótulos nos pontos-chave.
 function _ffChartConfig(d, impressao) {
   const n = d.labels.length;
-  const passo = Math.max(1, Math.ceil(n / (impressao ? 14 : 12)));
+  const todos = n <= (impressao ? 14 : 12);
   const iMin = d.serieSaldo.reduce((m, v, i, a) => v < a[m] ? i : m, 0);
   const iMax = d.serieSaldo.reduce((m, v, i, a) => v > a[m] ? i : m, 0);
-  const marca = i => i === 0 || i === n - 1 || i === iMin || i === iMax || (i % passo === 0 && n - 1 - i >= passo / 2);
-  const azul = '#1d4ed8', verm = '#dc2626';
+  const marca = i => todos || i === 0 || i === n - 1 || i === iMin || i === iMax;
+  const azul = '#1d4ed8', verm = '#dc2626', verde = '#16a34a';
+  const sai = d.serieDes.map(v => -v);
+  const temNeg = d.serieSaldo.some(v => v < 0);
+  const ax = _ffEixosAlinhados(Math.min(...d.serieSaldo), Math.max(...d.serieSaldo), Math.min(0, ...sai), Math.max(0, ...d.serieRec), impressao ? 8 : 6);
+  const fonte = "'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif";
+
+  // Linha tracejada do zero + leve faixa vermelha abaixo dele quando há saldo negativo
+  const zeroPlugin = {
+    id: 'ffZero',
+    beforeDatasetsDraw(ch) {
+      const y = ch.scales.y; if (!y) return;
+      const py = y.getPixelForValue(0);
+      const { left, right, top, bottom } = ch.chartArea;
+      if (py < top || py > bottom) return;
+      const g = ch.ctx; g.save();
+      if (temNeg) { g.fillStyle = 'rgba(220,38,38,.035)'; g.fillRect(left, py, right - left, bottom - py); }
+      g.strokeStyle = '#a8a29e'; g.lineWidth = 1; g.setLineDash([4, 3]);
+      g.beginPath(); g.moveTo(left, py); g.lineTo(right, py); g.stroke();
+      g.restore();
+    }
+  };
+
   return {
-    plugins: _pdPlugins(),
+    plugins: [..._pdPlugins(), zeroPlugin],
     data: {
       labels: d.labels,
       datasets: [
-        { type: 'line', label: 'Saldo acumulado projetado', data: d.serieSaldo,
-          borderColor: azul, borderWidth: 2.5, tension: 0, fill: true,
-          backgroundColor: c => {
-            const { chart } = c; const { ctx: g, chartArea } = chart;
-            if (!chartArea) return 'rgba(29,78,216,.08)';
-            const gr = g.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-            gr.addColorStop(0, 'rgba(29,78,216,.20)'); gr.addColorStop(1, 'rgba(29,78,216,0)');
-            return gr;
-          },
+        { type: 'bar', label: 'Entradas', data: d.serieRec, yAxisID: 'y1', stack: 'mov', order: 2,
+          backgroundColor: 'rgba(22,163,74,.80)', hoverBackgroundColor: verde, borderRadius: 3, maxBarThickness: 26,
+          pointStyle: 'rectRounded', datalabels: { display: false } },
+        { type: 'bar', label: 'Saídas', data: sai, yAxisID: 'y1', stack: 'mov', order: 3,
+          backgroundColor: 'rgba(220,38,38,.74)', hoverBackgroundColor: verm, borderRadius: 3, maxBarThickness: 26,
+          pointStyle: 'rectRounded', datalabels: { display: false } },
+        { type: 'line', label: 'Saldo projetado', data: d.serieSaldo, yAxisID: 'y', order: 0,
+          borderColor: azul, borderWidth: impressao ? 3.4 : 2.6, ...(n <= 40 ? { cubicInterpolationMode: 'monotone' } : { tension: 0 }),
+          fill: { target: { value: 0 }, above: 'rgba(29,78,216,.07)', below: 'rgba(220,38,38,.10)' },
           segment: { borderColor: c => (c.p1.parsed.y < 0 || c.p0.parsed.y < 0) ? verm : azul },
-          pointRadius: c => marca(c.dataIndex) ? 3.5 : (n <= 45 ? 2 : 0),
-          pointHoverRadius: 5,
-          pointBackgroundColor: c => (d.serieSaldo[c.dataIndex] < 0 ? verm : azul), pointBorderColor: '#fff', pointBorderWidth: 1.5,
+          pointRadius: c => marca(c.dataIndex) ? (impressao ? 5 : 4) : 0,
+          pointHoverRadius: 6, pointHitRadius: 8,
+          pointBackgroundColor: c => (d.serieSaldo[c.dataIndex] < 0 ? verm : azul), pointBorderColor: '#fff', pointBorderWidth: 2,
           datalabels: {
-            display: c => marca(c.dataIndex),
-            align: c => c.dataIndex === iMin ? 'bottom' : 'top', anchor: 'center', offset: 8, clip: false, color: '#fff',
-            backgroundColor: c => (d.serieSaldo[c.dataIndex] < 0 ? verm : (c.dataIndex === iMin ? '#b45309' : azul)), borderRadius: 4,
-            padding: { top: 2, bottom: 2, left: 6, right: 6 },
-            font: { size: impressao ? 9.5 : 10.5, weight: '700', family: 'DM Mono, monospace' }, formatter: v => _pdK(v)
+            display: c => marca(c.dataIndex) ? 'auto' : false,
+            align: c => c.dataIndex === iMin ? 'bottom' : 'top', anchor: 'center', offset: 9, clip: false, color: '#fff',
+            backgroundColor: c => (d.serieSaldo[c.dataIndex] < 0 ? verm : (c.dataIndex === iMin ? '#b45309' : azul)), borderRadius: 5,
+            padding: { top: 3, bottom: 3, left: 7, right: 7 },
+            font: { size: impressao ? 14 : 10.5, weight: '700', family: 'DM Mono, monospace' }, formatter: v => _pdK(v)
           } }
       ]
     },
     options: {
-      responsive: !impressao, maintainAspectRatio: false, animation: false, devicePixelRatio: impressao ? 2 : undefined,
-      layout: { padding: { top: 28, right: 24, left: 8, bottom: 0 } },
+      responsive: !impressao, maintainAspectRatio: false, animation: impressao ? false : { duration: 450 }, devicePixelRatio: impressao ? 2 : undefined,
+      layout: { padding: { top: 6, right: 8, left: 4, bottom: 0 } },
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: { display: false },
+        legend: {
+          display: true, position: 'top', align: 'end',
+          labels: { usePointStyle: true, boxWidth: impressao ? 12 : 9, boxHeight: impressao ? 12 : 9, padding: impressao ? 22 : 16, color: '#44403c', font: { size: impressao ? 15 : 11.5, weight: '600', family: fonte } }
+        },
         tooltip: {
-          backgroundColor: '#1f2937', padding: 10, titleFont: { weight: '700' }, bodyFont: { family: 'DM Mono, monospace' },
+          backgroundColor: '#111827', padding: 12, cornerRadius: 8, usePointStyle: true, boxPadding: 5,
+          titleFont: { weight: '700', size: 12, family: fonte }, bodyFont: { family: 'DM Mono, monospace', size: 11.5 },
+          footerFont: { family: 'DM Mono, monospace', size: 11.5, weight: '700' }, footerMarginTop: 8,
+          itemSort: (a, b) => a.datasetIndex - b.datasetIndex,
+          filter: it => it.dataset.type === 'line' || Math.abs(it.raw) > 0.005,
           callbacks: {
-            label: c => ` Saldo acumulado: ${fmtBRL(c.raw)}`,
-            afterLabel: c => { const r = d.serieRec[c.dataIndex] || 0, x = d.serieDes[c.dataIndex] || 0; return (r || x) ? ` Entradas: ${fmtBRL(r)}  ·  Saídas: ${fmtBRL(x)}` : ''; }
+            title: it => it.length ? (it[0].label + (d.serieDsem && d.serieDsem[it[0].dataIndex] ? ' · ' + d.serieDsem[it[0].dataIndex] : '')) : '',
+            label: c => c.dataset.type === 'line' ? ` Saldo projetado: ${fmtBRL(c.raw)}` : ` ${c.dataset.label}: ${fmtBRL(Math.abs(c.raw))}`,
+            footer: it => { if (!it.length) return ''; const i = it[0].dataIndex; return `Resultado: ${fmtBRL((d.serieRec[i] || 0) - (d.serieDes[i] || 0))}`; }
           }
         }
       },
       scales: {
-        x: { grid: { display: false }, border: { color: '#e7e5e4' }, ticks: { color: '#78716c', font: { size: impressao ? 9 : 10 }, maxRotation: 0, autoSkip: true, maxTicksLimit: impressao ? 16 : 14 } },
-        y: { position: 'left', grace: '12%', border: { display: false },
-             grid: { color: c => c.tick.value === 0 ? '#a8a29e' : '#f1efed', lineWidth: c => c.tick.value === 0 ? 1.2 : 1 },
-             title: { display: true, text: 'Saldo acumulado', color: '#78716c', font: { size: 10, weight: '600' } },
-             ticks: { color: '#78716c', font: { size: 10 }, callback: v => _pdK(v) } }
+        x: { stacked: true, grid: { display: false }, border: { color: '#d6d3d1' },
+             ticks: { color: '#78716c', font: { size: impressao ? 14 : 10.5, family: fonte }, maxRotation: 0, autoSkip: true, maxTicksLimit: impressao ? 16 : 12,
+                      callback(v) { const l = String(this.getLabelForValue(v)); return d.modo === 'dia' ? l.slice(0, 5) : l; } } },
+        y: { position: 'left', min: ax.a.min, max: ax.a.max, border: { display: false },
+             grid: { color: '#f1efed', drawTicks: false },
+             title: { display: true, text: 'Saldo projetado', color: azul, font: { size: impressao ? 14 : 11, weight: '700', family: fonte } },
+             ticks: { color: '#57534e', padding: 8, stepSize: ax.a.step, font: { size: impressao ? 14 : 10.5 }, callback: v => _pdK(v) } },
+        y1: { position: 'right', stacked: true, min: ax.b.min, max: ax.b.max, border: { display: false }, grid: { display: false },
+              title: { display: true, text: 'Entradas ▲ / Saídas ▼', color: '#78716c', font: { size: impressao ? 14 : 11, weight: '600', family: fonte } },
+              ticks: { color: '#a8a29e', padding: 8, stepSize: ax.b.step, font: { size: impressao ? 14 : 10.5 }, callback: v => _pdK(Math.abs(v)) } }
       }
     }
   };
+}
+
+// Desenha o gráfico fora da tela, em alta resolução, e devolve a imagem (PNG)
+function _ffGraficoImg(d, w, h) {
+  if (typeof Chart === 'undefined' || !d || d.labels.length < 2) return '';
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  cv.style.cssText = `position:fixed;left:-99999px;top:0;width:${w}px;height:${h}px`;
+  document.body.appendChild(cv);
+  try {
+    const ch = new Chart(cv.getContext('2d'), _ffChartConfig(d, true));
+    const img = ch.toBase64Image('image/png', 1);
+    ch.destroy();
+    return img;
+  } finally { cv.remove(); }
 }
 
 // ── PDF do Fluxo de Caixa Futuro (retrato ou paisagem) ──
@@ -18173,17 +18432,7 @@ function ffImprimir(orientacao) {
   const e = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   // Gráfico desenhado em alta resolução só para o PDF
   let imgChart = '';
-  try {
-    if (typeof Chart !== 'undefined' && d.labels.length > 1) {
-      const cv = document.createElement('canvas');
-      cv.width = paisagem ? 1500 : 1050; cv.height = paisagem ? 430 : 420;
-      cv.style.cssText = `position:fixed;left:-99999px;top:0;width:${cv.width}px;height:${cv.height}px`;
-      document.body.appendChild(cv);
-      const ch = new Chart(cv.getContext('2d'), _ffChartConfig(d, true));
-      imgChart = ch.toBase64Image('image/png', 1);
-      ch.destroy(); cv.remove();
-    }
-  } catch (err) { console.warn('PDF fluxo futuro: gráfico', err); }
+  try { imgChart = _ffGraficoImg(d, paisagem ? 1500 : 1050, paisagem ? 460 : 470); } catch (err) { console.warn('PDF fluxo futuro: gráfico', err); }
   const nomeTit = { dia: 'Data', semana: 'Semana', quinzena: 'Quinzena', mes: 'Mês', trimestre: 'Trimestre' }[d.modo];
   const linhas = d.rows.map(r => `<tr class="${r.saldo < -0.005 ? 'neg' : ''}">
     <td>${e(r.rot)}</td>${d.colDia ? `<td class="ds">${r.dsem}</td>` : ''}
@@ -18249,6 +18498,350 @@ function ffImprimir(orientacao) {
   const imprimir = () => { if (impresso) return; impresso = true; try { win.focus(); win.print(); } catch (err) {} };
   win.onload = () => setTimeout(imprimir, 300);
   setTimeout(imprimir, 1200);
+}
+
+// ── Imprimir somente o gráfico do Fluxo de Caixa Futuro (A4 paisagem) ──
+function ffImprimirGrafico() {
+  const d = _ffCtx && _ffCtx.pdf;
+  if (!d) { alert('Abra o Fluxo de Caixa Futuro antes de imprimir o gráfico.'); return; }
+  if (typeof Chart === 'undefined') { alert('O gráfico ainda não carregou. Aguarde alguns segundos e tente de novo.'); return; }
+  if (d.labels.length < 2) { alert('O período escolhido tem só um ponto. Aumente o período para desenhar o gráfico.'); return; }
+  let img = '';
+  try { img = _ffGraficoImg(d, 1600, 760); } catch (err) { console.warn('Gráfico fluxo futuro', err); }
+  if (!img) { alert('Não foi possível desenhar o gráfico.'); return; }
+  const e = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const n = d.num;
+  const agora = new Date();
+  const emitido = agora.toLocaleDateString('pt-BR') + ' ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const empNome = _ffCtx.emp ? empresaNome(_ffCtx.emp) : ((db.empresas || []).map(x => x.apelido || x.nome).join(' / ') || 'Consolidado');
+  const nomeAgrup = { dia: 'dia', semana: 'semana', quinzena: 'quinzena', mes: 'mês', trimestre: 'trimestre' }[d.modo];
+  const stat = (lbl, val, cor, sub) => `<div class="st"><span>${e(lbl)}</span><b style="color:${cor}">${e(val)}</b>${sub ? `<i>${e(sub)}</i>` : ''}</div>`;
+  const css = `
+    @page { size: A4 landscape; margin: 10mm; }
+    * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    html, body { margin:0; }
+    body { font-family:'Segoe UI', Arial, sans-serif; color:#1f2937; font-size:10.5px; }
+    .pg { display:flex; flex-direction:column; height:188mm; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:9px; border-bottom:3px solid #ea580c; }
+    .emp { display:flex; align-items:center; gap:12px; } .emp img { width:46px; height:46px; border-radius:11px; }
+    .emp-nome { font-size:15px; font-weight:800; } .emp-sub { font-size:10px; color:#78716c; margin-top:2px; }
+    .tit { text-align:right; } .tit h1 { margin:0; font-size:17px; letter-spacing:.8px; color:#ea580c; } .tit div { font-size:9.5px; color:#78716c; margin-top:3px; }
+    .tags { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+    .tag { font-size:9.5px; padding:3px 9px; border-radius:20px; background:#fff1e6; color:#9a3412; border:1px solid #fed7aa; }
+    .stats { display:grid; grid-template-columns:repeat(5,1fr); border:1px solid #e7e5e4; border-radius:9px; overflow:hidden; margin-bottom:8px; }
+    .st { padding:6px 11px; } .st + .st { border-left:1px solid #e7e5e4; }
+    .st span { display:block; font-size:8px; text-transform:uppercase; letter-spacing:.5px; color:#78716c; font-weight:700; }
+    .st b { display:block; font-size:13px; font-family:Consolas,'Courier New',monospace; margin-top:2px; white-space:nowrap; }
+    .st i { display:block; font-style:normal; font-size:8.5px; color:#a8a29e; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .chart { flex:1; min-height:0; border:1px solid #e7e5e4; border-radius:10px; padding:10px 12px 6px; display:flex; flex-direction:column; }
+    .chart h2 { margin:0 0 2px; font-size:12.5px; } .chart .sub { font-size:9.5px; color:#78716c; margin-bottom:4px; }
+    .chart .img { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+    .chart img { max-width:100%; max-height:100%; }
+    .rod { margin-top:6px; font-size:8.5px; color:#a8a29e; display:flex; justify-content:space-between; }`;
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Gráfico — Fluxo de Caixa Futuro</title><style>${css}</style></head><body><div class="pg">
+    <div class="top">
+      <div class="emp"><img src="${LOGO_EMPRESA_CAIXA}" alt=""><div><div class="emp-nome">${e(empNome)}</div><div class="emp-sub">${_ffCtx.emp ? 'Empresa' : 'Consolidado (todas as empresas)'}</div></div></div>
+      <div class="tit"><h1>FLUXO DE CAIXA FUTURO</h1><div>Gráfico do saldo projetado · emitido em ${emitido}</div></div>
+    </div>
+    <div class="tags">${d.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    <div class="stats">
+      ${stat(d.usarSaldo ? 'Saldo inicial (contas)' : 'Ponto de partida', fmtBRL(n.saldoBase), '#ea580c')}
+      ${stat('Entradas previstas', '+ ' + fmtBRL(n.totRec), '#166534', n.qRec + ' parcela(s)')}
+      ${stat('Saídas previstas', '− ' + fmtBRL(n.totDes), '#dc2626', n.qDes + ' parcela(s)')}
+      ${stat('Saldo final projetado', fmtBRL(n.saldoFinal), n.saldoFinal >= 0 ? '#1d4ed8' : '#dc2626', 'em ' + fmtDate(_ffCtx.fim))}
+      ${stat('Menor saldo', fmtBRL(n.menor), n.menor >= 0 ? '#57534e' : '#dc2626', n.menorRot)}
+    </div>
+    <div class="chart">
+      <h2>Evolução do saldo projetado</h2>
+      <div class="sub">Entradas e saídas por ${nomeAgrup} · ${e(d.perTxt)}${d.negativo ? ' · ⚠️ ' + e(d.alerta) : ''}</div>
+      <div class="img"><img src="${img}" alt="Gráfico"></div>
+    </div>
+    <div class="rod"><span>Parcelas em aberto de Contas a Pagar e a Receber, pelo vencimento.${d.usarSaldo ? ' Saldo inicial = saldo atual das contas bancárias (consolidado).' : ''}</span><span>C@P Consultoria</span></div>
+  </div></body></html>`;
+  const win = window.open('', '_blank');
+  if (!win) { alert('O navegador bloqueou a janela de impressão. Libere os pop-ups para este site e tente de novo.'); return; }
+  win.document.write(html);
+  win.document.close();
+  let impresso = false;
+  const imprimir = () => { if (impresso) return; impresso = true; try { win.focus(); win.print(); } catch (err) {} };
+  win.onload = () => setTimeout(imprimir, 300);
+  setTimeout(imprimir, 1200);
+}
+
+// ── Excel do Fluxo de Caixa Futuro ──
+// Aba "Fluxo de Caixa": a tabela da tela, com saldo calculado por fórmula.
+// Aba "Resumo": filtros usados e indicadores. Aba "Lançamentos": cada parcela.
+function _ffCarregarExcelJS() {
+  if (window.ExcelJS) return Promise.resolve(true);
+  return new Promise(ok => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
+    s.onload = () => ok(!!window.ExcelJS);
+    s.onerror = () => ok(false);
+    document.head.appendChild(s);
+  });
+}
+function _ffTxt(t) { return String(t == null ? '' : t).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s+/g, ' ').trim(); }
+function _ffDataXls(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); }
+function _ffLancamentosExcel() {
+  const ctx = _ffCtx, out = [];
+  _ffParcelas(ctx, 'rec', ctx.ini, ctx.fim).forEach(({ p, d }) => out.push({
+    d, tipo: 'Entrada', emp: p.empresaId ? empresaNome(p.empresaId) : '', quem: getClienteNome(p.cliente),
+    prod: p.prod ? getProdVendaNome(p.prod) : '', cat: p.catId ? getDreCatNome(p.catId) : '', nf: p.nf || '',
+    parc: p.totalParc > 1 ? `${p.parcIdx}/${p.totalParc}` : 'Única', valor: Math.round((p.valParc || 0) * 100) / 100 }));
+  _ffParcelas(ctx, 'des', ctx.ini, ctx.fim).forEach(({ p, d }) => out.push({
+    d, tipo: 'Saída', emp: p.empresaId ? empresaNome(p.empresaId) : '', quem: getFornNome(p.forn),
+    prod: p.prod ? getProdNome(p.prod) : '', cat: p.catId ? getDreCatNome(p.catId) : '', nf: p.nf || '',
+    parc: p.totalParc > 1 ? `${p.parcIdx}/${p.totalParc}` : 'Única', valor: -Math.round((p.valParc || 0) * 100) / 100 }));
+  out.sort((a, b) => a.d.localeCompare(b.d) || (a.tipo === b.tipo ? b.valor - a.valor : (a.tipo === 'Entrada' ? -1 : 1)));
+  return out;
+}
+function _ffNomeArquivo() { return `Fluxo_Caixa_Futuro_${fmtDate(_ffCtx.ini).replace(/\//g, '-')}_a_${fmtDate(_ffCtx.fim).replace(/\//g, '-')}.xlsx`; }
+
+async function ffExportarExcel() {
+  const d = _ffCtx && _ffCtx.pdf;
+  if (!d) { alert('Abra o Fluxo de Caixa Futuro antes de exportar.'); return; }
+  const btn = document.querySelector('.ff-btn-xls');
+  const txt = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Gerando...'; }
+  try {
+    if (await _ffCarregarExcelJS()) await _ffExcelCompleto(d);
+    else await _ffExcelSimples(d);
+  } catch (err) {
+    console.error(err);
+    alert('Não foi possível gerar o Excel: ' + (err && err.message ? err.message : err));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = txt; }
+  }
+}
+
+async function _ffExcelCompleto(d) {
+  const ctx = _ffCtx, n = d.num;
+  const wb = new ExcelJS.Workbook();
+  wb.creator = 'C@P Consultoria'; wb.created = new Date();
+  const LAR = 'FFEA580C', ESC = 'FF1F2937', VERDE = 'FF166534', VERM = 'FFDC2626', CINZA = 'FF78716C', AZUL = 'FF1D4ED8';
+  const MOEDA = '"R$" #,##0.00;[Red]-"R$" #,##0.00;"—"';
+  const MOEDA_SALDO = '"R$" #,##0.00;[Red]-"R$" #,##0.00';
+  const fill = argb => ({ type: 'pattern', pattern: 'solid', fgColor: { argb } });
+  const linhaFina = { style: 'thin', color: { argb: 'FFE7E5E4' } };
+  const agora = new Date();
+  const emitido = agora.toLocaleDateString('pt-BR') + ' ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const empNome = ctx.emp ? empresaNome(ctx.emp) : 'Consolidado (todas as empresas)';
+  const nomeTit = { dia: 'Data', semana: 'Semana', quinzena: 'Quinzena', mes: 'Mês', trimestre: 'Trimestre' }[d.modo];
+  const nomeAgrup = { dia: 'Dia', semana: 'Semana', quinzena: 'Quinzena', mes: 'Mês', trimestre: 'Trimestre' }[d.modo];
+  let logoId = null;
+  try { if (typeof LOGO_EMPRESA_CAIXA === 'string' && LOGO_EMPRESA_CAIXA.startsWith('data:image/')) logoId = wb.addImage({ base64: LOGO_EMPRESA_CAIXA, extension: 'png' }); } catch (err) { logoId = null; }
+  const estiloCab = (row, nc) => {
+    row.height = 22;
+    for (let c = 1; c <= nc; c++) {
+      const cell = row.getCell(c);
+      cell.fill = fill(ESC); cell.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 10 };
+      cell.alignment = { vertical: 'middle', horizontal: c === 1 ? 'left' : (cell.value === 'Dia' || cell.value === 'Tipo' ? 'center' : 'right') };
+    }
+  };
+  const titulo = (ws, nc, sub1, sub2) => {
+    const L = String.fromCharCode(64 + nc);
+    ws.getRow(1).height = 36;
+    ws.mergeCells(`B1:${L}1`);
+    const t = ws.getCell('B1');
+    t.value = 'FLUXO DE CAIXA FUTURO'; t.font = { bold: true, size: 16, color: { argb: LAR } }; t.alignment = { vertical: 'middle' };
+    if (logoId !== null) ws.addImage(logoId, { tl: { col: 0.12, row: 0.12 }, ext: { width: 40, height: 40 } });
+    ws.mergeCells(`A2:${L}2`); ws.getCell('A2').value = sub1; ws.getCell('A2').font = { bold: true, size: 10.5, color: { argb: ESC } };
+    ws.mergeCells(`A3:${L}3`); ws.getCell('A3').value = sub2; ws.getCell('A3').font = { size: 9.5, color: { argb: CINZA } };
+    for (let c = 1; c <= nc; c++) ws.getRow(3).getCell(c).border = { bottom: { style: 'medium', color: { argb: LAR } } };
+  };
+  const cenario = d.tags.slice(2).map(_ffTxt).join('  |  ');
+
+  // ── Aba 1: Fluxo de Caixa (tabela)
+  const ws = wb.addWorksheet('Fluxo de Caixa', {
+    views: [{ state: 'frozen', ySplit: 6, showGridLines: false }],
+    pageSetup: { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: '6:6',
+                 margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 } },
+    headerFooter: { oddFooter: '&L&8C@P Consultoria&R&8Página &P de &N' }
+  });
+  const larg = [d.modo === 'dia' ? 13 : 20];
+  if (d.colDia) larg.push(7);
+  larg.push(18, 18, 18, 20);
+  ws.columns = larg.map(w => ({ width: w }));
+  const nc = larg.length;
+  const C = i => String.fromCharCode(64 + i);
+  const cRec = d.colDia ? 3 : 2, cDes = cRec + 1, cRes = cRec + 2, cSal = cRec + 3;
+  titulo(ws, nc, `${empNome}  ·  ${d.perTxt}`, `Projeção pelo vencimento  ·  Por ${nomeAgrup.toLowerCase()}  ·  Emitido em ${emitido}${cenario ? '  ·  Cenário: ' + cenario : ''}`);
+  // Linha 5: saldo de partida (o saldo de cada linha é calculado a partir dele)
+  ws.mergeCells(`A5:${C(cRes)}5`);
+  const l5 = ws.getCell('A5');
+  l5.value = d.usarSaldo ? 'Saldo inicial — saldo atual das contas bancárias (consolidado)' : 'Ponto de partida (sem saldo das contas)';
+  l5.font = { bold: true, size: 10, color: { argb: 'FF9A3412' } }; l5.alignment = { horizontal: 'right', vertical: 'middle' };
+  const s5 = ws.getCell(`${C(cSal)}5`);
+  s5.value = Math.round(n.saldoBase * 100) / 100; s5.numFmt = MOEDA_SALDO; s5.font = { bold: true, color: { argb: 'FF9A3412' } };
+  for (let c = 1; c <= nc; c++) ws.getRow(5).getCell(c).fill = fill('FFFFF1E6');
+  ws.getRow(5).height = 20;
+  // Linha 6: cabeçalho
+  const cab = [nomeTit]; if (d.colDia) cab.push('Dia'); cab.push('Entradas', 'Saídas', 'Resultado', 'Saldo projetado');
+  ws.getRow(6).values = cab; estiloCab(ws.getRow(6), nc);
+  // Dados
+  let r = 7;
+  d.rows.forEach((x, i) => {
+    const row = ws.getRow(r);
+    const per = row.getCell(1);
+    if (d.modo === 'dia') { per.value = _ffDataXls(x.ini); per.numFmt = 'dd/mm/yyyy'; } else per.value = x.rot;
+    per.alignment = { horizontal: 'left' };
+    if (d.colDia) { row.getCell(2).value = x.dsem; row.getCell(2).alignment = { horizontal: 'center' }; row.getCell(2).font = { color: { argb: 'FFA8A29E' }, size: 9.5 }; }
+    const ce = row.getCell(cRec), cs = row.getCell(cDes), cr = row.getCell(cRes), cl = row.getCell(cSal);
+    ce.value = Math.round(x.rec * 100) / 100; ce.numFmt = MOEDA; ce.font = { color: { argb: VERDE } };
+    cs.value = Math.round(x.des * 100) / 100; cs.numFmt = MOEDA; cs.font = { color: { argb: VERM } };
+    cr.value = { formula: `${C(cRec)}${r}-${C(cDes)}${r}`, result: Math.round(x.res * 100) / 100 }; cr.numFmt = MOEDA;
+    cr.font = { color: { argb: x.res < -0.005 ? VERM : VERDE } };
+    cl.value = { formula: `${C(cSal)}${r - 1}+${C(cRes)}${r}`, result: Math.round(x.saldo * 100) / 100 }; cl.numFmt = MOEDA_SALDO;
+    cl.font = { bold: true, color: { argb: x.saldo < -0.005 ? VERM : ESC } };
+    const fundo = x.saldo < -0.005 ? 'FFFEF2F2' : (i % 2 ? 'FFFAFAF9' : null);
+    for (let c = 1; c <= nc; c++) {
+      const cell = row.getCell(c);
+      if (fundo) cell.fill = fill(fundo);
+      cell.border = { bottom: linhaFina };
+    }
+    if (x.ehHoje) { per.font = { bold: true, color: { argb: LAR } }; per.note = 'Hoje'; }
+    row.height = 17;
+    r++;
+  });
+  const ultDado = r - 1;
+  if (!d.rows.length) {
+    ws.mergeCells(`A${r}:${C(nc)}${r}`);
+    ws.getCell(`A${r}`).value = 'Nenhum movimento previsto com os filtros escolhidos.';
+    ws.getCell(`A${r}`).font = { italic: true, color: { argb: CINZA } };
+    r++;
+  }
+  // Total
+  const tot = ws.getRow(r);
+  tot.getCell(1).value = 'TOTAL DO PERÍODO';
+  const temLinhas = d.rows.length > 0;
+  const soma = (col, val) => temLinhas ? { formula: `SUM(${C(col)}7:${C(col)}${ultDado})`, result: Math.round(val * 100) / 100 } : 0;
+  tot.getCell(cRec).value = soma(cRec, d.tot.rec);
+  tot.getCell(cDes).value = soma(cDes, d.tot.des);
+  tot.getCell(cRes).value = soma(cRes, d.tot.res);
+  tot.getCell(cSal).value = temLinhas ? { formula: `${C(cSal)}${ultDado}`, result: Math.round(d.tot.saldo * 100) / 100 } : Math.round(d.tot.saldo * 100) / 100;
+  for (let c = 1; c <= nc; c++) {
+    const cell = tot.getCell(c);
+    cell.fill = fill('FFF5F4F2'); cell.border = { top: { style: 'medium', color: { argb: ESC } }, bottom: { style: 'medium', color: { argb: ESC } } };
+    cell.font = { bold: true, size: 10.5, color: { argb: c === cRec ? VERDE : (c === cDes ? VERM : ESC) } };
+    if (c >= cRec) cell.numFmt = c === cSal ? MOEDA_SALDO : MOEDA;
+  }
+  tot.height = 22;
+  if (temLinhas) ws.autoFilter = { from: { row: 6, column: 1 }, to: { row: ultDado, column: nc } };
+  r += 2;
+  ws.mergeCells(`A${r}:${C(nc)}${r}`);
+  ws.getCell(`A${r}`).value = (d.negativo ? '⚠ ' : '✓ ') + d.alerta;
+  ws.getCell(`A${r}`).font = { bold: true, size: 10, color: { argb: d.negativo ? 'FF991B1B' : VERDE } };
+  ws.getCell(`A${r}`).fill = fill(d.negativo ? 'FFFEF2F2' : 'FFF0FDF4');
+  r++;
+  ws.mergeCells(`A${r}:${C(nc)}${r}`);
+  ws.getCell(`A${r}`).value = 'Parcelas em aberto de Contas a Pagar e a Receber, pelo vencimento. O saldo de cada linha = saldo da linha anterior + resultado.';
+  ws.getCell(`A${r}`).font = { size: 8.5, italic: true, color: { argb: 'FFA8A29E' } };
+
+  // ── Aba 2: Resumo
+  const wr = wb.addWorksheet('Resumo', { views: [{ showGridLines: false }], pageSetup: { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
+  wr.columns = [{ width: 32 }, { width: 22 }, { width: 34 }];
+  titulo(wr, 3, empNome, `Resumo da projeção  ·  Emitido em ${emitido}`);
+  let rr = 5;
+  const par = (lbl, val) => {
+    const row = wr.getRow(rr++);
+    row.getCell(1).value = lbl; row.getCell(1).font = { bold: true, color: { argb: CINZA } };
+    wr.mergeCells(`B${row.number}:C${row.number}`);
+    row.getCell(2).value = val; row.getCell(2).alignment = { wrapText: true, vertical: 'top' };
+  };
+  par('Empresa', empNome);
+  par('Período', d.perTxt);
+  par('Visão', (d.visao === 'diaria' ? 'Diária' : 'Tabela') + ' · por ' + nomeAgrup.toLowerCase());
+  par('Saldo das contas como partida', d.usarSaldo ? 'Sim' : 'Não');
+  par('Cenário', cenario || 'Todas as receitas e despesas do período');
+  rr++;
+  wr.getRow(rr).values = ['Indicador', 'Valor', 'Observação']; estiloCab(wr.getRow(rr), 3); rr++;
+  const ind = [
+    [d.usarSaldo ? 'Saldo inicial (contas)' : 'Ponto de partida', n.saldoBase, 'FF9A3412', d.usarSaldo ? 'todas as contas bancárias' : 'sem saldo'],
+    ['Entradas previstas', n.totRec, VERDE, `${n.qRec} parcela(s)`],
+    ['Saídas previstas', -n.totDes, VERM, `${n.qDes} parcela(s)`],
+    ['Resultado do período', n.resultado, n.resultado >= 0 ? VERDE : VERM, 'entradas − saídas'],
+    ['Saldo final projetado', n.saldoFinal, n.saldoFinal >= 0 ? AZUL : VERM, 'em ' + fmtDate(ctx.fim)],
+    ['Menor saldo', n.menor, n.menor >= 0 ? ESC : VERM, n.menorRot]
+  ];
+  ind.forEach((k, i) => {
+    const row = wr.getRow(rr++);
+    row.getCell(1).value = k[0]; row.getCell(1).font = { bold: true };
+    row.getCell(2).value = Math.round(k[1] * 100) / 100; row.getCell(2).numFmt = MOEDA_SALDO; row.getCell(2).font = { bold: true, color: { argb: k[2] } };
+    row.getCell(3).value = k[3]; row.getCell(3).font = { color: { argb: CINZA } };
+    for (let c = 1; c <= 3; c++) { row.getCell(c).border = { bottom: linhaFina }; if (i % 2) row.getCell(c).fill = fill('FFFAFAF9'); }
+    row.height = 19;
+  });
+  rr++;
+  wr.mergeCells(`A${rr}:C${rr}`);
+  wr.getCell(`A${rr}`).value = (d.negativo ? '⚠ ' : '✓ ') + d.alerta;
+  wr.getCell(`A${rr}`).font = { bold: true, color: { argb: d.negativo ? 'FF991B1B' : VERDE } };
+  wr.getCell(`A${rr}`).fill = fill(d.negativo ? 'FFFEF2F2' : 'FFF0FDF4');
+
+  // ── Aba 3: Lançamentos
+  const lanc = _ffLancamentosExcel();
+  const wl = wb.addWorksheet('Lançamentos', {
+    views: [{ state: 'frozen', ySplit: 1, showGridLines: false }],
+    pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: '1:1' }
+  });
+  wl.columns = [{ width: 12 }, { width: 6 }, { width: 10 }, { width: 18 }, { width: 34 }, { width: 28 }, { width: 26 }, { width: 11 }, { width: 9 }, { width: 16 }];
+  wl.getRow(1).values = ['Vencimento', 'Dia', 'Tipo', 'Empresa', 'Cliente / Fornecedor', 'Produto', 'Categoria DRE', 'NF', 'Parcela', 'Valor'];
+  estiloCab(wl.getRow(1), 10);
+  wl.getRow(1).getCell(8).alignment = { horizontal: 'left', vertical: 'middle' };
+  wl.getRow(1).getCell(9).alignment = { horizontal: 'center', vertical: 'middle' };
+  lanc.forEach((x, i) => {
+    const row = wl.getRow(i + 2);
+    row.values = [_ffDataXls(x.d), _FF_DSEM[_ffDow(x.d)], x.tipo, x.emp, x.quem, x.prod, x.cat, x.nf, x.parc, x.valor];
+    row.getCell(1).numFmt = 'dd/mm/yyyy';
+    row.getCell(2).alignment = { horizontal: 'center' }; row.getCell(2).font = { color: { argb: 'FFA8A29E' }, size: 9.5 };
+    row.getCell(3).alignment = { horizontal: 'center' };
+    row.getCell(3).font = { bold: true, color: { argb: x.valor >= 0 ? VERDE : VERM } };
+    row.getCell(9).alignment = { horizontal: 'center' };
+    row.getCell(10).numFmt = MOEDA_SALDO; row.getCell(10).font = { color: { argb: x.valor >= 0 ? VERDE : VERM } };
+    for (let c = 1; c <= 10; c++) { row.getCell(c).border = { bottom: linhaFina }; if (i % 2) row.getCell(c).fill = fill('FFFAFAF9'); }
+  });
+  const rl = lanc.length + 2;
+  const tl = wl.getRow(rl);
+  tl.getCell(1).value = 'TOTAL (respeita o filtro)';
+  wl.mergeCells(`A${rl}:I${rl}`);
+  const somaL = lanc.reduce((s, x) => s + x.valor, 0);
+  tl.getCell(10).value = lanc.length ? { formula: `SUBTOTAL(9,J2:J${rl - 1})`, result: Math.round(somaL * 100) / 100 } : 0;
+  tl.getCell(10).numFmt = MOEDA_SALDO;
+  for (let c = 1; c <= 10; c++) {
+    const cell = tl.getCell(c);
+    cell.fill = fill('FFF5F4F2'); cell.font = { bold: true }; cell.border = { top: { style: 'medium', color: { argb: ESC } } };
+  }
+  tl.height = 20;
+  if (lanc.length) wl.autoFilter = { from: { row: 1, column: 1 }, to: { row: lanc.length + 1, column: 10 } };
+
+  const buf = await wb.xlsx.writeBuffer();
+  const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = _ffNomeArquivo();
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+
+// Sem acesso à biblioteca completa: gera a mesma planilha, só sem cores
+async function _ffExcelSimples(d) {
+  const ok = await ccImpCarregarXLSX().then(() => true, () => false);
+  if (!ok || !window.XLSX) { alert('Não foi possível carregar o gerador de planilhas. Verifique sua conexão e tente novamente.'); return; }
+  const r2 = v => Math.round(v * 100) / 100;
+  const nomeTit = { dia: 'Data', semana: 'Semana', quinzena: 'Quinzena', mes: 'Mês', trimestre: 'Trimestre' }[d.modo];
+  const a0 = [['Fluxo de Caixa Futuro'], [(_ffCtx.emp ? empresaNome(_ffCtx.emp) : 'Consolidado') + ' · ' + d.perTxt], [],
+    [d.usarSaldo ? 'Saldo inicial (contas)' : 'Ponto de partida', r2(d.num.saldoBase)], [],
+    [nomeTit].concat(d.colDia ? ['Dia'] : [], ['Entradas', 'Saídas', 'Resultado', 'Saldo projetado'])];
+  d.rows.forEach(x => a0.push([d.modo === 'dia' ? fmtDate(x.ini) : x.rot].concat(d.colDia ? [x.dsem] : [], [r2(x.rec), r2(x.des), r2(x.res), r2(x.saldo)])));
+  a0.push(['Total'].concat(d.colDia ? [''] : [], [r2(d.tot.rec), r2(d.tot.des), r2(d.tot.res), r2(d.tot.saldo)]));
+  const a1 = [['Vencimento', 'Tipo', 'Empresa', 'Cliente / Fornecedor', 'Produto', 'Categoria DRE', 'NF', 'Parcela', 'Valor']];
+  _ffLancamentosExcel().forEach(x => a1.push([fmtDate(x.d), x.tipo, x.emp, x.quem, x.prod, x.cat, x.nf, x.parc, x.valor]));
+  const ws0 = XLSX.utils.aoa_to_sheet(a0), ws1 = XLSX.utils.aoa_to_sheet(a1);
+  ws0['!cols'] = [{ wch: 14 }].concat(d.colDia ? [{ wch: 6 }] : [], [{ wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 18 }]);
+  ws1['!cols'] = [{ wch: 12 }, { wch: 9 }, { wch: 18 }, { wch: 34 }, { wch: 28 }, { wch: 26 }, { wch: 10 }, { wch: 9 }, { wch: 15 }];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws0, 'Fluxo de Caixa');
+  XLSX.utils.book_append_sheet(wb, ws1, 'Lançamentos');
+  XLSX.writeFile(wb, _ffNomeArquivo());
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -22664,7 +23257,7 @@ async function elPagarComCartao() {
 }
 
 // ── Marcador de versão (para confirmar qual arquivo está no ar) ──
-window.APP_BUILD = '2026-10-31 · moveis-stolf · cartoes-credito';
+window.APP_BUILD = '2026-12-06 · moveis-stolf · fluxo-futuro-excel';
 (function(){ var b = document.getElementById('sidebar-build'); if (b) b.textContent = 'build ' + window.APP_BUILD; })();
 
 // Fechar modais clicando fora
