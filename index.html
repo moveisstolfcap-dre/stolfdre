@@ -271,6 +271,14 @@ body.menu-oculto .main { padding-top:60px; }
 #page-analise-extrato table.ae-t td.desc { min-width:240px; }
 /* lado a lado */
 #page-analise-extrato .ae-seg-sm button { height:30px; padding:0 11px; font-size:12px; }
+#page-analise-extrato .ae-passo-tp { flex-wrap:wrap; }
+#page-analise-extrato .ae-passo-tp .ae-seg-tp { margin-left:auto; text-transform:none; letter-spacing:0; }
+#page-analise-extrato .ae-passo-tp em b.ent { color:#067647; }
+#page-analise-extrato .ae-passo-tp em b.sai { color:#B42318; }
+#page-analise-extrato .ae-seg-tp button.tp-entrada.ativo { background:#079455; }
+#page-analise-extrato .ae-seg-tp button.tp-saida.ativo { background:#D92D20; }
+#page-analise-extrato .ae-seg-tp button.tp-entrada:not(.ativo) { color:#067647; }
+#page-analise-extrato .ae-seg-tp button.tp-saida:not(.ativo) { color:#B42318; }
 #page-analise-extrato table.ae-lado td { vertical-align:top; padding:8px 10px; }
 #page-analise-extrato table.ae-lado td.dt { white-space:nowrap; width:92px; }
 #page-analise-extrato table.ae-lado { table-layout:fixed; min-width:1050px; }
@@ -2284,9 +2292,85 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
 .gt2-grp-l { white-space:nowrap; overflow:hidden; }
 .gt2-grp-l .q { overflow:hidden; text-overflow:ellipsis; }
 
+/* ══════════ PRINTS DIÁRIOS — BANCOS / CAIXAS (prb-*) ══════════ */
+/* Palco fora da tela onde a cópia da tela de Bancos é montada para virar imagem */
+.prb-stage { position:fixed; left:-30000px; top:0; width:1560px; padding:24px 30px 6px; background:#faf9f7; color:#1f2937; font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; pointer-events:none; }
+.prb-stage .cxb-head-acts, .prb-stage .cxb-add, .prb-stage .cxb-acts, .prb-stage #btn-corrigir-orfaos { display:none !important; }
+.prb-stage .cxb-card { box-shadow:none !important; transform:none !important; }
+.prb-carimbo { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; padding:9px 16px; border-radius:10px; background:#fff; border:1px solid #e7e5e4; font-size:12.5px; color:#57534e; }
+.prb-carimbo b { color:#1c1917; }
+.prb-carimbo .prb-carimbo-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#ea580c; margin-right:8px; vertical-align:middle; }
+
+/* Tela */
+#page-prints-bancos .prb-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+#page-prints-bancos .prb-head .page-title { font-family:'Sora',sans-serif; font-size:22px; font-weight:800; letter-spacing:-.4px; color:#1c1917; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.prb-head-acts { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.prb-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:18px; }
+.prb-st { background:#fff; border:1px solid #ece9e5; border-radius:14px; padding:14px 16px; min-width:0; }
+.prb-st > span { display:block; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.7px; color:#a8a29e; }
+.prb-st > b { display:block; font-family:'Sora',sans-serif; font-size:17px; font-weight:800; color:#1c1917; margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prb-st > b.ok { color:#16a34a; } .prb-st > b.esp { color:#d97706; } .prb-st > b.off { color:#a8a29e; }
+.prb-st > small { display:block; font-size:12px; color:#78716c; margin-top:3px; }
+.prb-cfg { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:8px; }
+.prb-cfg label { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:#57534e; cursor:pointer; }
+.prb-cfg input[type=checkbox] { width:auto !important; margin:0; }
+.prb-cfg input[type=time] { width:auto !important; margin:0; height:32px; border:1px solid #e7e5e4; border-radius:8px; padding:0 8px; font-family:'DM Mono',monospace; font-size:13px; background:#fff; }
+.prb-cfg button { height:32px; padding:0 12px; border-radius:8px; border:1px solid #ea580c; background:#fff; color:#ea580c; font-weight:700; font-size:12px; cursor:pointer; font-family:inherit; }
+.prb-cfg button:hover { background:#fff1e6; }
+.prb-toolbar { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:4px 2px 14px; }
+.prb-toolbar .cxb-filtros { display:flex; gap:10px; flex-wrap:wrap; }
+
+.prb-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px; margin-bottom:24px; }
+.prb-card { background:#fff; border:1px solid #ece9e5; border-radius:14px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; transition:transform .18s, box-shadow .18s, border-color .18s; }
+.prb-card:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(28,25,23,.10); border-color:#fdba74; }
+.prb-thumb { position:relative; aspect-ratio:2 / 1; background:#f5f4f2; overflow:hidden; border-bottom:1px solid #f0eeeb; }
+.prb-thumb img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
+.prb-thumb .prb-zoom { position:absolute; right:8px; bottom:8px; width:30px; height:30px; border-radius:8px; background:rgba(28,25,23,.72); color:#fff; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .15s; }
+.prb-thumb .prb-zoom svg { width:15px; height:15px; }
+.prb-card:hover .prb-zoom { opacity:1; }
+.prb-info { padding:11px 14px 13px; display:flex; flex-direction:column; gap:5px; }
+.prb-l1 { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.prb-dia { font-family:'Sora',sans-serif; font-weight:800; font-size:15px; color:#1c1917; }
+.prb-dia span { font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; font-size:12px; color:#a8a29e; margin-left:4px; text-transform:capitalize; }
+.prb-tag { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; padding:2px 9px; border-radius:20px; white-space:nowrap; }
+.prb-tag.auto { background:#dcfce7; color:#166534; }
+.prb-tag.manual { background:#e0e7ff; color:#3730a3; }
+.prb-tag.atraso { background:#fef3c7; color:#92400e; }
+.prb-saldo { font-family:'DM Mono',monospace; font-size:15px; font-weight:500; color:#16a34a; }
+.prb-saldo.neg { color:#dc2626; }
+.prb-meta { font-size:11.5px; color:#a8a29e; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prb-card.vazio { cursor:default; background:#fcfbfa; border-style:dashed; }
+.prb-card.vazio:hover { transform:none; box-shadow:none; border-color:#e7e5e4; }
+.prb-card.vazio .prb-thumb { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:#c4bfba; font-size:12px; font-weight:600; background:repeating-linear-gradient(135deg,#faf9f7 0 10px,#f5f4f2 10px 20px); }
+.prb-card.vazio .prb-thumb svg { width:26px; height:26px; }
+.prb-card.agendado .prb-thumb { color:#d97706; }
+.prb-vazio-geral { grid-column:1 / -1; text-align:center; padding:48px 20px; color:#a8a29e; background:#fff; border:1px dashed #e7e5e4; border-radius:14px; }
+.prb-vazio-geral div { font-size:34px; margin-bottom:6px; }
+
+/* Visualizador (lightbox) */
+.prb-lb { position:fixed; inset:0; z-index:9000; background:rgba(12,10,9,.82); display:none; align-items:center; justify-content:center; padding:24px; }
+.prb-lb.open { display:flex; }
+.prb-lb-box { background:#fff; border-radius:16px; width:min(1600px,100%); max-height:100%; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.4); }
+.prb-lb-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-bottom:1px solid #f0eeeb; flex-wrap:wrap; }
+.prb-lb-tit { font-family:'Sora',sans-serif; font-weight:800; font-size:16px; color:#1c1917; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.prb-lb-tit small { font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; font-size:12px; color:#a8a29e; }
+.prb-lb-acts { display:flex; gap:6px; align-items:center; }
+.prb-lb-acts button { height:34px; min-width:34px; padding:0 11px; border-radius:9px; border:1px solid #e7e5e4; background:#fff; color:#1c1917; font-weight:700; font-size:12.5px; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:6px; }
+.prb-lb-acts button:hover:not(:disabled) { border-color:#ea580c; color:#ea580c; }
+.prb-lb-acts button:disabled { opacity:.35; cursor:default; }
+.prb-lb-acts button.del:hover { border-color:#dc2626; color:#dc2626; }
+.prb-lb-acts svg { width:15px; height:15px; }
+.prb-lb-body { overflow:auto; background:#faf9f7; flex:1; min-height:0; position:relative; }
+.prb-lb-body img { display:block; width:100%; height:auto; }
+.prb-lb-carregando { position:absolute; top:12px; left:50%; transform:translateX(-50%); background:rgba(28,25,23,.8); color:#fff; font-size:12px; font-weight:600; padding:6px 12px; border-radius:20px; }
+.prb-lb-contas { display:flex; flex-wrap:wrap; gap:6px 16px; padding:10px 16px; border-top:1px solid #f0eeeb; font-size:12px; color:#57534e; }
+.prb-lb-contas span b { font-family:'DM Mono',monospace; font-weight:500; color:#16a34a; margin-left:4px; }
+.prb-lb-contas span b.neg { color:#dc2626; }
+@media (max-width:700px) { .prb-lb { padding:8px; } }
+
 /* ══════════ BANCOS / CAIXAS — layout profissional (cxb-*) ══════════ */
-#page-bancos .cxb-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
-#page-bancos .cxb-head .page-title { font-family:'Sora',sans-serif; font-size:22px; font-weight:800; letter-spacing:-.4px; color:#1c1917; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+#page-bancos .cxb-head, .prb-stage .cxb-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+#page-bancos .cxb-head .page-title, .prb-stage .cxb-head .page-title { font-family:'Sora',sans-serif; font-size:22px; font-weight:800; letter-spacing:-.4px; color:#1c1917; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
 .cxb-pill { display:inline-flex; align-items:center; gap:6px; padding:3px 11px; border-radius:20px; font-size:11.5px; font-weight:700; background:#f5f5f4; color:#57534e; border:1px solid #e7e5e4; font-family:'Plus Jakarta Sans',sans-serif; letter-spacing:0; }
 .cxb-pill i { width:7px; height:7px; border-radius:50%; background:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,.15); }
 .cxb-head-acts { display:flex; gap:8px; flex-wrap:wrap; }
@@ -2503,10 +2587,14 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
         <span>Contas a Pagar</span>
         <span class="nav-group-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
-      <div class="nav-group-items" id="grp-pagar" style="max-height:660px">
+      <div class="nav-group-items" id="grp-pagar" style="max-height:720px">
         <div class="nav-sub-item" onclick="showPage('bancos')" id="nav-bancos">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
           Bancos / Caixas
+        </div>
+        <div class="nav-sub-item" onclick="showPage('prints-bancos')" id="nav-prints-bancos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Prints diários (Bancos)
         </div>
         <div class="nav-sub-item" onclick="showPage('transferencias')" id="nav-transferencias">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
@@ -4423,6 +4511,49 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
           </div>
         </div>
         <div id="fluxo-banco-wrap"></div>
+      </div>
+    </div>
+
+
+    <!-- ══ PRINTS DIÁRIOS — BANCOS / CAIXAS ══ -->
+    <div class="page" id="page-prints-bancos">
+      <div class="prb-head">
+        <div>
+          <div class="page-title">Prints diários · Bancos <span class="cxb-pill"><i></i><span id="prb-pill">Automático às 07:00</span></span></div>
+          <div class="page-sub" style="margin-bottom:0">Uma foto da tela Bancos / Caixas por dia, tirada sozinha no horário agendado. Clique na miniatura para ampliar.</div>
+        </div>
+        <div class="prb-head-acts">
+          <button class="cxb-btn-sec" onclick="showPage('bancos')" title="Abrir a tela Bancos / Caixas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> Ver tela ao vivo</button>
+          <button class="btn-novo" id="prb-btn-agora" onclick="prbTirarAgora()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Tirar print agora
+          </button>
+        </div>
+      </div>
+
+      <div class="prb-stats" id="prb-stats"></div>
+
+      <div class="prb-toolbar">
+        <div class="cxb-sec-tit">Últimos 30 dias <small id="prb-qtd"></small></div>
+        <div class="cxb-sec-sub">Os prints com mais de 30 dias são apagados sozinhos</div>
+      </div>
+      <div class="prb-grid" id="prb-grid"></div>
+
+      <!-- Visualizador -->
+      <div class="prb-lb" id="prb-lb" onclick="if(event.target===this)prbFechar()">
+        <div class="prb-lb-box">
+          <div class="prb-lb-head">
+            <div class="prb-lb-tit" id="prb-lb-tit"></div>
+            <div class="prb-lb-acts">
+              <button type="button" id="prb-lb-ant" onclick="prbNavegar(1)" title="Dia anterior (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button type="button" id="prb-lb-prox" onclick="prbNavegar(-1)" title="Dia seguinte (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+              <button type="button" onclick="prbBaixar()" title="Baixar a imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Baixar</button>
+              <button type="button" class="del" id="prb-lb-del" onclick="prbExcluir()" title="Excluir este print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
+              <button type="button" onclick="prbFechar()" title="Fechar (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+            </div>
+          </div>
+          <div class="prb-lb-body" id="prb-lb-body"><img id="prb-lb-img" alt="Print da tela Bancos / Caixas"></div>
+          <div class="prb-lb-contas" id="prb-lb-contas"></div>
+        </div>
       </div>
     </div>
 
@@ -6741,6 +6872,7 @@ function paginaOculta(p) { return PAGINAS_OCULTAS.includes(p); }
 const PAGES_CONFIG = [
   { id:'dashboard',         label:'Dashboard',           grupo:'geral'   },
   { id:'bancos',            label:'Bancos / Caixas',     grupo:'pagar'   },
+  { id:'prints-bancos',     label:'Prints diários (Bancos)', grupo:'pagar' },
   { id:'transferencias',    label:'Transferência entre Contas', grupo:'pagar' },
   { id:'analise-extrato',   label:'Análise de Extrato Financeiro', grupo:'pagar' },
   { id:'fluxo-futuro',      label:'Fluxo de Caixa Futuro',grupo:'pagar'  },
@@ -7607,6 +7739,7 @@ function showPage(p) {
   if (p === 'cartoes')        ccAbrirPagina();
   if (p === 'custos-fixos')   renderCustosFixos();
   if (p === 'bancos')         { renderBancos(); renderFluxoBancoDiario(); }
+  if (p === 'prints-bancos')  renderPrintsBancos();
   if (p === 'transferencias') { populateTransfSelects(); renderTransferencias(); }
   if (p === 'analise-extrato') aeInit();
   if (p === 'fluxo-futuro')   renderFluxoFuturo();
@@ -7650,6 +7783,7 @@ function renderPaginaAtual() {
   if (p === 'cartoes')        ccAbrirPagina();
   if (p === 'custos-fixos')   renderCustosFixos();
   if (p === 'bancos')         { renderBancos(); renderFluxoBancoDiario(); }
+  if (p === 'prints-bancos')  renderPrintsBancos();
   if (p === 'transferencias') { populateTransfSelects(); renderTransferencias(); }
   if (p === 'analise-extrato') aeInit();
   if (p === 'fluxo-futuro')   renderFluxoFuturo();
@@ -7835,7 +7969,9 @@ function diffDias(d1, d2) {
   const a = new Date(d1), b = new Date(d2);
   return Math.round((b - a) / 86400000);
 }
-function today() { return new Date().toISOString().slice(0,10); }
+// Data de HOJE no fuso do computador (Brasília). Antes usava toISOString(),
+// que é UTC: das 21h à meia-noite o sistema já mostrava o dia seguinte.
+function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 
 function parcelaVencimento(dtprev, parcela, totalParcelas) {
   if(!dtprev) return null;
@@ -10491,7 +10627,7 @@ async function backupLancamentos() {
     return;
   }
   const agora = new Date();
-  const stamp = agora.toISOString().slice(0,19).replace(/[:T]/g,'-');
+  const stamp = _isoStr(agora) + '-' + [agora.getHours(), agora.getMinutes(), agora.getSeconds()].map(n => String(n).padStart(2,'0')).join('-');
   const nomeArquivo = `backup-financeiro-${stamp}.json`;
   const conteudo = { geradoEm: agora.toISOString(), lancamentos: pagar, lancreceber: receber };
   const blob = new Blob([JSON.stringify(conteudo, null, 2)], { type: 'application/json' });
@@ -10748,7 +10884,8 @@ async function bkpGravarHistorico(item) {
 
 // Busca todas as tabelas, de TODAS as empresas, direto do banco
 async function bkpBuscarTudo() {
-  const results = await Promise.allSettled(BKP_TABELAS.map(t => fetchAll(t, '', '')));
+  // Prints diários dos bancos (imagens) ficam fora do backup — deixariam o arquivo enorme
+  const results = await Promise.allSettled(BKP_TABELAS.map(t => fetchAll(t, '', t === 'config' ? '&key=not.like.print_banco*:*' : '')));
   const dados = {}; const falhas = [];
   let total = 0;
   BKP_TABELAS.forEach((nome, i) => {
@@ -14460,6 +14597,513 @@ function toggleNavGroup(id, header) {
   else { el.style.maxHeight=el.scrollHeight+'px'; requestAnimationFrame(()=>{ el.style.maxHeight='0'; }); el.classList.add('collapsed'); header.classList.remove('open'); }
 }
 
+
+// ══════════════════════════════════════════════════════════════════════
+// PRINTS DIÁRIOS — BANCOS / CAIXAS
+// ----------------------------------------------------------------------
+// Todo dia, no horário agendado (padrão 07:00), o sistema tira uma foto
+// da tela Bancos / Caixas e guarda no Supabase, na tabela `config`
+// (não precisa criar tabela nova):
+//   print_banco_min:AAAA-MM-DD → miniatura + resumo dos saldos (leve; é o
+//                                que a galeria carrega)
+//   print_banco:AAAA-MM-DD     → imagem em tamanho real (só é baixada
+//                                quando alguém abre o print)
+//   print_banco_cfg            → { ativo, hora, desde }
+//
+// Como é um sistema web, a foto só pode ser tirada por um navegador que
+// esteja com o sistema aberto. Funciona assim:
+//   • se o sistema estiver aberto em algum computador às 07:00, o print
+//     é tirado às 07:00 (verificação a cada minuto);
+//   • se ninguém estiver com ele aberto, o print do dia é tirado assim que
+//     o primeiro usuário entrar — e fica marcado com o horário real e a
+//     etiqueta "atrasado".
+// Só 1 print por dia: o primeiro computador que tirar grava; os demais
+// veem que já existe e não repetem.
+// Ficam guardados SEMPRE só os últimos 30 dias: a cada print novo (e uma
+// vez por dia) os mais antigos são apagados do banco de dados.
+// Os prints NÃO entram no backup automático (deixariam o arquivo enorme).
+// ══════════════════════════════════════════════════════════════════════
+const PRB_MIN_KEY  = 'print_banco_min:';
+const PRB_FULL_KEY = 'print_banco:';
+const PRB_CFG_KEY  = 'print_banco_cfg';
+const PRB_LARGURA  = 1560;   // largura da foto em tamanho real (px)
+const PRB_MINI     = 540;    // largura da miniatura (px)
+const PRB_ATRASO_MIN = 30;   // minutos de tolerância antes de marcar "atrasado"
+const PRB_DIAS_GUARDAR = 30; // quantos dias de prints ficam no banco de dados
+const PRB_DIAS_SEM = ['dom','seg','ter','qua','qui','sex','sáb'];
+
+var prbCfg = { ativo: true, hora: '07:00', desde: null };
+var _prbCfgOk = false;
+var _prbRodando = false;
+var _prbTimer = null;
+var _prbFeitoEm = null;       // dia já confirmado com print (evita consultar o servidor toda hora)
+var _prbLimpezaEm = null;     // dia em que a limpeza dos antigos já rodou
+var _prbEsperaAte = 0;        // depois de uma falha, espera um pouco antes de tentar de novo
+var _prbLista = [];           // prints exibidos na galeria (mais novo primeiro)
+var _prbLbIdx = -1;
+var _prbFullCache = {};
+var _prbRenderSeq = 0;
+var _h2cPromise = null;
+
+// ── Funções de apoio deste sistema ───────────────────────────────────
+var _prbCargaEm = Date.now();     // quando os dados foram carregados do Supabase
+var _prbUltimoUso = 0;            // último clique/tecla do usuário
+['keydown', 'mousedown', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { _prbUltimoUso = Date.now(); }, true));
+
+// Grava (cria ou atualiza) uma chave da tabela config
+async function _prbGravarCfg(key, valor) {
+  const value = JSON.stringify(valor);
+  const ex = await sbFetch('config', 'GET', null, `?key=eq.${encodeURIComponent(key)}&select=id`);
+  if (ex === null) return false;
+  if (ex.length) return !!(await sbFetch('config', 'PATCH', { value }, `?key=eq.${encodeURIComponent(key)}`));
+  return !!(await sbFetch('config', 'POST', { id: uid(), key, value }));
+}
+
+// Lê várias chaves da config (paginado). filtro ex.: 'key=like.print_banco_min:*'
+async function _prbFetchCfg(filtro, ordem) {
+  const out = [];
+  for (let off = 0; ; off += 1000) {
+    const lote = await sbFetch('config', 'GET', null, `?${filtro}${ordem ? '&order=' + ordem : ''}&limit=1000&offset=${off}`);
+    if (lote === null) return off ? out : null;
+    out.push(...lote);
+    if (lote.length < 1000) return out;
+  }
+}
+
+// Aviso pequeno no canto da tela, some sozinho
+function _prbAviso(texto) {
+  const el = document.createElement('div');
+  el.textContent = texto;
+  el.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:9999;background:#1c1917;color:#fff;font-size:13px;font-weight:600;padding:11px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:inherit;transition:opacity .4s;';
+  document.body.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 450); }, 4500);
+}
+
+function _prbHoje() { return _isoStr(new Date()); }
+function _prbHM(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function _prbMin(hm) { const p = String(hm || '00:00').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+function _prbAddDias(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return _isoStr(d); }
+// Primeiro dia que ainda fica guardado (hoje e os 29 dias anteriores)
+function _prbPrimeiroDia() { return _prbAddDias(_prbHoje(), -(PRB_DIAS_GUARDAR - 1)); }
+function _prbDiaSem(iso) { return PRB_DIAS_SEM[new Date(iso + 'T12:00:00').getDay()]; }
+
+function ensureHtml2Canvas() {
+  if (window.html2canvas) return Promise.resolve(true);
+  if (_h2cPromise) return _h2cPromise;
+  _h2cPromise = new Promise(resolve => {
+    const tag = document.createElement('script');
+    tag.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    tag.onload = () => resolve(!!window.html2canvas);
+    tag.onerror = () => { _h2cPromise = null; resolve(false); };
+    document.head.appendChild(tag);
+  });
+  return _h2cPromise;
+}
+
+// Quem pode ver a galeria e disparar o print automático
+function _prbPodeUsar() {
+  if (!currentUser) return false;
+  if (currentUser.role === 'admin') return true;
+  const p = currentUser.pages || [];
+  return p.includes('prints-bancos') || p.includes('bancos');
+}
+function _prbAdmin() { return !!(currentUser && currentUser.role === 'admin'); }
+
+async function carregarPrbCfg() {
+  const rows = await sbFetch('config', 'GET', null, `?key=eq.${PRB_CFG_KEY}&limit=1`);
+  if (rows === null) return false;
+  if (rows.length) { try { Object.assign(prbCfg, JSON.parse(rows[0].value) || {}); } catch (e) {} }
+  if (!prbCfg.desde) {           // primeira vez: a galeria começa a contar a partir de hoje
+    prbCfg.desde = _prbHoje();
+    await _prbGravarCfg(PRB_CFG_KEY, prbCfg);
+  }
+  _prbCfgOk = true;
+  return true;
+}
+
+async function _prbLerResumo(dia) {
+  const rows = await sbFetch('config', 'GET', null, `?key=eq.${encodeURIComponent(PRB_MIN_KEY + dia)}&limit=1`);
+  if (rows === null) return null;               // sem conexão
+  if (!rows.length) return false;               // não existe
+  try { return JSON.parse(rows[0].value); } catch (e) { return false; }
+}
+
+// ── Gera a imagem ─────────────────────────────────────────────────────
+// Redesenha a tela Bancos / Caixas com os dados atuais, monta uma cópia
+// dela fora da área visível (o usuário não vê nada piscar) e fotografa.
+async function prbGerarImagem() {
+  if (!(await ensureHtml2Canvas())) throw new Error('Não foi possível carregar o gerador de imagens (html2canvas). Verifique a internet.');
+  if (!db.bancos || !db.bancos.length) throw new Error('Nenhuma conta cadastrada em Bancos / Caixas.');
+  renderBancos();
+  const pg = document.getElementById('page-bancos');
+  const partes = ['.cxb-head', '#cxb-hero', '.cxb-sec-head', '#bancos-list']
+    .map(s => pg.querySelector(s)).filter(Boolean);
+  const agora = new Date();
+  const stage = document.createElement('div');
+  stage.className = 'prb-stage';
+  const carimbo = `<div class="prb-carimbo"><span><i class="prb-carimbo-dot"></i><b>Print diário · Bancos / Caixas</b></span>`
+    + `<span>${PRB_DIAS_SEM[agora.getDay()]}, ${fmtDate(_prbHoje())} às <b>${_prbHM(agora)}</b> · Consolidado · todas as empresas</span></div>`;
+  const tmp = document.createElement('div');
+  partes.forEach(el => tmp.appendChild(el.cloneNode(true)));
+  // ids de HTML não podem se repetir na página; os gradientes dos gráficos
+  // (SVG) ganham um prefixo para não colidirem com os da tela original.
+  tmp.querySelectorAll('[id]').forEach(el => { if (!el.closest('svg')) el.removeAttribute('id'); });
+  tmp.querySelectorAll('[onclick]').forEach(el => el.removeAttribute('onclick'));
+  stage.innerHTML = carimbo + tmp.innerHTML.replace(/\b(bk[gs]\d+)/g, 'prb_$1');
+  const grid = stage.querySelector('.cxb-grid');
+  // Até 5 contas por linha (com 1 a 4 contas, os cartões mantêm o tamanho normal)
+  const cols = Math.max(4, Math.min(db.bancos.length, 5));
+  if (grid) grid.style.cssText = `display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:14px;margin-bottom:22px;`;
+  const hero = stage.querySelector('.cxb-hero');
+  if (hero) hero.style.display = '';
+  document.body.appendChild(stage);
+  try {
+    if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+    const canvas = await window.html2canvas(stage, {
+      backgroundColor: '#faf9f7',
+      scale: 1,
+      logging: false,
+      useCORS: true,
+      windowWidth: PRB_LARGURA + 200,
+      windowHeight: Math.max(900, stage.scrollHeight + 100),
+      // Clona só o palco (e os estilos), não o sistema inteiro — fica bem mais rápido
+      ignoreElements: el => el.parentNode === document.body && el !== stage && !/^(STYLE|LINK)$/.test(el.tagName),
+      onclone: (doc, el) => { el.style.left = '0px'; }
+    });
+    return {
+      full: canvas.toDataURL('image/jpeg', 0.82),
+      mini: _prbReduzir(canvas, PRB_MINI, 0.74),
+      largura: canvas.width, altura: canvas.height,
+      hora: _prbHM(agora)
+    };
+  } finally {
+    stage.remove();
+  }
+}
+
+function _prbReduzir(canvas, larg, q) {
+  // Reduz em etapas de no máximo 2x: a miniatura fica bem mais nítida
+  let src = canvas;
+  while (src.width / 2 > larg) {
+    const c = document.createElement('canvas');
+    c.width = Math.round(src.width / 2); c.height = Math.round(src.height / 2);
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    src = c;
+  }
+  const out = document.createElement('canvas');
+  out.width = larg; out.height = Math.round(canvas.height * larg / canvas.width);
+  const ctx = out.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(src, 0, 0, out.width, out.height);
+  return out.toDataURL('image/jpeg', q);
+}
+
+async function prbCapturarESalvar(origem) {
+  const dia = _prbHoje();
+  const img = await prbGerarImagem();
+  const contas = db.bancos.map(b => ({ nome: b.nome, saldo: Math.round((getBancoSaldo(b) || 0) * 100) / 100 }));
+  const total = Math.round(contas.reduce((s, c) => s + c.saldo, 0) * 100) / 100;
+  const meta = {
+    dia, hora: img.hora, origem,
+    atrasado: origem === 'auto' && (_prbMin(img.hora) - _prbMin(prbCfg.hora)) > PRB_ATRASO_MIN,
+    por: currentUser ? (currentUser.nome || currentUser.user || '') : '',
+    empresa: 'Consolidado',
+    total, contas,
+    largura: img.largura, altura: img.altura,
+    mini: img.mini
+  };
+  // Grava primeiro a imagem grande; o resumo (que marca o dia como "feito")
+  // só depois, para nunca ficar uma miniatura sem a foto correspondente.
+  const okFull = await _prbGravarCfg(PRB_FULL_KEY + dia, { dia, img: img.full });
+  if (!okFull) throw new Error('Falha ao gravar a imagem no servidor.' + sbErroMsg());
+  const okMin = await _prbGravarCfg(PRB_MIN_KEY + dia, meta);
+  if (!okMin) throw new Error('Falha ao gravar o resumo do print no servidor.' + sbErroMsg());
+  _prbFullCache[dia] = img.full;
+  _prbFeitoEm = dia;
+  try { await prbLimparAntigos(); _prbLimpezaEm = dia; } catch (e) { console.warn('[PRINT BANCOS] Limpeza:', e); }
+  return meta;
+}
+
+// ── Mantém só os últimos 30 dias ──────────────────────────────────────
+async function prbLimparAntigos() {
+  const rows = await _prbFetchCfg('key=like.print_banco*:*&select=key');
+  if (!rows) return 0;
+  const limite = _prbPrimeiroDia();
+  const velhos = rows.map(r => r.key).filter(k => {
+    const dia = k.split(':')[1] || '';
+    return /^\d{4}-\d{2}-\d{2}$/.test(dia) && dia < limite;
+  });
+  // Apaga primeiro a imagem grande e depois a miniatura de cada dia
+  velhos.sort((a, b) => (a.startsWith(PRB_FULL_KEY) ? 0 : 1) - (b.startsWith(PRB_FULL_KEY) ? 0 : 1));
+  let n = 0;
+  for (const k of velhos) {
+    if (await sbFetch('config', 'DELETE', null, `?key=eq.${encodeURIComponent(k)}`)) n++;
+    delete _prbFullCache[k.split(':')[1]];
+  }
+  if (n) console.log(`[PRINT BANCOS] ${n} registro(s) com mais de ${PRB_DIAS_GUARDAR} dias apagado(s).`);
+  return n;
+}
+
+// ── Agendador ─────────────────────────────────────────────────────────
+async function verificarPrintBancos() {
+  if (_prbRodando || !_prbPodeUsar() || Date.now() < _prbEsperaAte) return;
+  if (!_prbCfgOk && !(await carregarPrbCfg())) return;
+  const dia = _prbHoje();
+  if (_prbLimpezaEm !== dia) {          // uma vez por dia, mesmo com o automático desligado
+    _prbLimpezaEm = dia;
+    prbLimparAntigos().catch(e => console.warn('[PRINT BANCOS] Limpeza:', e));
+  }
+  if (!prbCfg.ativo) return;
+  if (_prbFeitoEm === dia) return;
+  if (_prbMin(_prbHM(new Date())) < _prbMin(prbCfg.hora)) return;
+  if (!db.bancos || !db.bancos.length) return;
+  _prbRodando = true;
+  try {
+    let tem = await _prbLerResumo(dia);
+    if (tem === null) return;                       // sem conexão: tenta no próximo minuto
+    if (tem) { _prbFeitoEm = dia; return; }
+    // Garante dados atualizados antes da foto
+    // (se o sistema ficou aberto desde ontem, recarrega do Supabase — mas só
+    // se ninguém estiver mexendo nele agora, para não atrapalhar quem digita)
+    if (Date.now() - _prbCargaEm > 30 * 60 * 1000 && (document.hidden || Date.now() - _prbUltimoUso > 2 * 60 * 1000)) {
+      await loadAllData();
+      if (typeof cfGerarOcorrencias === 'function') { try { await cfGerarOcorrencias(); } catch (e) {} }
+      _prbCargaEm = Date.now();
+      showLoading(false);
+      renderPaginaAtual();
+    }
+    tem = await _prbLerResumo(dia);                 // outro computador pode ter tirado nesse meio tempo
+    if (tem === null) return;
+    if (tem) { _prbFeitoEm = dia; return; }
+    const meta = await prbCapturarESalvar('auto');
+    _prbAviso(`📸 Print diário dos bancos salvo (${meta.hora}).`);
+    if (paginaVisivel('prints-bancos')) renderPrintsBancos();
+  } catch (e) {
+    console.error('[PRINT BANCOS] Falha no print automático:', e);
+    _prbEsperaAte = Date.now() + 10 * 60 * 1000;   // tenta de novo em 10 min
+  } finally {
+    _prbRodando = false;
+  }
+}
+
+function iniciarPrintsBancos() {
+  _prbCargaEm = Date.now();          // os dados acabaram de ser carregados no login
+  if (_prbTimer) return;
+  setTimeout(() => verificarPrintBancos(), 8000);
+  _prbTimer = setInterval(() => verificarPrintBancos(), 60 * 1000);
+}
+
+// ── Botão "Tirar print agora" ─────────────────────────────────────────
+async function prbTirarAgora() {
+  if (_prbRodando) { alert('Já tem um print sendo gerado. Aguarde alguns segundos.'); return; }
+  const dia = _prbHoje();
+  const btn = document.getElementById('prb-btn-agora');
+  const ex = await _prbLerResumo(dia);
+  if (ex && !confirm(`Já existe o print de hoje (${ex.hora}).\n\nSubstituir pelo de agora?`)) return;
+  _prbRodando = true;
+  const txt = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Gerando print…'; }
+  try {
+    if (!_prbCfgOk) await carregarPrbCfg();
+    const meta = await prbCapturarESalvar('manual');
+    _prbAviso(`📸 Print salvo (${meta.hora}).`);
+    await renderPrintsBancos();
+  } catch (e) {
+    console.error('[PRINT BANCOS]', e);
+    alert('Não foi possível tirar o print.\n\n' + ((e && e.message) || e));
+  } finally {
+    _prbRodando = false;
+    if (btn) { btn.disabled = false; btn.innerHTML = txt; }
+  }
+}
+
+async function prbSalvarCfg() {
+  if (!_prbAdmin()) return;
+  const ativo = document.getElementById('prb-cfg-ativo');
+  const hora = document.getElementById('prb-cfg-hora');
+  prbCfg.ativo = !!(ativo && ativo.checked);
+  if (hora && /^\d{2}:\d{2}$/.test(hora.value)) prbCfg.hora = hora.value;
+  const ok = await _prbGravarCfg(PRB_CFG_KEY, prbCfg);
+  if (!ok) { alert('Não foi possível salvar o agendamento.' + sbErroMsg()); return; }
+  _prbFeitoEm = null; _prbEsperaAte = 0;
+  _prbAviso(prbCfg.ativo ? `✅ Print automático todo dia às ${prbCfg.hora}.` : 'Print automático desligado.');
+  renderPrintsBancos();
+}
+
+// ── Tela / galeria ────────────────────────────────────────────────────
+async function renderPrintsBancos() {
+  const grid = document.getElementById('prb-grid');
+  if (!grid) return;
+  const seq = ++_prbRenderSeq;
+  grid.innerHTML = '<div class="prb-vazio-geral"><div>⏳</div>Carregando prints…</div>';
+  if (!_prbCfgOk) await carregarPrbCfg();
+  const rows = await _prbFetchCfg(`key=like.${PRB_MIN_KEY}*`, 'key.desc');
+  if (seq !== _prbRenderSeq) return;
+  if (rows === null) { grid.innerHTML = '<div class="prb-vazio-geral"><div>⚠️</div>Não foi possível carregar os prints. Verifique a conexão.</div>'; return; }
+
+  const hoje = _prbHoje(), agoraMin = _prbMin(_prbHM(new Date()));
+  const primeiro = _prbPrimeiroDia();
+  const porDia = {};
+  rows.forEach(r => { try { const m = JSON.parse(r.value); if (m && m.dia && m.dia >= primeiro && m.dia <= hoje) porDia[m.dia] = m; } catch (e) {} });
+  const desde = prbCfg.desde || hoje;
+
+  // Um cartão por dia, de hoje até 30 dias atrás (ou até o dia em que os
+  // prints começaram). Dia sem print aparece tracejado.
+  _prbLista = [];
+  const cards = [];
+  let possiveis = 0;
+  for (let iso = hoje; iso >= primeiro; iso = _prbAddDias(iso, -1)) {
+    const m = porDia[iso];
+    if (m) { _prbLista.push(m); cards.push(_prbCardHtml(m, _prbLista.length - 1)); }
+    if (!m && iso < desde) continue;
+    if (m || !(iso === hoje && agoraMin < _prbMin(prbCfg.hora))) possiveis++;
+    if (!m) cards.push(_prbCardVazio(iso, iso === hoje));
+  }
+  const qtd = _prbLista.length;
+  document.getElementById('prb-qtd').textContent = `· ${qtd} print${qtd === 1 ? '' : 's'} guardado${qtd === 1 ? '' : 's'}`;
+  grid.innerHTML = cards.length ? cards.join('')
+    : '<div class="prb-vazio-geral"><div>📷</div><b>Nenhum print ainda.</b></div>';
+
+  const pill = document.getElementById('prb-pill');
+  if (pill) pill.textContent = prbCfg.ativo ? `Automático às ${prbCfg.hora}` : 'Automático desligado';
+  _prbRenderStats(porDia[hoje], qtd, possiveis);
+}
+
+function _prbRenderStats(mHoje, qtd, possiveis) {
+  const el = document.getElementById('prb-stats');
+  if (!el) return;
+  const admin = _prbAdmin();
+  const agend = admin
+    ? `<div class="prb-cfg">
+         <label><input type="checkbox" id="prb-cfg-ativo" ${prbCfg.ativo ? 'checked' : ''}> Ligado</label>
+         <input type="time" id="prb-cfg-hora" value="${_bkEsc(prbCfg.hora)}">
+         <button type="button" onclick="prbSalvarCfg()">Salvar</button>
+       </div>`
+    : `<small>Configurado pelo administrador</small>`;
+  let hojeB, hojeS;
+  if (mHoje) {
+    hojeB = `<b class="ok">✓ Tirado às ${_bkEsc(mHoje.hora)}</b>`;
+    hojeS = `<small>Saldo consolidado: <b style="color:${mHoje.total < 0 ? '#dc2626' : '#16a34a'}">${fmtBRL(mHoje.total)}</b></small>`;
+  } else if (!prbCfg.ativo) {
+    hojeB = `<b class="off">Sem print</b>`; hojeS = `<small>Automático desligado — use “Tirar print agora”</small>`;
+  } else if (_prbMin(_prbHM(new Date())) < _prbMin(prbCfg.hora)) {
+    hojeB = `<b class="esp">Agendado para ${_bkEsc(prbCfg.hora)}</b>`; hojeS = `<small>O sistema precisa estar aberto em algum computador</small>`;
+  } else {
+    hojeB = `<b class="esp">Pendente</b>`; hojeS = `<small>Será tirado em instantes, com este sistema aberto</small>`;
+  }
+  const falt = Math.max(0, possiveis - qtd);
+  el.innerHTML = `
+    <div class="prb-st"><span>Agendamento</span><b class="${prbCfg.ativo ? '' : 'off'}">${prbCfg.ativo ? 'Todo dia às ' + _bkEsc(prbCfg.hora) : 'Desligado'}</b>${agend}</div>
+    <div class="prb-st"><span>Print de hoje</span>${hojeB}${hojeS}</div>
+    <div class="prb-st"><span>Últimos ${PRB_DIAS_GUARDAR} dias</span><b>${qtd} de ${Math.max(possiveis, qtd)} dia${Math.max(possiveis, qtd) === 1 ? '' : 's'}</b><small>${falt ? `${falt} dia${falt === 1 ? '' : 's'} sem print (sistema fechado no dia todo)` : 'Nenhum dia faltando ✓'} · mais antigos são apagados sozinhos</small></div>`;
+}
+
+function _prbTagHtml(m) {
+  if (m.origem === 'manual') return `<span class="prb-tag manual">Manual · ${_bkEsc(m.hora)}</span>`;
+  if (m.atrasado) return `<span class="prb-tag atraso" title="O sistema não estava aberto às ${_bkEsc(prbCfg.hora)}; o print foi tirado quando alguém entrou">Atrasado · ${_bkEsc(m.hora)}</span>`;
+  return `<span class="prb-tag auto">Auto · ${_bkEsc(m.hora)}</span>`;
+}
+
+function _prbCardHtml(m, idx) {
+  return `<div class="prb-card" onclick="prbAbrir(${idx})" title="Clique para ampliar">
+    <div class="prb-thumb"><img src="${m.mini}" alt="Print de ${fmtDate(m.dia)}" loading="lazy">
+      <span class="prb-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+    <div class="prb-info">
+      <div class="prb-l1"><div class="prb-dia">${fmtDate(m.dia).slice(0, 5)}<span>${_prbDiaSem(m.dia)}</span></div>${_prbTagHtml(m)}</div>
+      <div class="prb-saldo ${m.total < 0 ? 'neg' : ''}">${fmtBRL(m.total)}</div>
+      <div class="prb-meta">${_bkEsc(m.empresa || 'Consolidado')} · ${(m.contas || []).length} contas${m.por ? ' · ' + _bkEsc(m.por) : ''}</div>
+    </div>
+  </div>`;
+}
+
+function _prbCardVazio(iso, ehHoje) {
+  const agendado = ehHoje && prbCfg.ativo;
+  const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+  return `<div class="prb-card vazio ${agendado ? 'agendado' : ''}">
+    <div class="prb-thumb">${ic}${agendado ? 'Aguardando ' + _bkEsc(prbCfg.hora) : 'Sem print'}</div>
+    <div class="prb-info">
+      <div class="prb-l1"><div class="prb-dia">${fmtDate(iso).slice(0, 5)}<span>${_prbDiaSem(iso)}</span></div></div>
+      <div class="prb-meta">${agendado ? 'Será tirado automaticamente hoje' : 'O sistema não foi aberto neste dia'}</div>
+    </div>
+  </div>`;
+}
+
+// ── Visualizador ──────────────────────────────────────────────────────
+async function prbAbrir(idx) {
+  const m = _prbLista[idx];
+  if (!m) return;
+  _prbLbIdx = idx;
+  const lb = document.getElementById('prb-lb');
+  const img = document.getElementById('prb-lb-img');
+  const body = document.getElementById('prb-lb-body');
+  document.getElementById('prb-lb-tit').innerHTML =
+    `${PRB_DIAS_SEM[new Date(m.dia + 'T12:00:00').getDay()]}, ${fmtDate(m.dia)} ${_prbTagHtml(m)}`
+    + `<small>${_bkEsc(m.empresa || 'Consolidado')}${m.por ? ' · por ' + _bkEsc(m.por) : ''}</small>`;
+  document.getElementById('prb-lb-contas').innerHTML =
+    `<span>Saldo consolidado <b class="${m.total < 0 ? 'neg' : ''}">${fmtBRL(m.total)}</b></span>`
+    + (m.contas || []).map(c => `<span>${_bkEsc(c.nome)} <b class="${c.saldo < 0 ? 'neg' : ''}">${fmtBRL(c.saldo)}</b></span>`).join('');
+  document.getElementById('prb-lb-ant').disabled = idx >= _prbLista.length - 1;
+  document.getElementById('prb-lb-prox').disabled = idx <= 0;
+  const del = document.getElementById('prb-lb-del');
+  if (del) del.style.display = _prbAdmin() ? '' : 'none';
+  lb.classList.add('open');
+  body.scrollTop = 0;
+  body.querySelectorAll('.prb-lb-carregando').forEach(x => x.remove());
+
+  // Mostra a miniatura na hora e troca pela imagem grande quando chegar
+  if (_prbFullCache[m.dia]) { img.src = _prbFullCache[m.dia]; return; }
+  img.src = m.mini;
+  const aviso = document.createElement('div');
+  aviso.className = 'prb-lb-carregando'; aviso.textContent = 'Carregando imagem em tamanho real…';
+  body.appendChild(aviso);
+  const rows = await sbFetch('config', 'GET', null, `?key=eq.${encodeURIComponent(PRB_FULL_KEY + m.dia)}&limit=1`);
+  aviso.remove();
+  let full = null;
+  if (rows && rows.length) { try { full = JSON.parse(rows[0].value).img; } catch (e) {} }
+  if (full) _prbFullCache[m.dia] = full;
+  if (_prbLbIdx === idx && full) img.src = full;
+}
+
+function prbNavegar(passo) {
+  const n = _prbLbIdx + passo;
+  if (n >= 0 && n < _prbLista.length) prbAbrir(n);
+}
+
+function prbFechar() {
+  document.getElementById('prb-lb').classList.remove('open');
+  _prbLbIdx = -1;
+}
+
+function prbBaixar() {
+  const m = _prbLista[_prbLbIdx];
+  if (!m) return;
+  const a = document.createElement('a');
+  a.href = _prbFullCache[m.dia] || m.mini;
+  a.download = `print-bancos-${m.dia}.jpg`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+async function prbExcluir() {
+  const m = _prbLista[_prbLbIdx];
+  if (!m || !_prbAdmin()) return;
+  if (!confirm(`Excluir o print de ${fmtDate(m.dia)}?\n\nEssa ação não pode ser desfeita.`)) return;
+  const a = await sbFetch('config', 'DELETE', null, `?key=eq.${encodeURIComponent(PRB_FULL_KEY + m.dia)}`);
+  const b = await sbFetch('config', 'DELETE', null, `?key=eq.${encodeURIComponent(PRB_MIN_KEY + m.dia)}`);
+  if (!a || !b) { alert('Não foi possível excluir.' + sbErroMsg()); return; }
+  delete _prbFullCache[m.dia];
+  // Se apagou o de hoje, não tira outro sozinho agora (use "Tirar print agora")
+  if (m.dia === _prbHoje()) _prbFeitoEm = m.dia;
+  prbFechar();
+  renderPrintsBancos();
+}
+
+document.addEventListener('keydown', e => {
+  const lb = document.getElementById('prb-lb');
+  if (!lb || !lb.classList.contains('open')) return;
+  if (e.key === 'Escape') prbFechar();
+  else if (e.key === 'ArrowLeft') prbNavegar(1);
+  else if (e.key === 'ArrowRight') prbNavegar(-1);
+});
 
 // ══════════════════════════════════════════════════════════════════
 // DFC — DEMONSTRATIVO DE FLUXO DE CAIXA
@@ -18951,7 +19595,7 @@ function renderAnaliseFluxo() {
   for (let i = 0; i <= 90; i++) {
     const d = new Date();
     d.setDate(d.getDate() + i);
-    const ds = d.toISOString().slice(0, 10);
+    const ds = _isoStr(d);
     mapaPagar[ds]   = 0;
     mapaReceber[ds] = 0;
   }
@@ -19090,6 +19734,7 @@ async function initApp() {
   setTimeout(carregarJurosGlobal, 200);
   aplicarFiltrosPadraoMesAno();
   applyNavPermissions();
+  iniciarPrintsBancos();   // print diário da tela Bancos / Caixas (padrão 07:00)
   // Backup automático diário: roda em segundo plano, sem travar a tela
   // nem avisar o usuário; só baixa algo se ainda não tiver rodado hoje.
   // Restrito ao usuário admin (outros perfis não disparam o backup).
@@ -27885,10 +28530,13 @@ function _aeConciliar(E, S, tol, grupos) {
   //    Só soma itens do MESMO dia de movimento (data do banco = data de pagamento/recebimento no sistema),
   //    para não "achar" somas por coincidência.
   const diaMov = x => x.lado === 'E' ? x.data : (x.pgto || '');
+  // Pix/TED/transferência do banco identifica quem pagou/recebeu: só pode somar com lançamentos da MESMA pessoa
+  // (isso é feito no passo 2). Na soma "anônima" abaixo ele não entra nem como alvo nem como parcela de outra pessoa.
+  const nominal = x => x.lado === 'E' && x.tk.size > 0 && /\b(pix|ted)\b|transfer/i.test(x.hist + ' ' + (x.det || ''));
   const agrupar = (um, varios) => {
     um.forEach(a => {
-      if (a.st || a.tipo === 'rdc' || !diaMov(a)) return;
-      let cands = varios.filter(b => !b.st && b.tipo !== 'rdc' && b.mov === a.mov && b.c < a.c && diaMov(b) === diaMov(a));
+      if (a.st || a.tipo === 'rdc' || !diaMov(a) || nominal(a)) return;
+      let cands = varios.filter(b => !b.st && b.tipo !== 'rdc' && b.mov === a.mov && b.c < a.c && diaMov(b) === diaMov(a) && (!nominal(b) || parecido(a, b)));
       if (cands.length < 2 || cands.reduce((t, b) => t + b.c, 0) < a.c) return;
       if (cands.length > 30) cands = cands.sort((x, y) => _aeSim(a.tk, y.tk) - _aeSim(a.tk, x.tk) || y.c - x.c).slice(0, 30);
       const sel = _aeSomaExata(cands, a.c, 60000);
@@ -27897,8 +28545,29 @@ function _aeConciliar(E, S, tol, grupos) {
       sel.forEach(b => { b.st = 'grupo'; b.par = [a.id]; b.dd = _aeDias(a.data, b.data); });
     });
   };
+  // 2) ANTES das somas "anônimas": soma de lançamentos do MESMO cliente/fornecedor.
+  //    Ex.: Pix de R$ 2.500 do Robson = R$ 1.800 + R$ 700 do Robson no sistema.
+  //    Sem este passo, a liquidação de cobrança podia "pegar" o R$ 700 por coincidência de soma.
+  const parecido = (a, b) => { const s = _aeSim(a.tk, b.tk); return s >= 2 || (s >= 1 && (a.tk.size === 1 || b.tk.size === 1)); };
+  const refDia = x => x.lado === 'E' ? x.data : (x.pgto || x.data);
+  const agruparNome = (um, varios) => {
+    um.forEach(a => {
+      if (a.st || a.tipo === 'rdc' || !a.tk.size) return;
+      let cands = varios.filter(b => !b.st && b.tipo !== 'rdc' && b.mov === a.mov && b.c < a.c && b.tk.size
+        && Math.abs(_aeDias(refDia(b), refDia(a))) <= tol && parecido(a, b));
+      if (cands.length < 2 || cands.reduce((t, b) => t + b.c, 0) < a.c) return;
+      if (cands.length > 20) cands = cands.slice(0, 20);
+      const sel = _aeSomaExata(cands, a.c, 20000);
+      if (!sel) return;
+      a.st = 'grupo'; a.par = sel.map(b => b.id); a.dd = _aeDias(sel[0].data, a.data);
+      sel.forEach(b => { b.st = 'grupo'; b.par = [a.id]; b.dd = _aeDias(a.data, b.data); });
+    });
+  };
+  const Sord = S.slice().sort((a, b) => a.data.localeCompare(b.data) || b.valor - a.valor);
+  agruparNome(Eord, S);
+  agruparNome(Sord, Eord);
   agrupar(Eord, S);
-  agrupar(S.slice().sort((a, b) => a.data.localeCompare(b.data) || b.valor - a.valor), Eord);
+  agrupar(Sord, Eord);
 }
 
 // Para quem ficou sem par: sugere um "possível par" do outro lado (só informativo)
@@ -28119,7 +28788,8 @@ function _aeCalcular(bancoId) {
   }
   const { E, S, mapa } = _aeCache;
   const F = _aeFaixa();
-  const naFaixa = x => x.data >= F.de && x.data <= F.ate;
+  const tp = _aeF.tipo; // '' = tudo · 'entrada' = só receitas · 'saida' = só despesas
+  const naFaixa = x => x.data >= F.de && x.data <= F.ate && (!tp || x.mov === tp);
   const Ef = E.filter(naFaixa), Sf = S.filter(naFaixa);
   const dias = {};
   const dia = d => dias[d] || (dias[d] = { d, eE: 0, eS: 0, sE: 0, sS: 0, pE: 0, pS: 0, rdc: 0, nE: 0, nS: 0 });
@@ -28137,7 +28807,7 @@ function _aeCalcular(bancoId) {
   // Saldo final (só quando a análise vai até o fim do extrato e o extrato traz o resumo)
   let saldo = null;
   const sc = X.resumo && X.resumo['Saldo em conta'], sr = X.resumo && X.resumo['Saldo em RDC automático'];
-  if (sc && F.ate === P.ate) {
+  if (sc && F.ate === P.ate && !tp) {
     const vb = s => { const r = _aeValorBR(s); return r ? (r.cd === 'D' ? -r.v : r.v) : 0; };
     const b = db.bancos.find(x => x.id === bancoId);
     let sis = (Number(b && b.saldo_inicial) || 0) + (typeof chqSaldoInicialDoBanco === 'function' ? chqSaldoInicialDoBanco(bancoId) : 0);
@@ -28145,7 +28815,7 @@ function _aeCalcular(bancoId) {
     saldo = { data: P.ate, banco: _aeC(vb(sc) + (sr ? vb(sr) : 0)), conta: _aeC(vb(sc)), rdc: sr ? _aeC(vb(sr)) : null, sis: _aeC(sis) };
   }
   return {
-    F, lista, Ef, Sf, mapa, tot, pendE, pendS, saldo, bancoId,
+    F, lista, Ef, Sf, mapa, tot, pendE, pendS, saldo, bancoId, tp,
     nDif: lista.filter(g => g.dif).length,
     nConf: Ef.filter(x => x.tipo !== 'rdc' && x.st).length,
     nBanco: Ef.filter(x => x.tipo !== 'rdc').length,
@@ -28227,8 +28897,24 @@ function _aeRenderResultado(U) {
   const t = U.tot;
   const rB = t.eE - t.eS, rS = t.sE - t.sS, dL = rB - rS;
   const nP = U.pendE.length + U.pendS.length;
+  const tp = U.tp, rec = tp === 'entrada';
+  const lab = rec ? 'receitas' : 'despesas';
+  const dT = tp ? (rec ? t.eE - t.sE : t.eS - t.sS) : dL; // diferença do tipo filtrado (banco − sistema)
   let cls, ic, tit, txt;
-  if (dL === 0 && t.eE === t.sE && t.eS === t.sS && !nP) {
+  if (tp) {
+    const nLanc = U.nBanco;
+    if (dT === 0 && !nP) {
+      cls = 'ok'; ic = '✓'; tit = `As ${lab} do banco e do sistema conferem`;
+      txt = `Todos os ${_aeN(nLanc)} lançamentos de ${lab} do banco têm correspondente no sistema e o total bate.`;
+    } else if (dT === 0) {
+      cls = 'atencao'; ic = '!'; tit = `O total de ${lab} bate, mas há lançamentos sem par`;
+      txt = `${U.pendE.length} lançamento(s) de ${lab} do banco e ${U.pendS.length} do sistema não têm correspondente.`;
+    } else {
+      cls = 'alerta'; ic = '!'; tit = `Diferença de ${_aeR(Math.abs(dT))} nas ${lab}`;
+      txt = `O ${dT > 0 ? 'banco' : 'sistema'} mostra ${_aeR(Math.abs(dT))} a mais de ${lab} que o ${dT > 0 ? 'sistema' : 'banco'}.`
+        + ` ${U.nDif} de ${U.lista.length} dia(s) com diferença · <b>${U.pendE.length}</b> lançamento(s) do banco faltam no sistema · <b>${U.pendS.length}</b> do sistema não aparecem no banco.`;
+    }
+  } else if (dL === 0 && t.eE === t.sE && t.eS === t.sS && !nP) {
     cls = 'ok'; ic = '✓'; tit = 'Banco e sistema conferem';
     txt = `Todos os ${_aeN(U.nBanco)} lançamentos do banco têm correspondente no sistema e os totais batem.`;
   } else if (t.eE === t.sE && t.eS === t.sS) {
@@ -28244,20 +28930,24 @@ function _aeRenderResultado(U) {
   const S = U.saldo;
   const saldoLinha = S ? `<tr class="saldo"><td>Saldo em ${fmtDate(S.data)}<small>${S.rdc != null ? `banco = conta ${_aeR(S.conta)} + aplicação ${_aeR(S.rdc)}` : 'saldo em conta'}</small></td><td>${_aeR(S.banco)}</td><td>${_aeR(S.sis)}</td><td>${_aeDifHtml(S.banco - S.sis)}</td></tr>` : '';
   const pct = U.nBanco ? Math.round(U.nConf / U.nBanco * 100) : 0;
-  const somaE = U.pendE.reduce((a, x) => a + (x.mov === 'entrada' ? x.c : -x.c), 0);
-  const somaS = U.pendS.reduce((a, x) => a + (x.mov === 'entrada' ? x.c : -x.c), 0);
+  const somaE = U.pendE.reduce((a, x) => a + (tp ? x.c : x.mov === 'entrada' ? x.c : -x.c), 0);
+  const somaS = U.pendS.reduce((a, x) => a + (tp ? x.c : x.mov === 'entrada' ? x.c : -x.c), 0);
+  const rotSoma = tp ? 'total' : 'líquido';
+  const linhasTab = tp
+    ? linha(rec ? 'Receitas' : 'Despesas', rec ? 'entradas de dinheiro' : 'saídas de dinheiro', rec ? t.eE : t.eS, rec ? t.sE : t.sS, '')
+    : `${linha('Entradas', '', t.eE, t.sE, '')}
+        ${linha('Saídas', '', t.eS, t.sS, '')}
+        <tr class="tot"><td>Resultado<small>entradas − saídas</small></td><td>${_aeR(rB)}</td><td>${_aeR(rS)}</td><td>${_aeDifHtml(dL)}</td></tr>`;
   const notas = [];
   if (_aeOp.por === 'venc') notas.push(`📅 Comparando pela <b>data de vencimento</b> do sistema. O banco registra o dia em que o dinheiro efetivamente entrou ou saiu — por isso um lançamento pago fora do vencimento gera diferença nos dois dias, mesmo estando correto.${U.outraData ? ` Neste período, <b>${U.outraData}</b> lançamento(s) foram pagos/recebidos em data diferente do vencimento.` : ''}`);
   else notas.push('📅 Comparando pela <b>data de pagamento/recebimento</b> do sistema com a data do banco — é a comparação que deve bater exatamente.');
   if (U.rdcE.length && _aeOp.rdc !== '1') notas.push(`🔁 ${U.rdcE.length} aplicação(ões)/resgate(s) de investimento ficaram fora da comparação (entraram ${fmtBRL(U.rdcE.filter(x => x.mov === 'entrada').reduce((a, x) => a + x.valor, 0))} e saíram ${fmtBRL(U.rdcE.filter(x => x.mov === 'saida').reduce((a, x) => a + x.valor, 0))}) — é dinheiro indo e voltando da aplicação.`);
   document.getElementById('ae-resultado').innerHTML = `
-    <div class="ae-passo"><span>3</span>Resultado <em>· ${cpEscSafe(U.F.rot)} · ${cpEscSafe(getBancoNome(U.bancoId))}</em></div>
+    <div class="ae-passo ae-passo-tp"><span>3</span>Resultado <em>· ${cpEscSafe(U.F.rot)} · ${cpEscSafe(getBancoNome(U.bancoId))}${tp ? ` · <b class="${rec ? 'ent' : 'sai'}">só ${lab}</b>` : ''}</em>${_aeTipoSeg()}</div>
     <div class="ae-veredito ${cls}"><div class="ic">${ic}</div><div><h3>${tit}</h3><p>${txt}</p></div></div>
     <div class="ae-res-grid">
       <table class="ae-cmp"><thead><tr><th></th><th class="bc">Banco (extrato)</th><th>Sistema</th><th>Diferença</th></tr></thead><tbody>
-        ${linha('Entradas', '', t.eE, t.sE, '')}
-        ${linha('Saídas', '', t.eS, t.sS, '')}
-        <tr class="tot"><td>Resultado<small>entradas − saídas</small></td><td>${_aeR(rB)}</td><td>${_aeR(rS)}</td><td>${_aeDifHtml(dL)}</td></tr>
+        ${linhasTab}
         ${saldoLinha}
       </tbody></table>
       <div class="ae-ind">
@@ -28266,9 +28956,9 @@ function _aeRenderResultado(U) {
         <div class="ae-tile"><div class="t">Lançamentos do banco conferidos</div><div class="v">${pct}%</div>
           <div class="barra"><i style="width:${pct}%"></i></div><div class="s">${_aeN(U.nConf)} de ${_aeN(U.nBanco)}</div></div>
         <div class="ae-tile banco clic" onclick="aeVerNaoEncontrados('naoE')"><div class="t">Estão no banco, faltam no sistema</div><div class="v">${U.pendE.length}</div>
-          <div class="s">líquido ${_aeR(somaE)}</div><div class="ver">Ver lista →</div></div>
+          <div class="s">${rotSoma} ${_aeR(somaE)}</div><div class="ver">Ver lista →</div></div>
         <div class="ae-tile sis clic" onclick="aeVerNaoEncontrados('naoS')"><div class="t">Estão no sistema, não no banco</div><div class="v">${U.pendS.length}</div>
-          <div class="s">líquido ${_aeR(somaS)}</div><div class="ver">Ver lista →</div></div>
+          <div class="s">${rotSoma} ${_aeR(somaS)}</div><div class="ver">Ver lista →</div></div>
       </div>
     </div>
     <div class="ae-notas">${notas.map(n => `<div>${n}</div>`).join('')}</div>`;
@@ -28355,6 +29045,13 @@ function _aeRenderAbas(U) {
   document.getElementById('ae-abas').innerHTML = aba('lado', '⇄ Banco × Sistema', nP, true) + aba('dia', '📅 Resumo por dia', U.nDif, true);
 }
 function aeAba(v) { _aeAba = v; _aeMontarToolbar(); _aeRenderAbas(_aeUltimo); _aeRenderConteudo(); }
+// ── Receitas × Despesas: filtro que vale para o resultado, as duas abas e o Excel ──
+function _aeTipoSeg(sm) {
+  const op = [['', 'Tudo'], ['entrada', '↑ Receitas'], ['saida', '↓ Despesas']];
+  return `<div class="ae-seg ae-seg-tp ${sm ? 'ae-seg-sm' : ''}" title="Analisar só receitas ou só despesas">${op.map(([v, r]) =>
+    `<button class="${_aeF.tipo === v ? 'ativo' : ''} ${v ? 'tp-' + v : ''}" onclick="aeTipo('${v}')">${r}</button>`).join('')}</div>`;
+}
+function aeTipo(v) { _aeF.tipo = v; _aeAbertos.clear(); _aeMontarToolbar(); aeRender(); }
 function aeVerNaoEncontrados(ver) {
   _aeF.ver = ver; _aeAba = 'lado';
   _aeMontarToolbar(); _aeRenderAbas(_aeUltimo); _aeRenderConteudo();
@@ -28364,16 +29061,16 @@ function aeVerNaoEncontrados(ver) {
 function _aeMontarToolbar() {
   const tb = document.getElementById('ae-toolbar');
   const busca = `<input type="text" placeholder="🔍 Cliente, histórico ou valor" value="${cpEscSafe(_aeF.busca)}" oninput="_aeF.busca=this.value;_aeRenderConteudo()" />`;
-  const tipo = `<select onchange="_aeF.tipo=this.value;_aeRenderConteudo()"><option value="">Entradas e saídas</option><option value="entrada" ${_aeF.tipo === 'entrada' ? 'selected' : ''}>Só entradas</option><option value="saida" ${_aeF.tipo === 'saida' ? 'selected' : ''}>Só saídas</option></select>`;
+  const tipo = _aeTipoSeg(true);
   if (_aeAba === 'dia') {
-    tb.innerHTML = `<span class="dica">Totais de cada dia. Clique em um dia para ver banco e sistema lado a lado.</span>
+    tb.innerHTML = `${tipo}<span class="dica">Totais de cada dia. Clique em um dia para ver banco e sistema lado a lado.</span>
       <label class="ae-chk"><input type="checkbox" ${_aeF.soDif ? 'checked' : ''} onchange="_aeF.soDif=this.checked;_aeRenderConteudo()" /> Só dias com diferença</label>
       <button class="ae-btn" onclick="aeAbrirTodos(true)">Expandir todos</button><button class="ae-btn" onclick="aeAbrirTodos(false)">Recolher</button>`;
     return;
   }
   const op = [['todos', 'Todos'], ['nao', '✗ Não encontrados'], ['naoE', 'Só no banco'], ['naoS', 'Só no sistema'], ['ok', '✓ Encontrados']];
   tb.innerHTML = `<div class="ae-seg ae-seg-sm">${op.map(([v, r]) => `<button class="${_aeF.ver === v ? 'ativo' : ''}" onclick="_aeF.ver='${v}';_aeMontarToolbar();_aeRenderConteudo()">${r}</button>`).join('')}</div>
-    <span class="dica"></span>${tipo}${busca}`;
+    ${tipo}<span class="dica"></span>${busca}`;
 }
 function _aeRenderConteudo() {
   const U = _aeUltimo; if (!U) return;
@@ -28509,31 +29206,33 @@ function _aeHtmlDias(U) {
   if (!vis.length) return `<div class="ae-vazio">${U.lista.length ? '✓ Nenhum dia com diferença no período escolhido.' : 'Nenhum lançamento no período escolhido.'}</div>`;
   const v = (c, k) => c ? `<span class="${k}">${_aeR(c)}</span>` : '<span class="mut">—</span>';
   const linhasLado = _aeAbertos.size ? _aeLinhasLado(U) : [];
+  const tp = U.tp, mE = tp !== 'saida', mS = tp !== 'entrada', nCol = 3 + (mE ? 2 : 0) + (mS ? 2 : 0);
+  const difDia = g => tp === 'entrada' ? g.dE : tp === 'saida' ? g.dS : g.dL;
   const rows = vis.map(g => {
     const ab = _aeAbertos.has(g.d);
     const dt = new Date(g.d + 'T12:00:00');
     const sub = [g.pE ? `${g.pE} não encontrado(s) no sistema` : '', g.pS ? `${g.pS} não está(ão) no extrato` : ''].filter(Boolean).join(' · ');
     let h = `<tr class="ae-dia ${ab ? 'aberto' : ''}" onclick="aeAlternarDia('${g.d}')">
       <td><span class="seta">${ab ? '▼' : '▶'}</span>${fmtDate(g.d)} <span class="mut" style="font-weight:500">${_AE_DSEM[dt.getDay()]}</span></td>
-      <td class="r bc">${v(g.eE, 'ent')}</td><td class="r bc">${v(g.eS, 'sai')}</td>
-      <td class="r">${v(g.sE, 'ent')}</td><td class="r">${v(g.sS, 'sai')}</td>
-      <td class="r">${_aeDifHtml(g.dL)}</td>
+      ${mE ? `<td class="r bc">${v(g.eE, 'ent')}</td>` : ''}${mS ? `<td class="r bc">${v(g.eS, 'sai')}</td>` : ''}
+      ${mE ? `<td class="r">${v(g.sE, 'ent')}</td>` : ''}${mS ? `<td class="r">${v(g.sS, 'sai')}</td>` : ''}
+      <td class="r">${_aeDifHtml(difDia(g))}</td>
       <td>${g.dif ? '<span class="ae-pill err">Diferença</span>' : '<span class="ae-pill ok">✓ Confere</span>'}${sub ? `<div class="ae-sub-pend">${sub}</div>` : ''}</td></tr>`;
     if (ab) {
       const doDia = linhasLado.filter(l => l.E.concat(l.S).some(x => x.data === g.d));
-      h += `<tr class="ae-det"><td colspan="7">${doDia.length ? _aeTabelaLado(doDia, false) : '<div class="ae-vazio-mini">Sem lançamentos neste dia.</div>'}</td></tr>`;
+      h += `<tr class="ae-det"><td colspan="${nCol}">${doDia.length ? _aeTabelaLado(doDia, false) : '<div class="ae-vazio-mini">Sem lançamentos neste dia.</div>'}</td></tr>`;
     }
     return h;
   }).join('');
   const t = vis.reduce((a, g) => { a.eE += g.eE; a.eS += g.eS; a.sE += g.sE; a.sS += g.sS; return a; }, { eE: 0, eS: 0, sE: 0, sS: 0 });
   return `<div class="ae-scroll"><table class="ae-t">
-    <thead><tr class="grp"><th></th><th colspan="2" class="bc"><span>🏦 Banco (extrato)</span></th><th colspan="2" class="sis"><span>💻 Sistema</span></th><th></th><th></th></tr>
-      <tr><th>Dia</th><th class="r">Entradas</th><th class="r">Saídas</th><th class="r">Entradas</th><th class="r">Saídas</th><th class="r">Diferença do dia</th><th>Situação</th></tr></thead>
+    <thead><tr class="grp"><th></th><th colspan="${tp ? 1 : 2}" class="bc"><span>🏦 Banco (extrato)</span></th><th colspan="${tp ? 1 : 2}" class="sis"><span>💻 Sistema</span></th><th></th><th></th></tr>
+      <tr><th>Dia</th>${mE ? `<th class="r">${tp ? 'Receitas' : 'Entradas'}</th>` : ''}${mS ? `<th class="r">${tp ? 'Despesas' : 'Saídas'}</th>` : ''}${mE ? `<th class="r">${tp ? 'Receitas' : 'Entradas'}</th>` : ''}${mS ? `<th class="r">${tp ? 'Despesas' : 'Saídas'}</th>` : ''}<th class="r">Diferença do dia</th><th>Situação</th></tr></thead>
     <tbody>${rows}</tbody>
     <tfoot><tr><td>Total${_aeF.soDif && vis.length !== U.lista.length ? ` <span class="mut" style="font-weight:500">(${vis.length} dias exibidos)</span>` : ''}</td>
-      <td class="r">${v(t.eE, 'ent')}</td><td class="r">${v(t.eS, 'sai')}</td><td class="r">${v(t.sE, 'ent')}</td><td class="r">${v(t.sS, 'sai')}</td>
-      <td class="r">${_aeDifHtml((t.eE - t.eS) - (t.sE - t.sS))}</td><td></td></tr></tfoot></table></div>
-    <div class="ae-legenda"><span><b>Diferença do dia</b> = resultado do banco − resultado do sistema</span></div>`;
+      ${mE ? `<td class="r">${v(t.eE, 'ent')}</td>` : ''}${mS ? `<td class="r">${v(t.eS, 'sai')}</td>` : ''}${mE ? `<td class="r">${v(t.sE, 'ent')}</td>` : ''}${mS ? `<td class="r">${v(t.sS, 'sai')}</td>` : ''}
+      <td class="r">${_aeDifHtml(tp === 'entrada' ? t.eE - t.sE : tp === 'saida' ? t.eS - t.sS : (t.eE - t.eS) - (t.sE - t.sS))}</td><td></td></tr></tfoot></table></div>
+    <div class="ae-legenda"><span><b>Diferença do dia</b> = ${tp ? `${tp === 'entrada' ? 'receitas' : 'despesas'} do banco − ${tp === 'entrada' ? 'receitas' : 'despesas'} do sistema` : 'resultado do banco − resultado do sistema'}</span></div>`;
 }
 
 // ── Excel ──
@@ -28546,7 +29245,8 @@ async function aeExportarExcel() {
   const t = U.tot;
   const sem = s => String(s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/^💡\s*/, '');
   const a0 = [['Análise de Extrato Financeiro'], ['Conta', getBancoNome(U.bancoId)], ['Extrato', _aeExt.arquivo], ['Período analisado', U.F.rot],
-    ['Data usada no sistema', _aeOp.por === 'venc' ? 'Vencimento' : 'Pagamento / recebimento'], [],
+    ['Data usada no sistema', _aeOp.por === 'venc' ? 'Vencimento' : 'Pagamento / recebimento'],
+    ['Lançamentos analisados', U.tp === 'entrada' ? 'Só receitas (entradas)' : U.tp === 'saida' ? 'Só despesas (saídas)' : 'Receitas e despesas'], [],
     ['', 'Banco (extrato)', 'Sistema', 'Diferença (banco − sistema)'],
     ['Entradas', n(t.eE), n(t.sE), n(t.eE - t.sE)], ['Saídas', n(t.eS), n(t.sS), n(t.eS - t.sS)],
     ['Resultado', n(t.eE - t.eS), n(t.sE - t.sS), n((t.eE - t.eS) - (t.sE - t.sS))]];
@@ -28565,12 +29265,12 @@ async function aeExportarExcel() {
   ws1['!cols'] = [{ wch: 12 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 11 }, { wch: 16 }, { wch: 17 }];
   ws2['!cols'] = [{ wch: 11 }, { wch: 9 }, { wch: 8 }, { wch: 42 }, { wch: 50 }, { wch: 14 }, { wch: 24 }, { wch: 70 }];
   const fmt = (ws, cols, r0) => { const rg = XLSX.utils.decode_range(ws['!ref']); for (let r = r0; r <= rg.e.r; r++) cols.forEach(c => { const a = ws[XLSX.utils.encode_cell({ r, c })]; if (a && typeof a.v === 'number') a.z = '#,##0.00;[Red]-#,##0.00'; }); };
-  fmt(ws0, [1, 2, 3], 7); fmt(ws1, [1, 2, 3, 4, 5], 1); fmt(ws2, [5], 1);
+  fmt(ws0, [1, 2, 3], 8); fmt(ws1, [1, 2, 3, 4, 5], 1); fmt(ws2, [5], 1);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws0, 'Resumo');
   XLSX.utils.book_append_sheet(wb, ws1, 'Dia a dia');
   XLSX.utils.book_append_sheet(wb, ws2, 'Lançamentos');
-  XLSX.writeFile(wb, 'Analise_Extrato_' + U.F.de + (U.F.ate !== U.F.de ? '_a_' + U.F.ate : '') + '.xlsx');
+  XLSX.writeFile(wb, 'Analise_Extrato_' + (U.tp === 'entrada' ? 'Receitas_' : U.tp === 'saida' ? 'Despesas_' : '') + U.F.de + (U.F.ate !== U.F.de ? '_a_' + U.F.ate : '') + '.xlsx');
 }
 
 </script>
