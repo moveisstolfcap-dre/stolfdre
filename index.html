@@ -2591,6 +2591,140 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
 .cxb-tab tfoot td:first-child { font-family:'Plus Jakarta Sans',sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:.6px; }
 .cxb-tab tfoot .pos { color:#86efac; } .cxb-tab tfoot .neg { color:#fca5a5; }
 
+/* ══════════ FLUXO DE CAIXA DIÁRIO — v2 (fbx-* / fbm-* / fbc-*) ══════════ */
+.cxb-fluxo { padding:24px 26px 18px; border-radius:18px; }
+.cxb-fluxo-head .cxb-sec-tit { font-size:18px; letter-spacing:-.3px; }
+.fbx-nav { display:inline-flex; align-items:center; gap:2px; background:#fff; border:1px solid #e7e5e4; border-radius:10px; padding:3px; height:38px; }
+.fbx-nav button { border:none; background:none; height:30px; min-width:30px; padding:0 9px; border-radius:7px; font-size:12px; font-weight:700; color:#57534e; cursor:pointer; font-family:inherit; }
+.fbx-nav button:hover { background:#fff7ed; color:#ea580c; }
+.cxb-kpi.fbx-kpi { display:block; width:100%; text-align:left; font-family:inherit; padding:14px 16px 13px; border-radius:14px; }
+.cxb-kpi.fbx-kpi b { font-size:19px; letter-spacing:-.3px; margin-top:6px; }
+.cxb-kpi.fbx-kpi small { margin-top:4px; }
+.fbx-kpi-go { position:absolute; right:12px; top:12px; font-style:normal; font-size:10px; font-weight:700; color:#ea580c; opacity:0; transform:translateX(-4px); transition:.15s; }
+.cxb-kpi.fbx-kpi:hover .fbx-kpi-go { opacity:1; transform:none; }
+.cxb-kpi.fbx-kpi:hover { transform:translateY(-1px); }
+.cxb-kpi.fbx-kpi:focus-visible { outline:2px solid #ea580c; outline-offset:2px; }
+.fbx-avisos { display:flex; flex-direction:column; gap:6px; margin:-4px 0 14px; }
+.fbx-aviso { display:block; width:100%; text-align:left; border-radius:10px; padding:9px 14px; font-size:12.5px; font-family:inherit; line-height:1.45; border:1px solid; cursor:pointer; }
+.fbx-aviso.warn { background:#fffbeb; border-color:#fde68a; color:#78350f; }
+.fbx-aviso.warn:hover { border-color:#f59e0b; }
+.fbx-aviso.info { background:#f5f3ff; border-color:#ddd6fe; color:#4c1d95; }
+.fbx-aviso.info:hover { border-color:#a78bfa; }
+.fbx-aviso.mute { background:#fafaf9; border-color:#ece9e5; color:#78716c; cursor:default; }
+.fbx-chart { border:1px solid #ece9e5; border-radius:14px; padding:14px 16px 10px; margin-bottom:16px; background:linear-gradient(180deg,#fff 0%,#fffdfb 100%); }
+.fbx-chart-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+.fbx-chart-head > div:first-child b { display:block; font-family:'Sora',sans-serif; font-size:13px; font-weight:800; color:#1c1917; }
+.fbx-chart-head > div:first-child span { font-size:11px; color:#a8a29e; }
+.fbx-leg { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:11.5px; color:#57534e; }
+.fbx-leg span { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+.fbx-leg i { width:10px; height:10px; border-radius:3px; display:inline-block; }
+.fbx-leg em { font-style:normal; font-family:'DM Mono',monospace; font-size:11px; color:#a8a29e; }
+.fbx-chart-box { position:relative; }
+.fbx-chart-box svg { display:block; width:100%; height:172px; overflow:visible; }
+.fbx-hit { fill:transparent; }
+.fbx-hit.tem { cursor:pointer; }
+.fbx-hit.tem:hover { fill:rgba(234,88,12,.07); }
+.fbx-chart-x { position:relative; height:16px; margin-top:4px; }
+.fbx-chart-x span { position:absolute; transform:translateX(-50%); font-family:'DM Mono',monospace; font-size:10px; color:#a8a29e; }
+.fbx-tab { font-size:13px; }
+.fbx-tab td { padding:7px 14px; }
+.fbx-tab tr.sem td { border-top:2px solid #f0eeeb; }
+.fbx-tab tbody tr:not(.mov):not(.hoje) td { background:#fff; }
+.fbx-tab tbody tr.fds:not(.mov) td { background:#fcfcfb; }
+.fbx-tab tbody tr.mov:hover td { background:#fffaf5; }
+.fbx-v { border:1px solid transparent; background:none; font:inherit; font-family:'DM Mono',monospace; font-size:12.5px; padding:4px 8px; margin:-4px -8px; border-radius:8px; cursor:pointer; color:inherit; white-space:nowrap; transition:.12s; }
+.fbx-v.pos { color:#16a34a; } .fbx-v.neg { color:#dc2626; }
+.fbx-v:hover { background:#fff; border-color:#fdba74; box-shadow:0 2px 8px rgba(234,88,12,.12); text-decoration:underline; text-underline-offset:3px; }
+.fbx-v:focus-visible { outline:2px solid #ea580c; outline-offset:1px; }
+.cxb-tab tfoot .fbx-v.pos { color:#86efac; } .cxb-tab tfoot .fbx-v.neg { color:#fca5a5; }
+.cxb-tab tfoot .fbx-v { font-weight:700; }
+.cxb-tab tfoot .fbx-v:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); box-shadow:none; }
+.fbx-dia-btn { border:none; background:none; padding:0; font:inherit; cursor:pointer; text-align:left; color:inherit; border-radius:9px; }
+.fbx-dia-btn:hover .cxb-dia-n { background:#ea580c; color:#fff; }
+.cxb-tab tr.hoje .fbx-dia-btn:hover .cxb-dia-n { background:#c2410c; }
+.fbx-n { font-size:10.5px; font-weight:700; color:#78716c; background:#f5f5f4; border-radius:20px; padding:2px 8px; font-family:'Plus Jakarta Sans',sans-serif; }
+.fbx-multi { font-size:10px; font-weight:800; color:#6d28d9; background:#ede9fe; border-radius:20px; padding:2px 8px; font-family:'Plus Jakarta Sans',sans-serif; letter-spacing:.2px; }
+#cxb-fluxo-card .cxb-filtros > div[style*="margin-left:auto"] { flex-wrap:wrap; }
+.fbx-rodape { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:10px; font-size:11px; color:#a8a29e; }
+
+/* Modal de lançamentos */
+.modal.fbm-modal { width:1120px; max-width:96vw; max-height:92vh; padding:0; display:flex; flex-direction:column; overflow:hidden; border-radius:18px; }
+.fbm-head { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:18px 22px; background:radial-gradient(700px 200px at 100% 0%, rgba(234,88,12,.30), transparent 60%), linear-gradient(125deg,#1c1917 0%,#292524 60%,#3b2418 100%); color:#fff; }
+.fbm-head-l { display:flex; align-items:center; gap:14px; min-width:0; }
+.fbm-ico { width:44px; height:44px; border-radius:12px; background:rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; overflow:hidden; }
+.fbm-tit { font-family:'Sora',sans-serif; font-size:17px; font-weight:800; letter-spacing:-.3px; }
+.fbm-sub { font-size:12px; color:#a8a29e; margin-top:2px; }
+.fbm-x { width:34px; height:34px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06); color:#fff; cursor:pointer; font-size:14px; flex-shrink:0; }
+.fbm-x:hover { background:rgba(255,255,255,.16); }
+.fbm-kpis { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-bottom:1px solid #ece9e5; background:#faf9f7; }
+.fbm-kpis div { padding:11px 18px; border-right:1px solid #ece9e5; min-width:0; }
+.fbm-kpis div:last-child { border-right:none; }
+.fbm-kpis span { display:block; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:#a8a29e; }
+.fbm-kpis b { display:block; font-family:'DM Mono',monospace; font-size:15px; margin-top:3px; color:#1c1917; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fbm-kpis .e b { color:#16a34a; } .fbm-kpis .s b { color:#dc2626; } .fbm-kpis .f b { color:#ea580c; }
+.fbm-tools { display:flex; align-items:center; gap:10px; padding:12px 22px; border-bottom:1px solid #f0eeeb; flex-wrap:wrap; }
+.fbm-tools .cxb-seg button small { font-size:10px; font-weight:800; color:#a8a29e; margin-left:3px; }
+.fbm-tools .cxb-seg button.on small { color:#ea580c; }
+.fbm-busca { flex:1; min-width:200px; position:relative; }
+.fbm-busca input { width:100%; height:36px; border:1px solid #e7e5e4; border-radius:10px; padding:0 12px 0 32px; font-size:13px; font-family:inherit; margin:0; }
+.fbm-busca input:focus { border-color:#fdba74; outline:none; box-shadow:0 0 0 3px rgba(234,88,12,.1); }
+.fbm-busca::before { content:'⌕'; position:absolute; left:11px; top:50%; transform:translateY(-52%); color:#a8a29e; font-size:16px; }
+.fbm-body { overflow-y:auto; flex:1; min-height:120px; padding:4px 0 8px; }
+.fbm-gr { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 22px; background:#f5f5f4; border-top:1px solid #ece9e5; border-bottom:1px solid #ece9e5; font-size:12px; color:#44403c; }
+.fbm-gr span { display:flex; gap:14px; font-family:'DM Mono',monospace; font-size:12px; }
+.fbm-gr i { font-style:normal; } .fbm-gr .pos { color:#16a34a; } .fbm-gr .neg { color:#dc2626; }
+.fbm-gr em { font-style:normal; color:#78716c; }
+.fbm-row { display:grid; grid-template-columns:34px minmax(0,1fr) 230px 150px 32px; gap:14px; align-items:center; padding:10px 22px; border-bottom:1px solid #f5f5f4; }
+.fbm-row.c { grid-template-columns:34px minmax(0,1fr) 220px 150px 150px 32px; }
+.fbm-row:hover { background:#fffaf5; }
+.fbm-ic { width:32px; height:32px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; }
+.fbm-ic.in { background:#dcfce7; color:#15803d; } .fbm-ic.out { background:#fee2e2; color:#b91c1c; }
+.fbm-ic.tr { background:#dbeafe; color:#1d4ed8; } .fbm-ic.tc { background:#f5f5f4; color:#57534e; }
+.fbm-main { min-width:0; }
+.fbm-t { font-size:13.5px; font-weight:700; color:#1c1917; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.fbm-dt { font-family:'DM Mono',monospace; font-size:11.5px; font-weight:600; color:#78716c; background:#f5f5f4; border-radius:6px; padding:1px 6px; }
+.fbm-s { font-size:11.5px; color:#a8a29e; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fbm-chip { font-size:10px; font-weight:700; color:#57534e; background:#f5f5f4; border:1px solid #ece9e5; border-radius:20px; padding:1px 8px; white-space:nowrap; }
+.fbm-chip.mix { color:#6d28d9; background:#f5f3ff; border-color:#ddd6fe; }
+.fbm-forma { min-width:0; font-size:12px; }
+.fbm-badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:20px; background:#eff6ff; color:#1d4ed8; white-space:nowrap; }
+.fbm-badge.mix { background:#ede9fe; color:#6d28d9; } .fbm-badge.cob { background:#ecfdf5; color:#047857; }
+.fbm-badge.chq { background:#fef3c7; color:#92400e; } .fbm-badge.tr { background:#e0f2fe; color:#0369a1; }
+.fbm-fdet { font-size:11px; color:#78716c; margin-top:3px; line-height:1.35; }
+.fbm-fdet b { font-family:'DM Mono',monospace; font-weight:500; color:#44403c; }
+.fbm-sem { font-size:11.5px; color:#d6d3d1; font-style:italic; }
+.fbm-conta { font-size:12px; font-weight:600; color:#44403c; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fbm-val { text-align:right; font-family:'DM Mono',monospace; font-size:13.5px; font-weight:600; white-space:nowrap; }
+.fbm-val.pos { color:#16a34a; } .fbm-val.neg { color:#dc2626; }
+.fbm-val small { display:block; font-size:10.5px; color:#a8a29e; font-weight:400; margin-top:2px; }
+.fbm-open { width:30px; height:30px; border-radius:9px; border:1px solid #ece9e5; background:#fff; color:#78716c; cursor:pointer; font-size:14px; padding:0; }
+.fbm-open:hover { background:#1c1917; border-color:#1c1917; color:#fff; }
+.fbm-vazio { text-align:center; padding:46px 20px; color:#a8a29e; font-size:13px; }
+.fbm-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 22px; border-top:1px solid #ece9e5; background:#faf9f7; flex-wrap:wrap; font-size:12.5px; color:#57534e; }
+.fbm-foot .pos { color:#16a34a; font-family:'DM Mono',monospace; } .fbm-foot .neg { color:#dc2626; font-family:'DM Mono',monospace; }
+.fbm-foot-r { display:flex; gap:8px; }
+.fbm-foot-r .cxb-btn-sec, .fbm-foot-r .btn { height:38px; }
+/* Conferência */
+.fbc-wrap { padding:14px 22px; display:flex; flex-direction:column; gap:12px; }
+.fbc-sec { border:1px solid #ece9e5; border-radius:12px; overflow:hidden; }
+.fbc-h { display:flex; gap:12px; align-items:flex-start; padding:12px 14px; }
+.fbc-h i { width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-style:normal; font-weight:800; font-size:13px; flex-shrink:0; }
+.fbc-sec.ok .fbc-h i { background:#dcfce7; color:#15803d; }
+.fbc-sec.warn { border-color:#fde68a; } .fbc-sec.warn .fbc-h { background:#fffbeb; }
+.fbc-sec.warn .fbc-h i { background:#f59e0b; color:#fff; }
+.fbc-h > div > b { display:block; font-size:13.5px; color:#1c1917; }
+.fbc-h > div > span { display:block; font-size:12px; color:#78716c; margin-top:2px; line-height:1.45; }
+.fbc-h > div > span b { color:#1c1917; font-family:'DM Mono',monospace; font-weight:600; }
+.fbc-list { border-top:1px solid #f0eeeb; max-height:340px; overflow-y:auto; }
+.fbc-list .fbm-row { padding:9px 14px; }
+.fbc-dif { font-size:11px; font-weight:700; color:#b45309; margin-top:3px; }
+@media (max-width:900px) {
+  .fbm-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fbm-row, .fbm-row.c { grid-template-columns:30px minmax(0,1fr) 110px; }
+  .fbm-forma, .fbm-conta, .fbm-open { display:none; }
+}
+@media print { .fbx-chart, .fbx-avisos { break-inside:avoid; } }
+
 /* ══════════════════════════════════════════════════════════════
    CONTAS A PAGAR / A RECEBER — layout novo (cx-*)
    ══════════════════════════════════════════════════════════════ */
@@ -4839,7 +4973,7 @@ td.cx-acoes { display:table-cell; white-space:nowrap; text-align:right; }
         <div class="cxb-fluxo-head">
           <div>
             <div class="cxb-sec-tit" style="margin-bottom:2px">Fluxo de caixa diário</div>
-            <div class="cxb-sec-sub">Entradas e saídas efetivamente pagas/recebidas, dia a dia</div>
+            <div class="cxb-sec-sub">Entradas e saídas efetivamente pagas/recebidas, dia a dia · clique em qualquer valor para ver os lançamentos</div>
           </div>
           <div id="fb-logo-destaque" class="fb-logo-destaque" style="display:none"></div>
         </div>
@@ -4858,11 +4992,17 @@ td.cx-acoes { display:table-cell; white-space:nowrap; text-align:right; }
           <div class="cxb-sel"><label for="fb-ano">Ano</label>
             <select id="fb-ano" onchange="renderFluxoBancoDiario()"></select>
           </div>
+          <div class="fbx-nav" title="Navegar entre os meses">
+            <button type="button" onclick="fbNavMes(-1)" title="Mês anterior">◀</button>
+            <button type="button" onclick="fbMesAtual()" title="Ir para o mês atual">Hoje</button>
+            <button type="button" onclick="fbNavMes(1)" title="Próximo mês">▶</button>
+          </div>
           <div class="cxb-seg" id="fb-modo" title="Quais dias mostrar na tabela">
             <button type="button" data-m="todos" class="on" onclick="bkFluxoModo('todos')">Todos os dias</button>
             <button type="button" data-m="mov" onclick="bkFluxoModo('mov')">Com movimento</button>
           </div>
           <div style="margin-left:auto;display:flex;gap:6px">
+            <button class="cxb-btn-sec" style="height:38px" onclick="fbConferencia()" title="Conferir como os lançamentos do mês foram distribuídos por conta">✓ Conferência</button>
             <button class="cxb-btn-sec" style="height:38px" onclick="imprimirExtratoBanco('retrato')" title="Extrato em folha A4 retrato">🖨 Retrato</button>
             <button class="cxb-btn-sec" style="height:38px" onclick="imprimirExtratoBanco('paisagem')" title="Extrato em folha A4 paisagem">🖨 Paisagem</button>
           </div>
@@ -6267,6 +6407,26 @@ td.cx-acoes { display:table-cell; white-space:nowrap; text-align:right; }
   </div>
 </div>
 
+<!-- ══ MODAL: LANÇAMENTOS DO FLUXO DE CAIXA DIÁRIO (Bancos / Caixas) ══ -->
+<div class="modal-overlay" id="modal-fb-lanc" onclick="if(event.target===this)closeModal('modal-fb-lanc')">
+  <div class="modal fbm-modal" role="dialog" aria-modal="true" aria-labelledby="fbm-tit">
+    <div class="fbm-head">
+      <div class="fbm-head-l"><div class="fbm-ico" id="fbm-ico"></div><div style="min-width:0"><div class="fbm-tit" id="fbm-tit"></div><div class="fbm-sub" id="fbm-sub"></div></div></div>
+      <button type="button" class="fbm-x" onclick="closeModal('modal-fb-lanc')" title="Fechar (Esc)">✕</button>
+    </div>
+    <div class="fbm-kpis" id="fbm-kpis"></div>
+    <div class="fbm-tools" id="fbm-tools">
+      <div class="cxb-seg" id="fbm-filtro">
+        <button type="button" data-t="" onclick="fbmTipo('')">Todos</button>
+        <button type="button" data-t="E" onclick="fbmTipo('E')">Entradas</button>
+        <button type="button" data-t="S" onclick="fbmTipo('S')">Saídas</button>
+      </div>
+      <div class="fbm-busca"><input id="fbm-busca" type="text" placeholder="Buscar cliente, fornecedor, NF, forma, valor..." oninput="fbmBuscar(this.value)" autocomplete="off"></div>
+    </div>
+    <div class="fbm-body" id="fbm-body"></div>
+    <div class="fbm-foot" id="fbm-foot"></div>
+  </div>
+</div>
 <!-- ══ MODAL: LANÇAMENTOS DO DIA (Fluxo de Caixa Diário) ══ -->
 <!-- ══ MODAL: BOAS-VINDAS (contas da semana) ══ -->
 <div class="modal-overlay" id="modal-boas-vindas" style="z-index:180;">
@@ -10127,7 +10287,9 @@ async function updateLancamento() {
   const _antPagoLanc = l.pago;
   l.pago = pago;
   l.obs = document.getElementById('edit-obs').value;
+  const _tipoAntEdit = l.tipo_pag;
   l.tipo_pag = document.getElementById('edit-tipo-pag') ? document.getElementById('edit-tipo-pag').value : (l.tipo_pag||'');
+  const _bancoAntEdit = l.banco;
   l.banco    = banco;
   l.cat_dre  = document.getElementById('edit-catdre')   ? document.getElementById('edit-catdre').value   : (l.cat_dre||'');
   const manualDates = l.parcelas > 1 ? getManualParcelaDates('edit-parcela-dates', l.parcelas) : null;
@@ -10135,7 +10297,7 @@ async function updateLancamento() {
   // parcela (arrays "pagos"/"dtpagos"), fazendo parcelas já quitadas voltarem
   // para Contas a Pagar depois de uma simples edição. Agora ele é preservado.
   const _rawParcAntigo = l.parcela_datas;
-  l.parcela_datas = l.parcelas > 1 ? buildParcelaDatasPreservando('edit-parcela-dates', l.parcelas, _rawParcAntigo) : null;
+  l.parcela_datas = l.parcelas > 1 ? buildParcelaDatasPreservando('edit-parcela-dates', l.parcelas, _rawParcAntigo, _bancoAntEdit, banco, _tipoAntEdit, l.tipo_pag) : null;
   l.dtpago = pago === 'sim' ? dtpagoEdit : '';
   if (l.parcelas > 1 && pago === 'sim') {
     l.parcela_datas = _marcarTodasParcelasPagas(l.parcela_datas, l.parcelas, dtpagoEdit);
@@ -10212,7 +10374,7 @@ function _buildParcelas(lista) {
   const parcelas = [];
   (lista || db.lancamentos).forEach(l => {
     const n = l.parcelas || 1;
-    const { datas: manualDates, valores: manualValores, pagos, dtpagos, notas } = _parseParcelas(l.parcela_datas);
+    const { datas: manualDates, valores: manualValores, pagos, dtpagos, notas, bancos: bancosParc, formas: formasParc } = _parseParcelas(l.parcela_datas);
     for(let i=1; i<=n; i++) {
       const venc = (manualDates[i-1]) ? manualDates[i-1] : parcelaVencimento(l.dtprev, i, n);
       // Cada parcela tem seu próprio status de pagamento (array "pagos"/"dtpagos"
@@ -10236,8 +10398,8 @@ function _buildParcelas(lista) {
         dtpago,
         nf: l.nf,
         financeiro: l.financeiro,
-        banco: l.banco || '',
-        tipoPag: _fpSp ? FORMA_MISTA : (l.tipo_pag || ''),
+        banco: (n > 1 && bancosParc[i-1]) || l.banco || '',
+        tipoPag: _fpSp ? FORMA_MISTA : ((n > 1 && formasParc[i-1]) || l.tipo_pag || ''),
         formasSplit: _fpSp,
         empresaId: l.empresa_id || '',
         juros: l.juros ?? null,
@@ -11048,21 +11210,27 @@ function _bxDividirParcela(tab, l, parcIdx, valorPago, vencSaldo, dtQuit, dtNota
   const pagos = ps.map(x => !!quit(x));
   const dtpagos = ps.map(x => quit(x) ? (dtQ(x) || '') : '');
   const notas = ps.map(x => x.nota || '');
+  const bancos = ps.map(x => quit(x) ? (x.banco || '') : '');
+  const formas = ps.map(x => quit(x) ? (x.tipoPag || '') : '');
   const i = parcIdx - 1;
   const original = valores[i];
   valores[i] = _bxR2(valorPago);
   pagos[i] = true;
   dtpagos[i] = dtQuit;
+  bancos[i] = l.banco || '';
+  formas[i] = l.tipo_pag || '';
   notas[i] = (notas[i] ? notas[i] + ' · ' : '') + `${pagar ? 'Pago' : 'Recebido'} parcialmente: ${fmtBRL(valorPago)} de ${fmtBRL(original)}`;
   datas.push(vencSaldo);
   valores.push(_bxR2(original - valorPago));
   pagos.push(false);
   dtpagos.push('');
+  bancos.push('');
+  formas.push('');
   notas.push(`Saldo da parc. ${parcIdx} (${pagar ? 'pagamento' : 'recebimento'} parcial em ${fmtDate(dtNota || dtQuit)})`);
   return {
     parcelas: ps.length + 1,
     valor: _bxR2(valores.reduce((t, v) => t + v, 0)),
-    parcela_datas: JSON.stringify({ datas, valores, pagos, dtpagos, notas })
+    parcela_datas: JSON.stringify(Object.assign({ datas, valores, pagos, dtpagos, notas }, bancos.some(Boolean) ? { bancos } : {}, formas.some(Boolean) ? { formas } : {}))
   };
 }
 
@@ -11091,6 +11259,7 @@ async function confirmarPago() {
   const n = l.parcelas || 1;
   // Guarda o estado anterior para poder reverter caso a gravação no banco falhe.
   const anterior = { banco: l.banco, tipo_pag: l.tipo_pag, parcela_datas: l.parcela_datas, pago: l.pago, dtpago: l.dtpago, parcelas: l.parcelas, valor: l.valor };
+  _bkFixarBancosQuitados(l);
   l.banco = banco;
   l.tipo_pag = tipoPag;
 
@@ -11102,7 +11271,7 @@ async function confirmarPago() {
   } else if (n > 1) {
     // Lançamento parcelado: marca só a parcela selecionada, guardando o status
     // por parcela dentro de parcela_datas para não afetar as demais parcelas.
-    l.parcela_datas = _setParcelaPagoStatus(l, parcIdx, true, dtBanco);
+    l.parcela_datas = _setParcelaPagoStatus(l, parcIdx, true, dtBanco, banco, tipoPag);
     const { pagos } = _parseParcelas(l.parcela_datas);
     const todasPagas = pagos.slice(0, n).every(p => p === true);
     // l.pago/l.dtpago (nível do lançamento) só refletem "tudo pago", para
@@ -11206,11 +11375,12 @@ async function confirmarMarcarPagoMassa() {
       const l = db.lancamentos.find(x => x.id === lancId);
       if (!l) { erros += parcelas.length; continue; }
       const n = l.parcelas || 1;
+      _bkFixarBancosQuitados(l);
       l.banco = banco;
       let ok;
       if (n > 1) {
         // Cada parcela é datada com o seu próprio vencimento.
-        parcelas.forEach(p => { l.parcela_datas = _setParcelaPagoStatus(l, p.parcIdx, true, p.venc); });
+        parcelas.forEach(p => { l.parcela_datas = _setParcelaPagoStatus(l, p.parcIdx, true, p.venc, banco); });
         const { pagos, dtpagos } = _parseParcelas(l.parcela_datas);
         const todasPagas = pagos.slice(0, n).every(x => x === true);
         l.pago = todasPagas ? 'sim' : 'nao';
@@ -11303,11 +11473,12 @@ async function confirmarMarcarRecebidoMassa() {
       const l = db.lancreceber.find(x => x.id === lancId);
       if (!l) { erros += parcelas.length; continue; }
       const n = l.parcelas || 1;
+      _bkFixarBancosQuitados(l);
       l.banco = banco;
       let ok;
       if (n > 1) {
         // Cada parcela é datada com o seu próprio vencimento.
-        parcelas.forEach(p => { l.parcela_datas = _setParcelaPagoStatus(l, p.parcIdx, true, p.venc); });
+        parcelas.forEach(p => { l.parcela_datas = _setParcelaPagoStatus(l, p.parcIdx, true, p.venc, banco); });
         const { pagos, dtpagos } = _parseParcelas(l.parcela_datas);
         const todasRecebidas = pagos.slice(0, n).every(x => x === true);
         l.recebido = todasRecebidas ? 'sim' : 'nao';
@@ -14159,17 +14330,19 @@ function syncTotalParcelaValores(containerid, n, selectId) {
 
 function _parseParcelas(raw) {
   // Retorna { datas: [...], valores: [...], pagos: [...], dtpagos: [...] } independente do formato salvo
-  if (!raw) return { datas: [], valores: [], pagos: [], dtpagos: [], notas: [] };
+  if (!raw) return { datas: [], valores: [], pagos: [], dtpagos: [], notas: [], bancos: [], formas: [] };
   const obj = typeof raw === 'string' ? JSON.parse(raw) : raw;
-  if (Array.isArray(obj)) return { datas: obj, valores: [], pagos: [], dtpagos: [], notas: [] }; // legado
+  if (Array.isArray(obj)) return { datas: obj, valores: [], pagos: [], dtpagos: [], notas: [], bancos: [], formas: [] }; // legado
   // "notas" = observação por parcela (ex.: "saldo de pagamento parcial da parc. 1")
-  return { datas: obj.datas || [], valores: obj.valores || [], pagos: obj.pagos || [], dtpagos: obj.dtpagos || [], notas: obj.notas || [] };
+  // "bancos"/"formas" = conta e forma em que CADA parcela foi paga/recebida
+  // (vazio = usa a conta/forma do lançamento)
+  return { datas: obj.datas || [], valores: obj.valores || [], pagos: obj.pagos || [], dtpagos: obj.dtpagos || [], notas: obj.notas || [], bancos: obj.bancos || [], formas: obj.formas || [] };
 }
 
 // Atualiza o status de pagamento de UMA parcela específica dentro do JSON
 // unificado salvo em parcela_datas, preservando datas/valores já existentes.
-function _setParcelaPagoStatus(l, parcIdx, pago, dtpago) {
-  const { datas, valores, pagos, dtpagos, notas } = _parseParcelas(l.parcela_datas);
+function _setParcelaPagoStatus(l, parcIdx, pago, dtpago, banco, forma) {
+  const { datas, valores, pagos, dtpagos, notas, bancos, formas } = _parseParcelas(l.parcela_datas);
   const n = l.parcelas || 1;
   const novosPagos = pagos.slice(0, n);
   const novosDtpagos = dtpagos.slice(0, n);
@@ -14179,7 +14352,46 @@ function _setParcelaPagoStatus(l, parcIdx, pago, dtpago) {
   novosDtpagos[parcIdx - 1] = pago ? dtpago : '';
   const out = { datas, valores, pagos: novosPagos, dtpagos: novosDtpagos };
   if (notas && notas.some(Boolean)) out.notas = notas;
+  // Conta da parcela: gravada ao quitar, apagada ao reabrir
+  const nb = (bancos || []).slice(0, n).map(x => x || '');
+  while (nb.length < n) nb.push('');
+  if (!pago) nb[parcIdx - 1] = '';
+  else if (banco) nb[parcIdx - 1] = banco;
+  if (nb.some(Boolean)) out.bancos = nb;
+  const nf = (formas || []).slice(0, n).map(x => x || '');
+  while (nf.length < n) nf.push('');
+  if (!pago) nf[parcIdx - 1] = '';
+  else if (forma) nf[parcIdx - 1] = forma;
+  if (nf.some(Boolean)) out.formas = nf;
   return JSON.stringify(out);
+}
+
+// Antes de trocar a conta (l.banco) de um lançamento PARCELADO, grava a conta
+// das parcelas JÁ quitadas dentro de parcela_datas. Sem isso, pagar a parcela 2
+// por outro banco "mudava de banco" a parcela 1, que já tinha saído da conta
+// anterior — e o fluxo/saldo das duas contas ficava errado.
+function _bkFixarBancosQuitados(l) {
+  const n = l && (l.parcelas || 1);
+  if (!l || n <= 1 || (!l.banco && !l.tipo_pag) || !l.parcela_datas) return false;
+  let obj;
+  try { obj = typeof l.parcela_datas === 'string' ? JSON.parse(l.parcela_datas) : Object.assign({}, l.parcela_datas); } catch (e) { return false; }
+  if (!obj || Array.isArray(obj)) return false;
+  const pagos = obj.pagos || [];
+  const nb = (obj.bancos || []).slice(0, n).map(x => x || '');
+  const nf = (obj.formas || []).slice(0, n).map(x => x || '');
+  while (nb.length < n) nb.push('');
+  while (nf.length < n) nf.push('');
+  let mudou = false;
+  for (let i = 0; i < n; i++) {
+    if (pagos[i] !== true) continue;
+    if (l.banco && !nb[i]) { nb[i] = l.banco; mudou = true; }
+    if (l.tipo_pag && !nf[i]) { nf[i] = l.tipo_pag; mudou = true; }
+  }
+  if (!mudou) return false;
+  if (nb.some(Boolean)) obj.bancos = nb;
+  if (nf.some(Boolean)) obj.formas = nf;
+  l.parcela_datas = JSON.stringify(obj);
+  return true;
 }
 
 function getManualParcelaDates(containerid, n) {
@@ -14515,7 +14727,7 @@ function _buildParcelasReceber(lista) {
   (lista || db.lancreceber).forEach(l => {
     const n = l.parcelas||1;
     const catId = l.cat_dre || ((db.prodvenda.find(x=>x.id===l.prod)||{}).cat) || '';
-    const { datas: manualDates, valores: manualValores, pagos, dtpagos, notas } = _parseParcelas(l.parcela_datas);
+    const { datas: manualDates, valores: manualValores, pagos, dtpagos, notas, bancos: bancosParc, formas: formasParc } = _parseParcelas(l.parcela_datas);
     for(let i=1;i<=n;i++) {
       const venc = manualDates[i-1] ? manualDates[i-1] : parcelaVencimentoReceber(l.dtprev, i);
       const valParc = (manualValores[i-1] != null) ? manualValores[i-1] : (l.valor/n);
@@ -14527,7 +14739,7 @@ function _buildParcelasReceber(lista) {
       parcelas.push({
         lancId:l.id, cliente:l.cliente, prod:l.prod, valParc, venc,
         dtvenda:l.dtvenda, dtrecebido, catId,
-        nf:l.nf, financeiro:l.financeiro, banco: l.banco || '', tipoPag: _fpSp ? FORMA_MISTA : (l.tipo_pag || ''),
+        nf:l.nf, financeiro:l.financeiro, banco: (n > 1 && bancosParc[i-1]) || l.banco || '', tipoPag: _fpSp ? FORMA_MISTA : ((n > 1 && formasParc[i-1]) || l.tipo_pag || ''),
         formasSplit: _fpSp, empresaId: l.empresa_id || '',
         parcIdx:i, totalParc:n, nota: notas[i-1] || '',
         isRecebido
@@ -14909,13 +15121,14 @@ async function updateLancReceber() {
   l.parcelas=parseInt(document.getElementById('elr-parcelas').value)||1;
   l.financeiro=document.getElementById('elr-financeiro').value;
   l.recebido=recebido;
+  const _bancoAntLR = l.banco;
   l.banco=banco;
   l.juros=parseFloat(document.getElementById('elr-juros').value)||null;
   l.obs=document.getElementById('elr-obs').value;
   l.cat_dre = document.getElementById('elr-catdre') ? document.getElementById('elr-catdre').value : (l.cat_dre||'');
   const manualDates = l.parcelas > 1 ? getManualParcelaDates('elr-parcela-dates', l.parcelas) : null;
   // Preserva o status de recebimento de cada parcela ao reconstruir as datas
-  l.parcela_datas = l.parcelas > 1 ? buildParcelaDatasPreservando('elr-parcela-dates', l.parcelas, l.parcela_datas) : null;
+  l.parcela_datas = l.parcelas > 1 ? buildParcelaDatasPreservando('elr-parcela-dates', l.parcelas, l.parcela_datas, _bancoAntLR, banco) : null;
   l.dtrecebido = recebido === 'sim' ? dtrecebidoEdit : '';
   if (l.parcelas > 1 && recebido === 'sim') {
     l.parcela_datas = _marcarTodasParcelasPagas(l.parcela_datas, l.parcelas, dtrecebidoEdit);
@@ -15163,6 +15376,7 @@ async function confirmarRecebido() {
   const n = l.parcelas || 1;
   // Guarda o estado anterior para poder reverter caso a gravação no banco falhe.
   const anterior = { banco: l.banco, tipo_pag: l.tipo_pag, parcela_datas: l.parcela_datas, recebido: l.recebido, dtrecebido: l.dtrecebido, parcelas: l.parcelas, valor: l.valor };
+  _bkFixarBancosQuitados(l);
   l.banco = banco;
   l.tipo_pag = tipoPag;
 
@@ -15173,7 +15387,7 @@ async function confirmarRecebido() {
     ok = await sbFetch('lancreceber', 'PATCH', { parcelas: l.parcelas, valor: l.valor, parcela_datas: l.parcela_datas, recebido: 'nao', dtrecebido: '', banco, tipo_pag: tipoPag }, `?id=eq.${id}`);
   } else if (n > 1) {
     // Lançamento parcelado: marca só a parcela selecionada.
-    l.parcela_datas = _setParcelaPagoStatus(l, parcIdx, true, dtrecebido);
+    l.parcela_datas = _setParcelaPagoStatus(l, parcIdx, true, dtrecebido, banco, tipoPag);
     const { pagos } = _parseParcelas(l.parcela_datas);
     const todasRecebidas = pagos.slice(0, n).every(p => p === true);
     l.recebido = todasRecebidas ? 'sim' : 'nao';
@@ -16226,14 +16440,8 @@ function dfcSaldoCaixaAtual() {
 function saldoCaixaConsolidadoEm(dataISO) {
   if (!dataISO || dataISO >= today()) return dfcSaldoCaixaAtual();
   const ids = new Set((db.bancos || []).map(b => b.id));
-  let s = (db.bancos || []).reduce((a, b) => a + (b.saldo_inicial || 0), 0);
-  getParcelasReceberBanco(true).forEach(p => { if (ids.has(p.banco) && p.dtrecebido && p.dtrecebido <= dataISO) s += (p.valParc || 0); });
-  getParcelasBanco(true).forEach(p => { if (ids.has(p.banco) && p.dtpago && p.dtpago <= dataISO) s -= (p.valParc || 0); });
-  (db.transferencias || []).forEach(t => {
-    if (!t.data || t.data > dataISO) return;
-    if (ids.has(t.origem)) s -= (t.valor || 0);
-    if (ids.has(t.destino)) s += (t.valor || 0);
-  });
+  let s = (db.bancos || []).reduce((a, b) => a + (b.saldo_inicial || 0) + (typeof chqSaldoInicialDoBanco === 'function' ? chqSaldoInicialDoBanco(b.id) : 0), 0);
+  bkMovimentos().forEach(m => { if (ids.has(m.banco) && m.data && m.data <= dataISO) s += m.valor; });
   return s;
 }
 function _ultimoDiaMes(y, m) { return `${y}-${String(m).padStart(2,'0')}-${String(new Date(y, m, 0).getDate()).padStart(2,'0')}`; }
@@ -18686,25 +18894,12 @@ async function salvarNovaFormaReceb() {
 }
 
 function getBancoSaldo(banco) {
-  let saldo = banco.saldo_inicial || 0;
-  // Entradas: parcelas de contas a receber já efetivamente recebidas nesta conta
-  // (por parcela, não pelo status do lançamento inteiro — assim uma venda
-  // parcelada com recebimento parcial já entra com o que foi recebido até agora).
-  // Exige data de recebimento válida — mesmo critério usado no Fluxo de Caixa
-  // Diário — para os dois saldos baterem sempre.
-  getParcelasReceberBanco(true).forEach(p => {
-    if (p.banco === banco.id && p.dtrecebido) saldo += (p.valParc || 0);
-  });
-  // Saídas: parcelas de contas a pagar já efetivamente pagas nesta conta (idem, por
-  // parcela, exigindo data de pagamento válida).
-  getParcelasBanco(true).forEach(p => {
-    if (p.banco === banco.id && p.dtpago) saldo -= (p.valParc || 0);
-  });
-  // Transferências entre contas: sai da conta de origem, entra na conta de destino
-  (db.transferencias || []).forEach(t => {
-    if (t.origem === banco.id) saldo -= (t.valor||0);
-    if (t.destino === banco.id) saldo += (t.valor||0);
-  });
+  // Saldo inicial + tudo que foi efetivamente pago/recebido NESTA conta
+  // (cada parte na sua conta — ver bkMovimentos), transferências e
+  // movimentos de caixa com clientes/fornecedores. É exatamente a mesma
+  // fonte do Fluxo de Caixa Diário, do extrato e da conciliação.
+  let saldo = (banco.saldo_inicial || 0) + (typeof chqSaldoInicialDoBanco === 'function' ? chqSaldoInicialDoBanco(banco.id) : 0);
+  bkMovimentos().forEach(m => { if (m.banco === banco.id) saldo += m.valor; });
   return saldo;
 }
 
@@ -18753,14 +18948,176 @@ function debugBancoSaldo(nomeBanco) {
 }
 
 // ══════════════════════════════════════════════════════════
-// FLUXO DE CAIXA DIÁRIO DOS BANCOS (dia 01 a 31, estático)
+// MOVIMENTOS POR CONTA — fonte ÚNICA para o saldo das contas, o fluxo
+// diário, o extrato, os gráficos e a conciliação. Cada parcela paga ou
+// recebida vira uma ou mais "partes", e cada parte entra na SUA conta e na
+// SUA data:
+//  • recebimentos lançados em Cobrança (baixas): cada baixa entra na conta e
+//    na data em que foi recebida (antes a parcela inteira ia para a conta e a
+//    data da ÚLTIMA baixa);
+//  • pagamento dividido com cheque pré-datado: a parte em cheque sai no
+//    "bom para" (ou na compensação) e o restante na data do pagamento;
+//  • parcelas de um mesmo lançamento pagas por contas diferentes: cada uma
+//    fica na conta em que foi paga (ver _bkFixarBancosQuitados).
+// Parte sem conta não entra em banco nenhum — aparece na Conferência.
+// ══════════════════════════════════════════════════════════
+const BK_CONTAR_BAIXAS_PARCIAIS = true; // baixas de Cobrança de parcela ainda em aberto já entram no caixa
+function _bkBaixasCob(p) {
+  if (typeof cobrancaDados === 'undefined' || !cobrancaDados) return [];
+  const reg = cobrancaDados[p.lancId + ':' + p.parcIdx];
+  return reg && Array.isArray(reg.baixas) ? reg.baixas.filter(b => b && b.data && (parseFloat(b.valor) || 0) > 0) : [];
+}
+function bkPartesParcela(p, tab) {
+  const pagar = tab === 'pagar';
+  const quit = pagar ? !!p.isPago : !!p.isRecebido;
+  const dt = (pagar ? p.dtpago : p.dtrecebido) || '';
+  const total = _bxR2(p.valParc || 0);
+  const formaTxt = p.formasSplit && p.formasSplit.length ? fpTexto(p.formasSplit) : (p.tipoPag || '');
+  const out = [];
+  if (!pagar) {
+    const bx = _bkBaixasCob(p);
+    if (bx.length && (quit || BK_CONTAR_BAIXAS_PARCIAIS)) {
+      let resto = total;
+      bx.slice().sort((a, b) => String(a.data).localeCompare(String(b.data))).forEach(b => {
+        const v = Math.min(_bxR2(parseFloat(b.valor) || 0), resto); // nunca passa do valor da parcela
+        if (v < 0.005) return;
+        resto = _bxR2(resto - v);
+        out.push({ banco: b.banco || p.banco || '', data: b.data, valor: v, forma: b.forma || '', origem: 'baixa', obs: b.obs || '' });
+      });
+      if (quit && dt && resto >= 0.005) out.push({ banco: p.banco || '', data: dt, valor: resto, forma: formaTxt, origem: 'saldo' });
+      return out;
+    }
+  }
+  if (!quit || !dt) return out;
+  if (pagar && p.formasSplit && p.formasSplit.length && typeof cheques !== 'undefined' && Array.isArray(cheques)) {
+    const chs = cheques.filter(c => c && c.lancId === p.lancId && c.parcIdx === p.parcIdx && c.status !== 'cancelado' && !c.integral && (Number(c.valor) || 0) > 0);
+    if (chs.length) {
+      let resto = total; const partesChq = [];
+      chs.forEach(c => {
+        const v = Math.min(_bxR2(Number(c.valor)), resto);
+        if (v < 0.005) return;
+        resto = _bxR2(resto - v);
+        let d = (c.status === 'compensado' && c.dtComp) ? c.dtComp : (c.bomPara || dt);
+        if (d < dt) d = dt;
+        partesChq.push({ banco: c.banco || p.banco || '', data: d, valor: v, forma: 'Cheque' + (c.num ? ' nº ' + c.num : ''), origem: 'cheque' });
+      });
+      if (resto >= 0.005) out.push({ banco: p.banco || '', data: dt, valor: resto, forma: fpTexto(p.formasSplit.filter(x => !/cheque/i.test(x.forma || ''))) || formaTxt, origem: 'parcela' });
+      return out.concat(partesChq);
+    }
+  }
+  out.push({ banco: p.banco || '', data: dt, valor: total, forma: formaTxt, origem: 'parcela' });
+  return out;
+}
+
+// Todos os movimentos efetivados por conta: { banco, data, valor(+/-), tipo, ... }
+var _bkMovCache = null, _bkMovVer = -1;
+function bkMovimentos() {
+  if (_bkMovCache && _bkMovVer === _dbVer) return _bkMovCache;
+  const m = [];
+  const add = (p, tab) => {
+    const partes = bkPartesParcela(p, tab);
+    partes.forEach((x, i) => {
+      if (!x.banco || !x.data) return;
+      m.push({ banco: x.banco, data: x.data, valor: tab === 'pagar' ? -x.valor : x.valor, tipo: tab === 'pagar' ? 'pag' : 'rec',
+        tab, p, forma: x.forma, origem: x.origem, obs: x.obs || '', parte: i + 1, partes: partes.length });
+    });
+  };
+  getParcelasReceberBanco(true).forEach(p => add(p, 'receber'));
+  if (BK_CONTAR_BAIXAS_PARCIAIS) getParcelasReceberBanco(false).forEach(p => { if (_bkBaixasCob(p).length) add(p, 'receber'); });
+  getParcelasBanco(true).forEach(p => add(p, 'pagar'));
+  (db.transferencias || []).forEach(t => {
+    if (!t.data) return;
+    const v = Number(t.valor) || 0;
+    if (t.origem) m.push({ banco: t.origem, data: t.data, valor: -v, transf: true, tipo: 'transf', t });
+    if (t.destino) m.push({ banco: t.destino, data: t.data, valor: v, transf: true, tipo: 'transf', t });
+  });
+  // Movimentos de caixa com clientes/fornecedores (excedente de cheques, devoluções etc.)
+  (db.conta_terceiros || []).forEach(e => { if (e.banco && e.caixa && e.data) m.push({ banco: e.banco, data: e.data, valor: Number(e.caixa) || 0, tipo: 'terc', e }); });
+  _bkMovCache = m; _bkMovVer = _dbVer;
+  // vale só para a renderização atual (cobrança e cheques mudam sem mexer em _dbVer)
+  Promise.resolve().then(() => { _bkMovCache = null; });
+  return m;
+}
+// Movimentos de um grupo de contas. Com mais de uma conta, transferências
+// ENTRE as contas do grupo saem (efeito zero no consolidado).
+function bkMovsDoGrupo(ids) {
+  const set = ids instanceof Set ? ids : new Set(ids);
+  const varias = set.size > 1;
+  return bkMovimentos().filter(m => set.has(m.banco) && !(varias && m.transf && m.t && set.has(m.t.origem) && set.has(m.t.destino)));
+}
+// Texto de um movimento (tela, modal, extrato e CSV)
+function bkDescMov(m) {
+  if (m.tipo === 'transf') {
+    const t = m.t || {}, sai = m.valor < 0;
+    return { ico: '⇄', cls: 'tr', tipoLbl: sai ? 'Transferência enviada' : 'Transferência recebida',
+      titulo: sai ? 'Para ' + getBancoNome(t.destino) : 'De ' + getBancoNome(t.origem), sub: t.obs ? [t.obs] : [], forma: 'Transferência', doc: '' };
+  }
+  if (m.tipo === 'terc') {
+    const e = m.e || {}, forn = e.tipo === 'fornecedor';
+    const nome = (forn ? getFornNome(e.pessoa) : getClienteNome(e.pessoa)) || (forn ? 'Fornecedor' : 'Cliente');
+    return { ico: '◎', cls: 'tc', tipoLbl: 'Caixa com ' + (forn ? 'fornecedor' : 'cliente'), titulo: nome,
+      sub: [e.descricao || ''].filter(Boolean), forma: e.forma || '', doc: '' };
+  }
+  const p = m.p || {}, rec = m.tipo === 'rec';
+  const titulo = rec ? getClienteNome(p.cliente)
+    : (p.cartaoFatura ? 'Fatura ' + (typeof ccRotuloFatura === 'function' ? ccRotuloFatura(p.cartaoFatura) : 'do cartão') : getFornNome(p.forn));
+  const item = p.prod ? (rec ? getProdVendaNome(p.prod) : getProdNome(p.prod)) : '';
+  const sub = [item && item !== '—' ? item : '', p.totalParc > 1 ? `Parcela ${p.parcIdx}/${p.totalParc}` : '', p.nf ? 'NF ' + p.nf : ''].filter(Boolean);
+  let tipoLbl = rec ? 'Recebimento' : 'Pagamento';
+  if (m.origem === 'baixa') tipoLbl = rec ? 'Recebimento (baixa em Cobrança)' : tipoLbl;
+  if (m.origem === 'saldo') tipoLbl = 'Recebimento (saldo da parcela)';
+  if (m.origem === 'cheque') tipoLbl = 'Pagamento (parte em cheque)';
+  return { ico: rec ? '↓' : '↑', cls: rec ? 'in' : 'out', tipoLbl, titulo: titulo || '—', sub, forma: m.forma || '', doc: p.nf || '' };
+}
+
+// ══════════════════════════════════════════════════════════
+// FLUXO DE CAIXA DIÁRIO DOS BANCOS (dia 01 a 31)
+// Clique em qualquer número para ver os lançamentos que o compõem.
 // ══════════════════════════════════════════════════════════
 var _fbModo = 'todos';
+var _fbCtx = null;
+const FB_MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const FB_SEMANA = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const FB_SEMANA_LONGA = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
 function bkFluxoModo(m) {
   _fbModo = m;
   document.querySelectorAll('#fb-modo button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   renderFluxoBancoDiario();
 }
+function fbNavMes(delta) {
+  const mesEl = document.getElementById('fb-mes'), anoEl = document.getElementById('fb-ano');
+  if (!mesEl || !anoEl) return;
+  let mes = (parseInt(mesEl.value) || (new Date().getMonth() + 1)) + delta;
+  let ano = parseInt(anoEl.value) || new Date().getFullYear();
+  if (mes < 1) { mes = 12; ano--; } else if (mes > 12) { mes = 1; ano++; }
+  if (![...anoEl.options].some(o => parseInt(o.value) === ano)) anoEl.insertAdjacentHTML(delta < 0 ? 'beforeend' : 'afterbegin', `<option value="${ano}">${ano}</option>`);
+  mesEl.value = String(mes); anoEl.value = String(ano);
+  renderFluxoBancoDiario();
+}
+function fbMesAtual() {
+  const d = new Date();
+  const mesEl = document.getElementById('fb-mes'), anoEl = document.getElementById('fb-ano');
+  if (!mesEl || !anoEl) return;
+  if (![...anoEl.options].some(o => parseInt(o.value) === d.getFullYear())) anoEl.insertAdjacentHTML('afterbegin', `<option value="${d.getFullYear()}">${d.getFullYear()}</option>`);
+  mesEl.value = String(d.getMonth() + 1); anoEl.value = String(d.getFullYear());
+  renderFluxoBancoDiario();
+}
+// Partes pagas/recebidas SEM conta em um período (não aparecem em banco nenhum)
+function _fbSemConta(ini, fim) {
+  const out = [];
+  const cartao = f => typeof ccEhFormaCartao === 'function' && ccEhFormaCartao(f);
+  const ver = (p, tab) => bkPartesParcela(p, tab).forEach((x, i, arr) => {
+    if (x.banco || !x.data || x.data < ini || x.data > fim) return;
+    if (tab === 'pagar' && (cartao(p.tipoPag) || cartao(x.forma))) return; // pago no cartão: sai do banco só na fatura
+    out.push({ banco: '', data: x.data, valor: tab === 'pagar' ? -x.valor : x.valor, tipo: tab === 'pagar' ? 'pag' : 'rec', tab, p, forma: x.forma, origem: x.origem, parte: i + 1, partes: arr.length });
+  });
+  getParcelasReceberBanco(true).forEach(p => ver(p, 'receber'));
+  getParcelasReceberBanco(false).forEach(p => { if (_bkBaixasCob(p).length) ver(p, 'receber'); });
+  getParcelasBanco(true).forEach(p => ver(p, 'pagar'));
+  return out;
+}
+function _fbEhMulti(m) { return (m.partes || 1) > 1 || !!(m.p && m.p.formasSplit && m.p.formasSplit.length); }
+
 function renderFluxoBancoDiario() {
   const wrap = document.getElementById('fluxo-banco-wrap');
   if (!wrap) return;
@@ -18786,82 +19143,51 @@ function renderFluxoBancoDiario() {
   }
 
   if (!db.bancos.length) {
+    _fbCtx = null;
     wrap.innerHTML = '<div class="cxb-vazio"><div>📊</div>Cadastre uma conta bancária para visualizar o fluxo de caixa.</div>';
     return;
   }
 
   const bancoIds = bancoSel ? [bancoSel] : db.bancos.map(b => b.id);
+  const set = new Set(bancoIds);
+  const consolidado = bancoIds.length > 1;
   const diasNoMes = new Date(ano, mes, 0).getDate();
   const mesStr = String(mes).padStart(2, '0');
-  const primeiroDiaMes = `${ano}-${mesStr}-01`;
+  const ini = `${ano}-${mesStr}-01`;
+  const fim = `${ano}-${mesStr}-${String(diasNoMes).padStart(2, '0')}`;
 
-  // Saldo acumulado até o dia anterior ao início do mês selecionado
-  let saldoAcum = db.bancos.filter(b => bancoIds.includes(b.id)).reduce((s, b) => s + (b.saldo_inicial || 0)
+  // Saldo no fim do dia anterior ao mês + movimentos do mês (mesma fonte do saldo das contas)
+  let saldoAcum = db.bancos.filter(b => set.has(b.id)).reduce((s, b) => s + (b.saldo_inicial || 0)
     + (typeof chqSaldoInicialDoBanco === 'function' ? chqSaldoInicialDoBanco(b.id) : 0), 0);
-  getParcelasBanco(true).forEach(p => {
-    if (!bancoIds.includes(p.banco)) return;
-    if (p.dtpago && p.dtpago < primeiroDiaMes) saldoAcum -= (p.valParc || 0);
-  });
-  getParcelasReceberBanco(true).forEach(p => {
-    if (!bancoIds.includes(p.banco)) return;
-    if (p.dtrecebido && p.dtrecebido < primeiroDiaMes) saldoAcum += (p.valParc || 0);
-  });
-  (db.transferencias || []).forEach(t => {
-    if (!t.data || t.data >= primeiroDiaMes) return;
-    if (bancoIds.includes(t.origem)) saldoAcum -= (t.valor || 0);
-    if (bancoIds.includes(t.destino)) saldoAcum += (t.valor || 0);
-  });
-  (db.conta_terceiros || []).forEach(e => {
-    if (!e.caixa || !e.data || e.data >= primeiroDiaMes || !bancoIds.includes(e.banco)) return;
-    saldoAcum += (Number(e.caixa) || 0);
+  const doMes = [];
+  bkMovsDoGrupo(set).forEach(m => {
+    if (!m.data || Math.abs(m.valor) < 0.005) return;
+    if (m.data < ini) saldoAcum += m.valor; else if (m.data <= fim) doMes.push(m);
   });
   const saldoInicialMes = saldoAcum;
+  let internas = 0;
+  if (consolidado) (db.transferencias || []).forEach(t => { if (t.data >= ini && t.data <= fim && set.has(t.origem) && set.has(t.destino)) internas++; });
 
-  // Movimentação real (paga/recebida) de cada dia do mês selecionado
   const porDia = {};
-  for (let d = 1; d <= 31; d++) porDia[d] = { entrada: 0, saida: 0, n: 0 };
-  getParcelasBanco(true).forEach(p => {
-    if (!bancoIds.includes(p.banco) || !p.dtpago) return;
-    const parts = p.dtpago.split('-');
-    if (parseInt(parts[0]) !== ano || parseInt(parts[1]) !== mes) return;
-    const d = parseInt(parts[2]);
-    if (porDia[d]) { porDia[d].saida += (p.valParc || 0); porDia[d].n++; }
-  });
-  getParcelasReceberBanco(true).forEach(p => {
-    if (!bancoIds.includes(p.banco) || !p.dtrecebido) return;
-    const parts = p.dtrecebido.split('-');
-    if (parseInt(parts[0]) !== ano || parseInt(parts[1]) !== mes) return;
-    const d = parseInt(parts[2]);
-    if (porDia[d]) { porDia[d].entrada += (p.valParc || 0); porDia[d].n++; }
-  });
-  (db.transferencias || []).forEach(t => {
-    if (!t.data) return;
-    const parts = t.data.split('-');
-    if (parseInt(parts[0]) !== ano || parseInt(parts[1]) !== mes) return;
-    const d = parseInt(parts[2]);
-    if (!porDia[d]) return;
-    if (bancoIds.includes(t.origem)) { porDia[d].saida += (t.valor || 0); porDia[d].n++; }
-    if (bancoIds.includes(t.destino)) { porDia[d].entrada += (t.valor || 0); porDia[d].n++; }
-  });
-  (db.conta_terceiros || []).forEach(e => {
-    if (!e.caixa || !e.data || !bancoIds.includes(e.banco)) return;
-    const parts = e.data.split('-');
-    if (parseInt(parts[0]) !== ano || parseInt(parts[1]) !== mes) return;
-    const d = parseInt(parts[2]);
-    if (!porDia[d]) return;
-    if (e.caixa > 0) porDia[d].entrada += Number(e.caixa); else porDia[d].saida += -Number(e.caixa);
-    porDia[d].n++;
+  for (let d = 1; d <= diasNoMes; d++) porDia[d] = { entrada: 0, saida: 0, n: 0, multi: 0 };
+  doMes.forEach(m => {
+    const g = porDia[parseInt(m.data.slice(8, 10))];
+    if (!g) return;
+    if (m.valor >= 0) g.entrada += m.valor; else g.saida -= m.valor;
+    g.n++;
+    if (_fbEhMulti(m)) g.multi++;
   });
 
   const todayStr = today();
-  const semana = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  let totalEntradas = 0, totalSaidas = 0, diasMov = 0;
+  let totalEntradas = 0, totalSaidas = 0, diasMov = 0, multiTot = 0;
   let maiorE = { v: 0, d: null }, maiorS = { v: 0, d: null }, menorSaldo = { v: Infinity, d: null };
-  const linhas = [];
+  const linhas = [], serie = [], serieE = [], serieS = [], saldosDia = {};
   for (let d = 1; d <= diasNoMes; d++) {
-    const { entrada, saida, n } = porDia[d];
+    const { entrada, saida, n, multi } = porDia[d];
     saldoAcum += (entrada - saida);
-    totalEntradas += entrada; totalSaidas += saida;
+    saldosDia[d] = saldoAcum;
+    serie.push(saldoAcum); serieE.push(entrada); serieS.push(saida);
+    totalEntradas += entrada; totalSaidas += saida; multiTot += multi;
     const temMov = entrada > 0.005 || saida > 0.005;
     if (temMov) diasMov++;
     if (entrada > maiorE.v) maiorE = { v: entrada, d };
@@ -18872,40 +19198,339 @@ function renderFluxoBancoDiario() {
     if (_fbModo === 'mov' && !temMov) continue;
     const dow = new Date(ano, mes - 1, d).getDay();
     const isToday = dateStr === todayStr;
-    const cls = [isToday ? 'hoje' : '', futuro ? 'fut' : '', (dow === 0 || dow === 6) ? 'fds' : ''].filter(Boolean).join(' ');
-    const diaHtml = `<span class="cxb-dia"><span class="cxb-dia-n">${String(d).padStart(2, '0')}</span><span class="cxb-dia-w">${semana[dow]}</span>${isToday ? '<span class="cxb-hoje-tag">HOJE</span>' : ''}${n ? `<span style="font-size:11px;color:#a8a29e">${n} lanç.</span>` : ''}</span>`;
+    const cls = [isToday ? 'hoje' : '', futuro ? 'fut' : '', (dow === 0 || dow === 6) ? 'fds' : '', temMov ? 'mov' : '', (dow === 1 && d > 1 && _fbModo !== 'mov') ? 'sem' : ''].filter(Boolean).join(' ');
+    const res = entrada - saida;
+    const diaHtml = `<span class="cxb-dia"><span class="cxb-dia-n">${String(d).padStart(2, '0')}</span><span class="cxb-dia-w">${FB_SEMANA[dow]}</span>${isToday ? '<span class="cxb-hoje-tag">HOJE</span>' : ''}${n ? `<span class="fbx-n">${n} lanç.</span>` : ''}${multi ? `<span class="fbx-multi" title="${multi} lançamento(s) com várias formas de pagamento/recebimento ou dividido em partes">várias formas</span>` : ''}</span>`;
+    const btn = (v, tipo, cls2, txt, tit) => v > 0.005 ? `<button type="button" class="fbx-v ${cls2}" onclick="fbAbrir(${d},'${tipo}')" title="${tit}">${txt}</button>` : '<span class="z">—</span>';
     linhas.push(`<tr class="${cls}">
-      <td>${diaHtml}</td>
-      <td>${entrada > 0.005 ? `<span class="pos">+ ${fmtBRL(entrada)}</span>` : '<span class="z">—</span>'}</td>
-      <td>${saida > 0.005 ? `<span class="neg">− ${fmtBRL(saida)}</span>` : '<span class="z">—</span>'}</td>
-      <td>${Math.abs(entrada - saida) > 0.005 ? `<span class="${entrada - saida >= 0 ? 'pos' : 'neg'}">${bkSinal(entrada - saida)}</span>` : '<span class="z">—</span>'}</td>
-      <td class="saldo ${futuro ? '' : (saldoAcum >= 0 ? '' : 'neg')}">${fmtBRL(saldoAcum)}</td>
+      <td>${temMov ? `<button type="button" class="fbx-dia-btn" onclick="fbAbrir(${d},'')" title="Ver todos os lançamentos do dia">${diaHtml}</button>` : diaHtml}</td>
+      <td>${btn(entrada, 'E', 'pos', '+ ' + fmtBRL(entrada), 'Ver as entradas do dia')}</td>
+      <td>${btn(saida, 'S', 'neg', '− ' + fmtBRL(saida), 'Ver as saídas do dia')}</td>
+      <td>${temMov && Math.abs(res) > 0.005 ? `<button type="button" class="fbx-v ${res >= 0 ? 'pos' : 'neg'}" onclick="fbAbrir(${d},'')" title="Ver todos os lançamentos do dia">${bkSinal(res)}</button>` : (temMov ? '<span class="z">0,00</span>' : '<span class="z">—</span>')}</td>
+      <td class="saldo ${saldoAcum < -0.005 && !futuro ? 'neg' : ''}">${fmtBRL(saldoAcum)}</td>
     </tr>`);
   }
-  if (!linhas.length) linhas.push(`<tr><td colspan="5" style="text-align:center;padding:30px;color:#a8a29e;font-family:inherit">Nenhuma movimentação neste mês.</td></tr>`);
+  if (!linhas.length) linhas.push(`<tr><td colspan="5" style="text-align:center;padding:36px;color:#a8a29e;font-family:inherit">Nenhuma movimentação neste mês.</td></tr>`);
 
   const nomeBanco = bancoSel ? getBancoNome(bancoSel) : 'Todas as contas';
   const res = totalEntradas - totalSaidas;
-  const kpi = (lbl, val, sub, cor, onclick, dest) =>
-    `<div class="cxb-kpi ${dest ? 'dest' : ''}" style="--c:${cor};cursor:default"><span>${lbl}</span><b>${val}</b><small>${sub}</small></div>`;
+  const nE = doMes.filter(m => m.valor >= 0).length, nS = doMes.length - nE;
+  const semConta = _fbSemConta(ini, fim);
+  const idxHoje = todayStr >= ini && todayStr <= fim ? parseInt(todayStr.slice(8, 10)) - 1 : (todayStr < ini ? -1 : diasNoMes);
+
+  _fbCtx = { ano, mes, mesStr, ini, fim, diasNoMes, bancoIds, set, consolidado, nomeBanco, doMes, saldoInicialMes, saldoFinal: saldoAcum, saldosDia, semConta, internas };
+
+  const kpi = (lbl, val, sub, cor, onclick, dest, dica) =>
+    `<button type="button" class="cxb-kpi fbx-kpi ${dest ? 'dest' : ''}" style="--c:${cor}" onclick="${onclick}" title="${dica}"><span>${lbl}</span><b>${val}</b><small>${sub}</small><em class="fbx-kpi-go">ver lançamentos →</em></button>`;
+  const avisos = [];
+  if (semConta.length) avisos.push(`<button type="button" class="fbx-aviso warn" onclick="fbConferencia()"><b>⚠ ${semConta.length} lançamento${semConta.length === 1 ? '' : 's'} pago${semConta.length === 1 ? '' : 's'}/recebido${semConta.length === 1 ? '' : 's'} sem conta</b> neste mês (${fmtBRL(semConta.reduce((s, m) => s + Math.abs(m.valor), 0))}) — não aparece${semConta.length === 1 ? '' : 'm'} em banco nenhum. Conferir →</button>`);
+  if (multiTot) avisos.push(`<button type="button" class="fbx-aviso info" onclick="fbConferencia()"><b>${multiTot} lançamento${multiTot === 1 ? '' : 's'} com várias formas ou dividido${multiTot === 1 ? '' : 's'}</b> — cada parte está na conta e na data em que o dinheiro entrou/saiu. Ver detalhes →</button>`);
+  if (internas) avisos.push(`<span class="fbx-aviso mute">${internas} transferência${internas === 1 ? '' : 's'} entre as contas selecionadas não ${internas === 1 ? 'entra' : 'entram'} em entradas/saídas (efeito zero no consolidado).</span>`);
 
   wrap.innerHTML = `
     <div class="cxb-kpis">
-      ${kpi('Saldo inicial', fmtBRL(saldoInicialMes), `em 01/${mesStr}/${ano}`, '#57534e', 'bxFluxoMes()')}
-      ${kpi('Entradas', '+ ' + fmtBRL(totalEntradas), maiorE.d ? `maior: dia ${String(maiorE.d).padStart(2, '0')} · ${fmtBRL(maiorE.v)}` : 'sem entradas', '#16a34a', "bxFluxoMes('ET')")}
-      ${kpi('Saídas', '− ' + fmtBRL(totalSaidas), maiorS.d ? `maior: dia ${String(maiorS.d).padStart(2, '0')} · ${fmtBRL(maiorS.v)}` : 'sem saídas', '#dc2626', "bxFluxoMes('ST')")}
-      ${kpi('Resultado do mês', bkSinal(res), `${diasMov} dia${diasMov === 1 ? '' : 's'} com movimento`, res >= 0 ? '#16a34a' : '#dc2626', 'bxFluxoMes()')}
-      ${kpi('Saldo final', fmtBRL(saldoAcum), menorSaldo.d ? `mínimo: ${fmtBRL(menorSaldo.v)} (dia ${String(menorSaldo.d).padStart(2, '0')})` : _bkEsc(nomeBanco), saldoAcum >= 0 ? '#ea580c' : '#dc2626', 'bxFluxoMes()', true)}
+      ${kpi('Saldo inicial', fmtBRL(saldoInicialMes), `fim de ${fmtDate(_diaAnterior(ini))}`, '#57534e', "fbAbrir(0,'')", false, 'Extrato do mês')}
+      ${kpi('Entradas', '+ ' + fmtBRL(totalEntradas), maiorE.d ? `${nE} lanç. · maior: dia ${String(maiorE.d).padStart(2, '0')} · ${fmtBRL(maiorE.v)}` : 'sem entradas', '#16a34a', "fbAbrir(0,'E')", false, 'Ver todas as entradas do mês')}
+      ${kpi('Saídas', '− ' + fmtBRL(totalSaidas), maiorS.d ? `${nS} lanç. · maior: dia ${String(maiorS.d).padStart(2, '0')} · ${fmtBRL(maiorS.v)}` : 'sem saídas', '#dc2626', "fbAbrir(0,'S')", false, 'Ver todas as saídas do mês')}
+      ${kpi('Resultado do mês', bkSinal(res), `${diasMov} dia${diasMov === 1 ? '' : 's'} com movimento`, res >= 0 ? '#16a34a' : '#dc2626', "fbAbrir(0,'')", false, 'Ver todos os lançamentos do mês')}
+      ${kpi('Saldo final', fmtBRL(saldoAcum), menorSaldo.d ? `mínimo: ${fmtBRL(menorSaldo.v)} (dia ${String(menorSaldo.d).padStart(2, '0')})` : _bkEsc(nomeBanco), saldoAcum >= 0 ? '#ea580c' : '#dc2626', "fbAbrir(0,'')", true, 'Ver todos os lançamentos do mês')}
     </div>
+    ${avisos.length ? `<div class="fbx-avisos">${avisos.join('')}</div>` : ''}
+    ${_fbGraficoHtml(serie, serieE, serieS, diasNoMes, idxHoje, mesStr)}
     <div class="cxb-tab-wrap">
-      <table class="cxb-tab">
+      <table class="cxb-tab fbx-tab">
         <thead><tr><th>Dia</th><th>Entradas</th><th>Saídas</th><th>Saldo do dia</th><th>Saldo acumulado</th></tr></thead>
         <tbody>${linhas.join('')}</tbody>
-        <tfoot><tr><td>Total do mês · ${_bkEsc(nomeBanco)}</td><td class="pos">+ ${fmtBRL(totalEntradas)}</td><td class="neg">− ${fmtBRL(totalSaidas)}</td><td class="${res >= 0 ? 'pos' : 'neg'}">${bkSinal(res)}</td><td>${fmtBRL(saldoAcum)}</td></tr></tfoot>
+        <tfoot><tr><td>Total do mês · ${_bkEsc(nomeBanco)}</td>
+          <td><button type="button" class="fbx-v pos" onclick="fbAbrir(0,'E')">+ ${fmtBRL(totalEntradas)}</button></td>
+          <td><button type="button" class="fbx-v neg" onclick="fbAbrir(0,'S')">− ${fmtBRL(totalSaidas)}</button></td>
+          <td><button type="button" class="fbx-v ${res >= 0 ? 'pos' : 'neg'}" onclick="fbAbrir(0,'')">${bkSinal(res)}</button></td>
+          <td>${fmtBRL(saldoAcum)}</td></tr></tfoot>
       </table>
-    </div>`;
+    </div>
+    <div class="fbx-rodape"><span>Clique em qualquer valor para ver os lançamentos que o compõem.</span><span>Somente o que foi efetivamente pago/recebido, pela data do pagamento/recebimento, na conta em que o dinheiro entrou ou saiu.</span></div>`;
 
   if (charts['fb-chart']) { try { charts['fb-chart'].destroy(); } catch (e) {} delete charts['fb-chart']; }
+  if (typeof _fbmState !== 'undefined' && _fbmState && document.getElementById('modal-fb-lanc') && document.getElementById('modal-fb-lanc').classList.contains('open')) fbmRender();
+}
+
+// Gráfico do mês: saldo acumulado (linha) + entradas/saídas por dia (barras)
+function _fbGraficoHtml(serie, ent, sai, n, idxHoje, mesStr) {
+  if (!serie.length) return '';
+  const W = n * 20, H = 172, top = 10, base = 96;   // área do saldo: 10–96
+  const bb = 138, bh = 28;                           // barras: linha base 138, ±28
+  let min = Math.min(...serie), max = Math.max(...serie);
+  if (Math.abs(max - min) < 0.01) { max += 1; min -= 1; }
+  const pad = (max - min) * 0.08; min -= pad; max += pad;
+  const y = v => top + (max - v) / (max - min) * (base - top);
+  const xm = i => i * 20 + 10;
+  const maxMov = Math.max(1, ...ent, ...sai);
+  const pts = serie.map((v, i) => `${xm(i).toFixed(1)},${y(v).toFixed(1)}`);
+  const linha = 'M' + pts.join(' L');
+  const area = `M${xm(0)},${base} L${pts.join(' L')} L${xm(n - 1)},${base} Z`;
+  let barras = '', hits = '';
+  for (let i = 0; i < n; i++) {
+    const he = ent[i] / maxMov * bh, hs = sai[i] / maxMov * bh;
+    if (he > 0) barras += `<rect x="${i * 20 + 4}" y="${(bb - Math.max(he, 1.5)).toFixed(1)}" width="12" height="${Math.max(he, 1.5).toFixed(1)}" rx="2" fill="#22c55e"/>`;
+    if (hs > 0) barras += `<rect x="${i * 20 + 4}" y="${bb}" width="12" height="${Math.max(hs, 1.5).toFixed(1)}" rx="2" fill="#ef4444"/>`;
+    const dd = String(i + 1).padStart(2, '0');
+    const tem = ent[i] > 0.005 || sai[i] > 0.005;
+    hits += `<rect class="fbx-hit${tem ? ' tem' : ''}" x="${i * 20}" y="0" width="20" height="${H}" ${tem ? `onclick="fbAbrir(${i + 1},'')"` : ''}><title>${dd}/${mesStr} · Entradas + ${fmtBRL(ent[i])} · Saídas − ${fmtBRL(sai[i])} · Saldo ${fmtBRL(serie[i])}</title></rect>`;
+  }
+  const zero = (min < 0 && max > 0) ? `<line x1="0" x2="${W}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="#ef4444" stroke-dasharray="4 4" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".6"/>` : '';
+  const fut = idxHoje >= -1 && idxHoje < n - 1 ? `<rect x="${(idxHoje + 1) * 20}" y="0" width="${W - (idxHoje + 1) * 20}" height="${H}" fill="#fff" opacity=".6"/>` : '';
+  const hoje = idxHoje >= 0 && idxHoje < n ? `<line x1="${xm(idxHoje)}" x2="${xm(idxHoje)}" y1="2" y2="${H - 2}" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>` : '';
+  const lbls = [1, 5, 10, 15, 20, 25, n].filter((v, i, a) => v <= n && a.indexOf(v) === i)
+    .map(d => `<span style="left:${((d - 0.5) / n * 100).toFixed(2)}%">${String(d).padStart(2, '0')}</span>`).join('');
+  const vmax = Math.max(...serie), vmin = Math.min(...serie);
+  return `<div class="fbx-chart">
+    <div class="fbx-chart-head">
+      <div><b>Evolução do mês</b><span>clique em um dia para ver os lançamentos</span></div>
+      <div class="fbx-leg"><span><i style="background:#ea580c"></i>Saldo acumulado <em>${fmtBRL(vmin)} – ${fmtBRL(vmax)}</em></span><span><i style="background:#22c55e"></i>Entradas</span><span><i style="background:#ef4444"></i>Saídas</span></div>
+    </div>
+    <div class="fbx-chart-box">
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="fbxg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ea580c" stop-opacity=".22"/><stop offset="1" stop-color="#ea580c" stop-opacity="0"/></linearGradient></defs>
+        <line x1="0" x2="${W}" y1="${bb}" y2="${bb}" stroke="#e7e5e4" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path d="${area}" fill="url(#fbxg)"/>
+        ${zero}
+        <path d="${linha}" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        ${barras}${fut}${hoje}${hits}
+      </svg>
+      <div class="fbx-chart-x">${lbls}</div>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════════════
+// MODAL: lançamentos que compõem um número do fluxo diário
+// ══════════════════════════════════════════════════════════
+var _fbmState = null;
+var _fbVoltarAposEditar = false;
+function fbAbrir(dia, tipo) {
+  if (!_fbCtx) return;
+  _fbmState = { modo: 'lanc', dia: dia || 0, tipo: tipo || '', busca: '' };
+  const b = document.getElementById('fbm-busca'); if (b) b.value = '';
+  fbmRender();
+  openModal('modal-fb-lanc');
+}
+function fbConferencia() {
+  if (!_fbCtx) return;
+  _fbmState = { modo: 'conf', dia: 0, tipo: '', busca: '' };
+  fbmRender();
+  openModal('modal-fb-lanc');
+}
+function fbmTipo(t) { if (!_fbmState) return; _fbmState.tipo = t; fbmRender(); }
+function fbmBuscar(v) { if (!_fbmState) return; _fbmState.busca = v || ''; fbmRender(true); }
+function _fbmPodeEditar(m) {
+  if (!m.p) return false;
+  return m.tab === 'pagar' ? db.lancamentos.some(x => x.id === m.p.lancId) : db.lancreceber.some(x => x.id === m.p.lancId);
+}
+function fbmAbrirLanc(tab, id) {
+  const ok = tab === 'pagar' ? db.lancamentos.some(x => x.id === id) : db.lancreceber.some(x => x.id === id);
+  if (!ok) { alert('Este lançamento é de outra empresa. Troque a empresa no seletor do topo para abri-lo.'); return; }
+  closeModal('modal-fb-lanc');
+  _fbVoltarAposEditar = true;
+  if (tab === 'pagar') editLancamento(id); else editLancReceber(id);
+}
+// Depois de editar um lançamento aberto daqui, redesenha e volta ao modal
+(function () {
+  const _orig = closeModal;
+  window.closeModal = function (id) {
+    _orig(id);
+    if (_fbVoltarAposEditar && (id === 'modal-lanc' || id === 'modal-lancreceber')) {
+      _fbVoltarAposEditar = false;
+      setTimeout(() => {
+        if (typeof paginaVisivel === 'function' && !paginaVisivel('bancos')) return;
+        try { renderBancos(); } catch (e) {}
+        renderFluxoBancoDiario();
+        if (_fbmState) openModal('modal-fb-lanc');
+      }, 0);
+    }
+  };
+})();
+
+function _fbmFormaHtml(m) {
+  const p = m.p;
+  const badge = (t, c) => `<span class="fbm-badge ${c || ''}">${_bkEsc(t)}</span>`;
+  if (m.tipo === 'transf') return badge('Transferência', 'tr');
+  if (m.origem === 'baixa') return badge(m.forma || 'Cobrança', 'cob') + `<div class="fbm-fdet">baixa lançada em Cobrança${m.obs ? ' · ' + _bkEsc(m.obs) : ''}</div>`;
+  if (m.origem === 'cheque') return badge(m.forma || 'Cheque', 'chq') + `<div class="fbm-fdet">parte em cheque · sai no bom para</div>`;
+  if (p && p.formasSplit && p.formasSplit.length) {
+    return badge('Várias formas', 'mix') + `<div class="fbm-fdet">${p.formasSplit.map(x => `${_bkEsc(x.forma)} <b>${fmtBRL(x.valor)}</b>`).join(' + ')}</div>`;
+  }
+  return m.forma ? badge(m.forma) : '<span class="fbm-sem">não informada</span>';
+}
+function _fbmLinhaHtml(m, mostrarConta, mostrarData, extra) {
+  const d = bkDescMov(m);
+  const pos = m.valor >= 0;
+  const p = m.p;
+  const chips = [];
+  if (p && p.empresaId && (db.empresas || []).length > 1) chips.push(`<span class="fbm-chip">${_bkEsc(empresaNome(p.empresaId))}</span>`);
+  if ((m.partes || 1) > 1) chips.push(`<span class="fbm-chip mix" title="A parcela foi dividida: cada parte entrou/saiu na sua conta e na sua data">parte ${m.parte} de ${m.partes}</span>`);
+  const contaHtml = mostrarConta ? `<div class="fbm-conta">${m.banco ? _bkEsc(getBancoNome(m.banco)) : '<span class="fbm-sem">sem conta</span>'}</div>` : '';
+  const abrir = _fbmPodeEditar(m) ? `<button type="button" class="fbm-open" onclick="fbmAbrirLanc('${m.tab}','${_bkEsc(p.lancId)}')" title="Abrir o lançamento">↗</button>` : '<span></span>';
+  const parcTot = (m.partes || 1) > 1 && p ? `<small>de ${fmtBRL(p.valParc)} da parcela</small>` : '';
+  return `<div class="fbm-row ${mostrarConta ? 'c' : ''}">
+    <div class="fbm-ic ${d.cls}">${d.ico}</div>
+    <div class="fbm-main">
+      <div class="fbm-t">${mostrarData ? `<span class="fbm-dt">${fmtDate(m.data).slice(0, 5)}</span>` : ''}${_bkEsc(d.titulo)} ${chips.join('')}</div>
+      <div class="fbm-s">${[d.tipoLbl].concat(d.sub).map(_bkEsc).join(' · ')}</div>${extra || ''}
+    </div>
+    <div class="fbm-forma">${_fbmFormaHtml(m)}</div>
+    ${contaHtml}
+    <div class="fbm-val ${pos ? 'pos' : 'neg'}">${pos ? '+ ' : '− '}${fmtBRL(Math.abs(m.valor))}${parcTot}</div>
+    ${abrir}
+  </div>`;
+}
+function _fbmOrdenar(a, b) { return a.data.localeCompare(b.data) || ((b.valor >= 0) - (a.valor >= 0)) || (Math.abs(b.valor) - Math.abs(a.valor)); }
+function _fbmTextoBusca(m) {
+  const d = bkDescMov(m);
+  const p = m.p || {};
+  return normText([d.titulo, d.tipoLbl, d.sub.join(' '), d.forma, p.formasSplit ? fpTexto(p.formasSplit) : '', getBancoNome(m.banco), fmtBRL(Math.abs(m.valor)), p.nf || ''].join(' '));
+}
+
+function fbmRender(soCorpo) {
+  const c = _fbCtx, st = _fbmState;
+  if (!c || !st) return;
+  const el = id => document.getElementById(id);
+  const tools = el('fbm-tools');
+  if (st.modo === 'conf') { if (tools) tools.style.display = 'none'; _fbmRenderConf(); return; }
+  if (tools) tools.style.display = '';
+
+  const doDia = c.doMes.filter(m => !st.dia || parseInt(m.data.slice(8, 10)) === st.dia);
+  let lista = doDia;
+  if (st.tipo === 'E') lista = lista.filter(m => m.valor >= 0);
+  else if (st.tipo === 'S') lista = lista.filter(m => m.valor < 0);
+  const q = normText(st.busca);
+  if (q) lista = lista.filter(m => _fbmTextoBusca(m).includes(q));
+  lista = lista.slice().sort(_fbmOrdenar);
+
+  const entB = doDia.filter(m => m.valor >= 0).reduce((s, m) => s + m.valor, 0);
+  const saiB = doDia.filter(m => m.valor < 0).reduce((s, m) => s - m.valor, 0);
+  const saldoAnt = st.dia ? (st.dia > 1 ? c.saldosDia[st.dia - 1] : c.saldoInicialMes) : c.saldoInicialMes;
+  const saldoFim = st.dia ? c.saldosDia[st.dia] : c.saldoFinal;
+
+  if (!soCorpo) {
+    const dtDia = st.dia ? new Date(c.ano, c.mes - 1, st.dia) : null;
+    const tipoTxt = st.tipo === 'E' ? 'Entradas' : st.tipo === 'S' ? 'Saídas' : 'Lançamentos';
+    el('fbm-tit').textContent = `${tipoTxt} · ${st.dia ? `${FB_SEMANA_LONGA[dtDia.getDay()]}, ${String(st.dia).padStart(2, '0')}/${c.mesStr}/${c.ano}` : `${FB_MESES[c.mes - 1]} de ${c.ano}`}`;
+    el('fbm-sub').textContent = c.consolidado ? `Todas as contas (${c.bancoIds.length})` : getBancoNome(c.bancoIds[0]);
+    const b = c.consolidado ? null : db.bancos.find(x => x.id === c.bancoIds[0]);
+    const ic = b ? bancoIconeHtml(b, 40) : '🏦';
+    el('fbm-ico').innerHTML = ic.startsWith('<img') ? ic : `<span>${ic}</span>`;
+    el('fbm-kpis').innerHTML = `
+      <div><span>${st.dia ? 'Saldo anterior' : 'Saldo inicial'}</span><b>${fmtBRL(saldoAnt)}</b></div>
+      <div class="e"><span>Entradas</span><b>+ ${fmtBRL(entB)}</b></div>
+      <div class="s"><span>Saídas</span><b>− ${fmtBRL(saiB)}</b></div>
+      <div class="${entB - saiB >= 0 ? 'e' : 's'}"><span>Resultado</span><b>${bkSinal(entB - saiB)}</b></div>
+      <div class="f"><span>${st.dia ? 'Saldo no fim do dia' : 'Saldo final'}</span><b>${fmtBRL(saldoFim)}</b></div>`;
+    document.querySelectorAll('#fbm-filtro button').forEach(x => x.classList.toggle('on', x.dataset.t === st.tipo));
+    const nE = doDia.filter(m => m.valor >= 0).length;
+    document.querySelectorAll('#fbm-filtro button').forEach(x => {
+      const n = x.dataset.t === 'E' ? nE : x.dataset.t === 'S' ? doDia.length - nE : doDia.length;
+      x.innerHTML = `${x.dataset.t === 'E' ? 'Entradas' : x.dataset.t === 'S' ? 'Saídas' : 'Todos'} <small>${n}</small>`;
+    });
+  }
+
+  let corpo = '';
+  if (!lista.length) {
+    corpo = `<div class="fbm-vazio">${q ? 'Nada encontrado para essa busca.' : 'Nenhum lançamento neste filtro.'}</div>`;
+  } else if (st.dia) {
+    corpo = lista.map(m => _fbmLinhaHtml(m, c.consolidado, false)).join('');
+  } else {
+    const grupos = new Map();
+    lista.forEach(m => { if (!grupos.has(m.data)) grupos.set(m.data, []); grupos.get(m.data).push(m); });
+    grupos.forEach((itens, data) => {
+      const dt = new Date(data + 'T12:00:00');
+      const e = itens.filter(m => m.valor >= 0).reduce((s, m) => s + m.valor, 0);
+      const s = itens.filter(m => m.valor < 0).reduce((s2, m) => s2 - m.valor, 0);
+      const d = parseInt(data.slice(8, 10));
+      corpo += `<div class="fbm-gr"><b>${FB_SEMANA[dt.getDay()]}, ${fmtDate(data)}</b><span>${e > 0.005 ? `<i class="pos">+ ${fmtBRL(e)}</i>` : ''}${s > 0.005 ? `<i class="neg">− ${fmtBRL(s)}</i>` : ''}${c.saldosDia[d] != null ? `<em>saldo ${fmtBRL(c.saldosDia[d])}</em>` : ''}</span></div>`;
+      corpo += itens.map(m => _fbmLinhaHtml(m, c.consolidado, false)).join('');
+    });
+  }
+  el('fbm-body').innerHTML = corpo;
+
+  const totE = lista.filter(m => m.valor >= 0).reduce((s, m) => s + m.valor, 0);
+  const totS = lista.filter(m => m.valor < 0).reduce((s, m) => s - m.valor, 0);
+  const multi = lista.filter(_fbEhMulti).length;
+  el('fbm-foot').innerHTML = `<div class="fbm-foot-l"><b>${lista.length}</b> lançamento${lista.length === 1 ? '' : 's'}${totE > 0.005 ? ` · <span class="pos">+ ${fmtBRL(totE)}</span>` : ''}${totS > 0.005 ? ` · <span class="neg">− ${fmtBRL(totS)}</span>` : ''}${totE > 0.005 && totS > 0.005 ? ` · líquido <b>${bkSinal(totE - totS)}</b>` : ''}${multi ? ` · <span class="fbm-chip mix">${multi} com várias formas/partes</span>` : ''}</div>
+    <div class="fbm-foot-r"><button type="button" class="cxb-btn-sec" onclick="fbmCsv()">⬇ Exportar CSV</button><button type="button" class="btn btn-primary" onclick="closeModal('modal-fb-lanc')">Fechar</button></div>`;
+}
+
+function _fbmRenderConf() {
+  const c = _fbCtx;
+  const el = id => document.getElementById(id);
+  el('fbm-tit').textContent = `Conferência · ${FB_MESES[c.mes - 1]} de ${c.ano}`;
+  el('fbm-sub').textContent = (c.consolidado ? 'Todas as contas' : getBancoNome(c.bancoIds[0])) + ' · como cada lançamento foi distribuído por conta';
+  el('fbm-ico').innerHTML = '<span>✓</span>';
+  const multi = c.doMes.filter(_fbEhMulti).sort(_fbmOrdenar);
+  const semConta = c.semConta.slice().sort(_fbmOrdenar);
+  // soma das formas diferente do valor da parcela
+  const difSplit = [];
+  const vistos = new Set();
+  c.doMes.forEach(m => {
+    const p = m.p; if (!p || !p.formasSplit || !p.formasSplit.length) return;
+    const k = m.tab + p.lancId + ':' + p.parcIdx; if (vistos.has(k)) return; vistos.add(k);
+    const soma = _bxR2(p.formasSplit.reduce((s, x) => s + (Number(x.valor) || 0), 0));
+    if (Math.abs(soma - _bxR2(p.valParc)) >= 0.01) difSplit.push({ m, soma });
+  });
+  // pagos/recebidos sem data (não entram em mês nenhum)
+  const semData = getParcelasBanco(true).filter(p => !p.dtpago).length + getParcelasReceberBanco(true).filter(p => !p.dtrecebido && !_bkBaixasCob(p).length).length;
+  const ent = c.doMes.filter(m => m.valor >= 0).reduce((s, m) => s + m.valor, 0);
+  const sai = c.doMes.filter(m => m.valor < 0).reduce((s, m) => s - m.valor, 0);
+  const fecha = Math.abs(c.saldoInicialMes + ent - sai - c.saldoFinal) < 0.01;
+
+  const sec = (ok, tit, desc, itens) => `<div class="fbc-sec ${ok ? 'ok' : 'warn'}">
+      <div class="fbc-h"><i>${ok ? '✓' : '!'}</i><div><b>${tit}</b><span>${desc}</span></div></div>
+      ${itens || ''}
+    </div>`;
+  el('fbm-kpis').innerHTML = `
+      <div><span>Lançamentos no mês</span><b>${c.doMes.length}</b></div>
+      <div class="${multi.length ? '' : 'e'}"><span>Várias formas / partes</span><b>${multi.length}</b></div>
+      <div class="${semConta.length ? 's' : 'e'}"><span>Sem conta (mês)</span><b>${semConta.length}</b></div>
+      <div class="${difSplit.length ? 's' : 'e'}"><span>Formas que não fecham</span><b>${difSplit.length}</b></div>
+      <div class="${fecha ? 'e' : 's'}"><span>Saldo inicial + E − S</span><b>${fecha ? 'confere ✓' : 'diferença'}</b></div>`;
+
+  let html = '';
+  html += sec(fecha, 'Saldo do mês fecha', `${fmtBRL(c.saldoInicialMes)} + ${fmtBRL(ent)} − ${fmtBRL(sai)} = <b>${fmtBRL(c.saldoInicialMes + ent - sai)}</b> (saldo final da tela: ${fmtBRL(c.saldoFinal)}). O saldo do card da conta usa exatamente os mesmos movimentos.`);
+  html += sec(!semConta.length, semConta.length ? `${semConta.length} pago(s)/recebido(s) sem conta neste mês` : 'Nenhum pagamento/recebimento sem conta neste mês',
+    semConta.length ? 'Foram marcados como pagos/recebidos sem informar o banco — por isso não entram em conta nenhuma. Abra o lançamento e informe a conta.' : 'Tudo que foi pago/recebido no mês tem conta informada (pagamentos no cartão de crédito saem do banco só na fatura).',
+    semConta.length ? `<div class="fbc-list">${semConta.map(m => _fbmLinhaHtml(m, false, true)).join('')}</div>` : '');
+  html += sec(true, multi.length ? `${multi.length} lançamento(s) com várias formas ou dividido(s) em partes` : 'Nenhum lançamento com várias formas neste mês',
+    multi.length ? 'Pagamento/recebimento com mais de uma forma fica inteiro na conta informada na baixa. Quando a parcela foi recebida em partes (Cobrança) ou teve parte em cheque pré-datado, cada parte aparece na conta e na data em que o dinheiro entrou/saiu — "parte X de Y".' : 'Não há pagamentos/recebimentos divididos nas contas selecionadas.',
+    multi.length ? `<div class="fbc-list">${multi.map(m => _fbmLinhaHtml(m, true, true)).join('')}</div>` : '');
+  if (difSplit.length) html += sec(false, `${difSplit.length} divisão(ões) entre formas que não fecham com o valor da parcela`,
+    'A soma das formas informadas é diferente do valor da parcela. O fluxo usa o valor da parcela; confira a divisão.',
+    `<div class="fbc-list">${difSplit.map(x => _fbmLinhaHtml(x.m, true, true, `<div class="fbc-dif">formas somam ${fmtBRL(x.soma)} · parcela ${fmtBRL(x.m.p.valParc)}</div>`)).join('')}</div>`);
+  html += sec(!semData, semData ? `${semData} parcela(s) pagas/recebidas sem data (todas as contas, todos os meses)` : 'Nenhuma parcela paga/recebida sem data',
+    semData ? 'Sem a data do pagamento/recebimento a parcela não entra em dia nenhum do fluxo nem no saldo das contas. Corrija em Contas Pagas / Recebidas.' : 'Todas as parcelas pagas/recebidas têm data.');
+  el('fbm-body').innerHTML = `<div class="fbc-wrap">${html}</div>`;
+  el('fbm-foot').innerHTML = `<div class="fbm-foot-l">Conferência feita com os mesmos dados da tela.</div><div class="fbm-foot-r"><button type="button" class="cxb-btn-sec" onclick="fbAbrir(0,'')">Ver lançamentos do mês</button><button type="button" class="btn btn-primary" onclick="closeModal('modal-fb-lanc')">Fechar</button></div>`;
+}
+
+function fbmCsv() {
+  const c = _fbCtx, st = _fbmState; if (!c || !st) return;
+  let lista = c.doMes.filter(m => !st.dia || parseInt(m.data.slice(8, 10)) === st.dia);
+  if (st.tipo === 'E') lista = lista.filter(m => m.valor >= 0); else if (st.tipo === 'S') lista = lista.filter(m => m.valor < 0);
+  const q = normText(st.busca); if (q) lista = lista.filter(m => _fbmTextoBusca(m).includes(q));
+  lista = lista.slice().sort(_fbmOrdenar);
+  const cel = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const num = v => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
+  const linhas = [['Data', 'Tipo', 'Descrição', 'Detalhe', 'Forma', 'Conta', 'Parte', 'Valor'].map(cel).join(';')];
+  lista.forEach(m => {
+    const d = bkDescMov(m);
+    const forma = m.p && m.p.formasSplit && m.p.formasSplit.length ? fpTexto(m.p.formasSplit) : d.forma;
+    linhas.push([fmtDate(m.data), d.tipoLbl, d.titulo, d.sub.join(' · '), forma, getBancoNome(m.banco), (m.partes || 1) > 1 ? `${m.parte}/${m.partes}` : '', num(m.valor)].map((v, i) => i === 7 ? v : cel(v)).join(';'));
+  });
+  const blob = new Blob(['\ufeff' + linhas.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  const conta = c.consolidado ? 'todas-as-contas' : normText(getBancoNome(c.bancoIds[0])).replace(/[^a-z0-9]+/g, '-');
+  a.href = URL.createObjectURL(blob);
+  a.download = `fluxo-${conta}-${c.ano}-${c.mesStr}${st.dia ? '-' + String(st.dia).padStart(2, '0') : ''}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
 
@@ -18922,29 +19547,27 @@ function imprimirExtratoBanco(orientacao) {
   const ini = `${ano}-${mesStr}-01`;
   const fim = `${ano}-${mesStr}-${String(new Date(ano, mes, 0).getDate()).padStart(2, '0')}`;
 
-  // Saldo anterior (até o dia anterior ao início do mês)
-  let saldoAnt = db.bancos.filter(b => bancoIds.includes(b.id)).reduce((s, b) => s + (b.saldo_inicial || 0), 0);
+  // Saldo anterior + movimentos do mês: mesma fonte do saldo das contas e do fluxo diário
+  let saldoAnt = db.bancos.filter(b => bancoIds.includes(b.id)).reduce((s, b) => s + (b.saldo_inicial || 0)
+    + (typeof chqSaldoInicialDoBanco === 'function' ? chqSaldoInicialDoBanco(b.id) : 0), 0);
   const movs = [];
-  const parcTxt = p => (p.totalParc > 1 ? ` (${p.parcIdx + 1}/${p.totalParc})` : '');
-  getParcelasBanco(true).forEach(p => {
-    if (!bancoIds.includes(p.banco) || !p.dtpago) return;
-    if (p.dtpago < ini) { saldoAnt -= (p.valParc || 0); return; }
-    if (p.dtpago > fim) return;
-    movs.push({ data: p.dtpago, hist: 'PAGTO ' + getFornNome(p.forn) + parcTxt(p), doc: p.nf || '', valor: -(p.valParc || 0), conta: p.banco });
-  });
-  getParcelasReceberBanco(true).forEach(p => {
-    if (!bancoIds.includes(p.banco) || !p.dtrecebido) return;
-    if (p.dtrecebido < ini) { saldoAnt += (p.valParc || 0); return; }
-    if (p.dtrecebido > fim) return;
-    movs.push({ data: p.dtrecebido, hist: 'RECEB ' + getClienteNome(p.cliente) + parcTxt(p), doc: p.nf || '', valor: (p.valParc || 0), conta: p.banco });
-  });
-  (db.transferencias || []).forEach(t => {
-    if (!t.data) return;
-    const sai = bancoIds.includes(t.origem), ent = bancoIds.includes(t.destino);
-    if (t.data < ini) { if (sai) saldoAnt -= (t.valor || 0); if (ent) saldoAnt += (t.valor || 0); return; }
-    if (t.data > fim) return;
-    if (sai) movs.push({ data: t.data, hist: 'TRANSF. ENVIADA p/ ' + getBancoNome(t.destino) + (t.obs ? ' — ' + t.obs : ''), doc: '', valor: -(t.valor || 0), conta: t.origem });
-    if (ent) movs.push({ data: t.data, hist: 'TRANSF. RECEBIDA de ' + getBancoNome(t.origem) + (t.obs ? ' — ' + t.obs : ''), doc: '', valor: (t.valor || 0), conta: t.destino });
+  bkMovsDoGrupo(bancoIds).forEach(m => {
+    if (!m.data || Math.abs(m.valor) < 0.005) return;
+    if (m.data < ini) { saldoAnt += m.valor; return; }
+    if (m.data > fim) return;
+    const d = bkDescMov(m);
+    let hist;
+    if (m.tipo === 'transf') hist = (m.valor < 0 ? 'TRANSF. ENVIADA p/ ' + getBancoNome(m.t.destino) : 'TRANSF. RECEBIDA de ' + getBancoNome(m.t.origem)) + (m.t.obs ? ' — ' + m.t.obs : '');
+    else if (m.tipo === 'terc') hist = (m.valor >= 0 ? 'CRÉDITO ' : 'DÉBITO ') + d.titulo + (d.sub.length ? ' — ' + d.sub.join(' · ') : '');
+    else {
+      const p = m.p;
+      hist = (m.tipo === 'rec' ? 'RECEB ' : 'PAGTO ') + d.titulo + (p.totalParc > 1 ? ` (${p.parcIdx}/${p.totalParc})` : '');
+      if ((m.partes || 1) > 1) hist += ` · parte ${m.parte}/${m.partes}`;
+      if (m.origem === 'baixa') hist += ' · baixa em Cobrança';
+      const fx = (m.partes || 1) > 1 || m.origem !== 'parcela' ? m.forma : (p.formasSplit && p.formasSplit.length ? fpTexto(p.formasSplit) : '');
+      if (fx) hist += ' · ' + fx;
+    }
+    movs.push({ data: m.data, hist, doc: d.doc || '', valor: m.valor, conta: m.banco });
   });
   movs.sort((a, b) => a.data.localeCompare(b.data) || (b.valor - a.valor));
 
@@ -19070,21 +19693,6 @@ const BK_CORES = ['#ea580c','#2563eb','#16a34a','#9333ea','#0d9488','#d97706','#
 function bkCorConta(id) {
   const i = db.bancos.findIndex(b => b.id === id);
   return BK_CORES[(i < 0 ? 0 : i) % BK_CORES.length];
-}
-// Todos os movimentos efetivados por conta: { banco, data, valor(+/-) }
-// (mesmos critérios de getBancoSaldo e do Fluxo de Caixa Diário)
-function bkMovimentos() {
-  const m = [];
-  getParcelasReceberBanco(true).forEach(p => { if (p.banco && p.dtrecebido) m.push({ banco: p.banco, data: p.dtrecebido, valor: (p.valParc || 0) }); });
-  getParcelasBanco(true).forEach(p => { if (p.banco && p.dtpago) m.push({ banco: p.banco, data: p.dtpago, valor: -(p.valParc || 0) }); });
-  (db.transferencias || []).forEach(t => {
-    if (!t.data) return;
-    if (t.origem) m.push({ banco: t.origem, data: t.data, valor: -(t.valor || 0), transf: true });
-    if (t.destino) m.push({ banco: t.destino, data: t.data, valor: (t.valor || 0), transf: true });
-  });
-  // Movimentos de caixa com clientes/fornecedores (excedente de cheques, devoluções etc.)
-  (db.conta_terceiros || []).forEach(e => { if (e.banco && e.caixa && e.data) m.push({ banco: e.banco, data: e.data, valor: Number(e.caixa) || 0 }); });
-  return m;
 }
 const bkAddDias = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`; };
 // Série de saldo diário (fim do dia) de um conjunto de contas, de 'ini' a 'fim'
@@ -22766,9 +23374,9 @@ function _marcarTodasParcelasPagas(raw, n, dtpago) {
 
 // Reconstrói parcela_datas a partir do formulário SEM perder o status de
 // pagamento de cada parcela, que fica no mesmo campo.
-function buildParcelaDatasPreservando(containerid, n, rawAntigo) {
+function buildParcelaDatasPreservando(containerid, n, rawAntigo, bancoAntigo, bancoNovo, formaAntiga, formaNova) {
   const novo = buildParcelaDatasPayload(containerid, n);
-  const { pagos, dtpagos, notas } = _parseParcelas(rawAntigo);
+  const { pagos, dtpagos, notas, bancos, formas } = _parseParcelas(rawAntigo);
   if (!pagos.length && !dtpagos.length) return novo;
   let base;
   try { base = novo ? JSON.parse(novo) : { datas: [], valores: [] }; }
@@ -22776,6 +23384,16 @@ function buildParcelaDatasPreservando(containerid, n, rawAntigo) {
   base.pagos   = pagos.slice(0, n);
   base.dtpagos = dtpagos.slice(0, n);
   if (notas && notas.some(Boolean)) base.notas = notas.slice(0, n);
+  if (bancos && bancos.some(Boolean)) {
+    const trocou = bancoAntigo !== undefined && bancoAntigo !== bancoNovo;
+    const nb = bancos.slice(0, n).map(b => (trocou && b === bancoAntigo) ? '' : (b || ''));
+    if (nb.some(Boolean)) base.bancos = nb;
+  }
+  if (formas && formas.some(Boolean)) {
+    const trocouF = formaAntiga !== undefined && formaAntiga !== formaNova;
+    const nf = formas.slice(0, n).map(f => (trocouF && f === formaAntiga) ? '' : (f || ''));
+    if (nf.some(Boolean)) base.formas = nf;
+  }
   return JSON.stringify(base);
 }
 
@@ -24855,7 +25473,9 @@ async function excluirParcela(tipo, lancId, parcIdx) {
       datas:   resto.map(r => r.venc || null),
       valores: resto.map(r => r.valParc),
       pagos:   resto.map(r => !!quit(r)),
-      dtpagos: resto.map(r => quit(r) ? (dtQ(r) || '') : '')
+      dtpagos: resto.map(r => quit(r) ? (dtQ(r) || '') : ''),
+      bancos:  resto.map(r => quit(r) ? (r.banco || '') : ''),
+      formas:  resto.map(r => quit(r) ? (r.tipoPag || '') : '')
     });
     const todasQ = resto.every(quit);
     payload[fSt] = todasQ ? 'sim' : 'nao';
@@ -25161,7 +25781,7 @@ function _acharParcela(lancId, parcIdx) {
 // Grava a data de vencimento de UMA parcela dentro do JSON parcela_datas,
 // sem perder valores/status das demais.
 function _setParcelaDataVenc(l, parcIdx, novaData) {
-  const { datas, valores, pagos, dtpagos } = _parseParcelas(l.parcela_datas);
+  const { datas, valores, pagos, dtpagos, notas, bancos, formas } = _parseParcelas(l.parcela_datas);
   const n = l.parcelas || 1;
   const nd = datas.slice(0, n), nv = valores.slice(0, n), np = pagos.slice(0, n), ndt = dtpagos.slice(0, n);
   while (nd.length  < n) nd.push(null);
@@ -25171,7 +25791,11 @@ function _setParcelaDataVenc(l, parcIdx, novaData) {
   // mantém as datas já calculadas das outras parcelas para nada "sumir"
   for (let i = 0; i < n; i++) if (!nd[i]) nd[i] = parcelaVencimentoReceber(l.dtprev, i+1);
   nd[parcIdx-1] = novaData;
-  return JSON.stringify({ datas: nd, valores: nv, pagos: np, dtpagos: ndt });
+  const out = { datas: nd, valores: nv, pagos: np, dtpagos: ndt };
+  if (notas && notas.some(Boolean)) out.notas = notas.slice(0, n);
+  if (bancos && bancos.some(Boolean)) out.bancos = bancos.slice(0, n);
+  if (formas && formas.some(Boolean)) out.formas = formas.slice(0, n);
+  return JSON.stringify(out);
 }
 
 function abrirPrevisaoCobranca(lancId, parcIdx) {
@@ -25462,13 +26086,14 @@ async function _quitarParcelaCobranca(lancId, parcIdx, silencioso) {
 
   const anterior = { banco: l.banco, tipo_pag: l.tipo_pag, parcela_datas: l.parcela_datas,
                      recebido: l.recebido, dtrecebido: l.dtrecebido };
+  _bkFixarBancosQuitados(l);
   l.banco = banco;
   l.tipo_pag = tipoPag;
 
   const n = l.parcelas || 1;
   let ok;
   if (n > 1) {
-    l.parcela_datas = _setParcelaPagoStatus(l, parcIdx, true, dtrecebido);
+    l.parcela_datas = _setParcelaPagoStatus(l, parcIdx, true, dtrecebido, banco, tipoPag);
     const { pagos } = _parseParcelas(l.parcela_datas);
     const todas = pagos.slice(0, n).every(x => x === true);
     l.recebido = todas ? 'sim' : 'nao';
@@ -29244,17 +29869,29 @@ function _aeLinhasStoeck() {
   const rows = [];
   const gP = typeof getParcelasBanco === 'function' ? getParcelasBanco : getParcelas;
   const gR = typeof getParcelasReceberBanco === 'function' ? getParcelasReceberBanco : getParcelasReceber;
+  // Pagas/recebidas: uma linha por PARTE (conta + data em que o dinheiro saiu/entrou),
+  // igual ao saldo das contas. Em aberto: a parcela inteira (só para explicar).
+  const _partes = (p, tab) => (typeof bkPartesParcela === 'function') ? bkPartesParcela(p, tab)
+    : [{ banco: p.banco || '', data: tab === 'pagar' ? p.dtpago : p.dtrecebido, valor: p.valParc || 0, forma: p.tipoPag || '' }];
   gP(true).concat(gP(false)).forEach(p => {
     const real = !!p.isPago;
-    rows.push({ mov: 'saida', origem: 'pagar', p, banco: p.banco || '', valor: p.valParc || 0, forma: p.tipoPag || '', multi: false,
-      nome: getFornNome(p.forn) || '—', item: p.prod ? getProdNome(p.prod) : '', catId: p.catId || '',
-      comp: p.dtcompra || '', venc: p.venc || '', pgto: real ? (p.dtpago || '') : '', real, nf: p.nf || '' });
+    const base = { mov: 'saida', origem: 'pagar', p, nome: getFornNome(p.forn) || '—', item: p.prod ? getProdNome(p.prod) : '', catId: p.catId || '',
+      comp: p.dtcompra || '', venc: p.venc || '', nf: p.nf || '' };
+    if (!real) { rows.push(Object.assign({}, base, { banco: p.banco || '', valor: p.valParc || 0, forma: p.tipoPag || '', multi: false, pgto: '', real })); return; }
+    const pts = _partes(p, 'pagar');
+    pts.forEach(x => rows.push(Object.assign({}, base, { banco: x.banco || '', valor: x.valor, forma: x.forma || p.tipoPag || '', multi: pts.length > 1, pgto: x.data || '', real })));
   });
   gR(true).concat(gR(false)).forEach(p => {
     const real = !!p.isRecebido;
-    rows.push({ mov: 'entrada', origem: 'receber', p, banco: p.banco || '', valor: p.valParc || 0, forma: p.tipoPag || '', multi: false,
-      nome: getClienteNome(p.cliente) || '—', item: p.prod ? getProdVendaNome(p.prod) : '', catId: p.catId || '',
-      comp: p.dtvenda || '', venc: p.venc || '', pgto: real ? (p.dtrecebido || '') : '', real, nf: p.nf || '' });
+    const base = { mov: 'entrada', origem: 'receber', p, nome: getClienteNome(p.cliente) || '—', item: p.prod ? getProdVendaNome(p.prod) : '', catId: p.catId || '',
+      comp: p.dtvenda || '', venc: p.venc || '', nf: p.nf || '' };
+    const pts = _partes(p, 'receber');
+    if (!real && !pts.length) { rows.push(Object.assign({}, base, { banco: p.banco || '', valor: p.valParc || 0, forma: p.tipoPag || '', multi: false, pgto: '', real })); return; }
+    pts.forEach(x => rows.push(Object.assign({}, base, { banco: x.banco || '', valor: x.valor, forma: x.forma || p.tipoPag || '', multi: pts.length > 1, pgto: x.data || '', real: true })));
+    if (!real) {
+      const resto = _bxR2((p.valParc || 0) - pts.reduce((t, x) => t + x.valor, 0));
+      if (resto >= 0.005) rows.push(Object.assign({}, base, { banco: p.banco || '', valor: resto, forma: p.tipoPag || '', multi: true, pgto: '', real: false }));
+    }
   });
   (db.transferencias || []).forEach(t => {
     if (!t.data) return;
@@ -30582,7 +31219,7 @@ async function chqAposSalvarLanc(ctx, l) {
     const p = parcs.find(x => x.parcIdx === r.parcIdx);
     if (!p) continue;
     if (baixar && !p.isPago) {
-      if (n > 1) l.parcela_datas = _setParcelaPagoStatus(l, r.parcIdx, true, r.bomPara);
+      if (n > 1) l.parcela_datas = _setParcelaPagoStatus(l, r.parcIdx, true, r.bomPara, st.banco);
       else { l.pago = 'sim'; l.dtpago = r.bomPara; }
       mudou = true;
     }
@@ -30591,6 +31228,7 @@ async function chqAposSalvarLanc(ctx, l) {
     if (!ok) falhou++;
   }
   if (mudou) {
+    _bkFixarBancosQuitados(l);
     l.banco = st.banco;
     if (n > 1) {
       const pp = _parseParcelas(l.parcela_datas);
